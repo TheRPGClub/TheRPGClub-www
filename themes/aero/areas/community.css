@@ -938,6 +938,12 @@
                 box-shadow: inset 0 0 0 2px var(--destructive), var(--aero-edge), var(--aero-day);
             }
         }
+        /* Nunito's tall line box sits the title's letters low in a
+           centred row: the title, its Club or Mine qualifier and See all
+           share one baseline instead. */
+        [data-slot="dashboard-panel-head"] {
+            align-items: baseline;
+        }
         [data-slot="dashboard-panel-see-all"] {
             color: color-mix(in srgb, var(--panel-ink) 84%, #000000);
             letter-spacing: 0;
