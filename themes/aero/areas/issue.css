@@ -547,7 +547,59 @@
                 padding: 1.5rem 1.75rem 1.75rem;
             }
         }
+        /* The numeral column is as wide as the numeral (tabular figures, so
+           every round's covers start at the same x), sized so three digits
+           sit beside the covers at every width; the month wraps under it. */
+        [data-slot="previous-round"] {
+            grid-template-columns: min-content minmax(0, 1fr);
+            column-gap: 0.875rem;
+        }
+        /* The NR feature's "Non-RPG GOTM" chip: the NR green gel, as the
+           NR badge elsewhere. */
+        [data-slot="nr-feature-badge"] {
+            border: 1px solid #165210;
+            border-radius: 9999px;
+            background:
+                linear-gradient(180deg, rgb(255 255 255 / 0.6) 0%, rgb(255 255 255 / 0.05) 26%, rgb(255 255 255 / 0.05) 48%, rgb(255 255 255 / 0) 49%),
+                radial-gradient(80% 22% at 50% 100%, rgb(180 245 120 / 0.7) 0%, rgb(255 255 255 / 0) 100%),
+                linear-gradient(180deg, #246f19 0%, #1d6513 52%, #257519 100%);
+            box-shadow:
+                inset 0 1px 0 rgb(255 255 255 / 0.85),
+                inset 0 -1px 1px rgb(255 255 255 / 0.3),
+                0 1px 1px rgb(16 70 10 / 0.38),
+                0 3px 8px -3px rgb(16 70 10 / 0.38);
+            font-family: var(--typeface-label);
+            font-weight: 800;
+            letter-spacing: 0.01em;
+            color: #ffffff;
+            text-shadow: 0 -1px 0 rgb(0 40 0 / 0.45);
+        }
+        /* The ballot's track tabs: the selected one is its track's gel
+           (GOTM blue, NR green), its count a white bubble in the track's
+           ink; the other's count stays the track's gel chip. */
+        [data-slot="voting-tab-count"] {
+            border-radius: 9999px;
+            padding-inline: 0.45rem;
+        }
+        /* On a phone both tabs fit the board's width. */
+        @media (max-width: 639.98px) {
+            [data-slot="voting-board"] [data-slot="tabs-list"][data-variant="line"] [data-slot="tabs-trigger"] {
+                gap: 0.375rem;
+                padding-inline: 0.375rem;
+            }
+        }
+        [data-slot="voting-board"] [data-slot="tabs-trigger"][data-active] [data-slot="voting-tab-count"] {
+            background: #ffffff;
+            box-shadow: inset 0 -1px 2px rgb(16 64 96 / 0.2);
+            color: var(--gotm);
+            text-shadow: none;
+        }
+        [data-slot="voting-board"] [data-slot="tabs-trigger"][data-active][data-tone="nr"] [data-slot="voting-tab-count"] {
+            color: var(--nr);
+        }
         [data-slot="previous-round-number"] {
+            font-size: 2.5rem;
+            font-variant-numeric: tabular-nums;
             letter-spacing: -0.03em;
         }
         [data-slot="round-pick-art"] {

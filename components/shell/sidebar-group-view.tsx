@@ -27,7 +27,7 @@ export function SidebarGroupView({
   pinnable?: boolean;
 }) {
   return (
-    <div className="flex flex-col p-2">
+    <div data-slot="sidebar-group-view" className="flex flex-col p-2">
       {onBack && (
         <Button
           ref={backRef}

@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 // The member's Discord roles as chips; the first (highest) one is solid.
 export function BannerRoles({ roles }: { roles: string[] }) {
   return (
-    <ul aria-label="Roles" className="mt-3.5 flex flex-wrap gap-1.5">
+    <ul aria-label="Roles" data-slot="member-banner-roles" className="mt-3.5 flex flex-wrap gap-1.5">
       {roles.map((role, i) => (
         <li
           key={role}

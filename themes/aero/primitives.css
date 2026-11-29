@@ -1665,7 +1665,7 @@
         }
     }
     [data-theme="aero"] {
-        [data-slot="button"]:is([data-variant="default"], [data-variant="nr"], [data-variant="highlight"], [data-variant="split"], [data-variant="split-caret"], [data-variant="inverse"]), [data-slot="badge"]:is([data-tone="neutral"], [data-tone="gotm"], [data-tone="nr"], [data-tone="highlight"], [data-tone="inverse"], [data-tone="region-na"], [data-tone="region-eu"], [data-tone="destructive"], [data-tone="foil"], [data-tone^="rarity-"]), [data-slot="tabs-list"][data-variant="chip"] [data-slot="tabs-trigger"], [data-slot="tabs-list"][data-variant="provider-chip"] [data-slot="tabs-trigger"][data-active], [data-slot="sidebar-menu-button"][data-active], [data-slot="platform-pill"] {
+        [data-slot="button"]:is([data-variant="default"], [data-variant="nr"], [data-variant="highlight"], [data-variant="split"], [data-variant="split-caret"], [data-variant="inverse"]), [data-slot="badge"]:is([data-tone="neutral"], [data-tone="gotm"], [data-tone="nr"], [data-tone="highlight"], [data-tone="inverse"], [data-tone="region-na"], [data-tone="region-eu"], [data-tone="destructive"], [data-tone="foil"], [data-tone^="rarity-"]), [data-slot="tabs-list"][data-variant="chip"] [data-slot="tabs-trigger"], [data-slot="tabs-list"][data-variant="provider-chip"] [data-slot="tabs-trigger"][data-active], [data-slot="sidebar-menu-button"][data-active], [data-slot="platform-pill"], [data-slot="tabs-list"][data-variant="line"] [data-slot="tabs-trigger"][data-active] {
             --gel-top: #ffffff;
             --gel-base: #e2eff9;
             --gel-bottom: #f6fbff;
@@ -1964,16 +1964,49 @@
         [data-collapsible="icon"] [data-slot="sidebar-group-label"] {
             color: transparent;
         }
+        /* The rail's divider runs through the middle of where the group's
+           label sits expanded (the label's foot padding plus half its
+           line), so toggling only hides the words. */
         [data-collapsible="icon"] [data-slot="sidebar-group-label"]::after {
             content: "";
             position: absolute;
-            inset: auto 6px 50%;
+            inset: auto 6px calc(0.375rem + 0.5lh - 0.5px);
             height: 1px;
             background: rgb(16 64 96 / 0.18);
             box-shadow: 0 1px 0 rgb(255 255 255 / 0.8);
         }
         [data-collapsible="icon"] [data-slot="sidebar-menu-button"] {
             border-radius: 14px;
+            /* A Pinned row keeps its room for Unpin when expanded; on the
+               rail the 40px key holds the icon alone, so no label peeks. */
+            padding-right: 0;
+        }
+        /* An active row draws its gel edge inside the row, not as a
+           border, so its icon sits at the same x and y as every other
+           row's, collapsed or expanded. */
+        [data-slot="sidebar-menu-button"][data-active] {
+            border: 0;
+            box-shadow:
+                inset 0 0 0 1px var(--gel-edge),
+                inset 0 2px 0 rgb(255 255 255 / 0.6),
+                0 1px 1px var(--gel-shade),
+                0 3px 8px -3px var(--gel-shade);
+        }
+        /* A group view's page with its note is two lines: a rounded gel
+           window, not a stretched pill. */
+        [data-slot="sidebar-menu-button"][data-variant="entry"][data-active] {
+            border-radius: 14px;
+        }
+        /* A Pinned row's Preview, Open or NEW mark sits at the right edge,
+           where the Browse rows' chevrons are; the room for Unpin opens
+           only while Unpin shows (hover, focus, or a touch screen). */
+        [data-slot="sidebar-menu-item"]:not([data-collapsible="icon"] *):not(:hover, :focus-within) > [data-slot="sidebar-menu-button"][data-variant="default"]:has(~ [data-slot="sidebar-menu-action"][data-show-on-hover]) {
+            padding-right: 0.625rem;
+        }
+        @media (hover: none) {
+            [data-slot="sidebar-menu-item"]:not([data-collapsible="icon"] *) > [data-slot="sidebar-menu-button"][data-variant="default"]:has(~ [data-slot="sidebar-menu-action"][data-show-on-hover]) {
+                padding-right: 0.625rem;
+            }
         }
     }
 
@@ -1996,7 +2029,7 @@
             color: #ffffff;
             text-shadow: 0 -1px 0 rgb(0 20 60 / 0.45);
         }
-        :is([data-slot="toggle-group-item"][data-variant="track"][data-tone="nr"][aria-pressed="true"]) {
+        :is([data-slot="toggle-group-item"][data-variant="track"][data-tone="nr"][aria-pressed="true"], [data-slot="tabs-list"][data-variant="line"] [data-slot="tabs-trigger"][data-active][data-tone="nr"]) {
             --gel-top: #246f19;
             --gel-base: #1d6513;
             --gel-bottom: #257519;

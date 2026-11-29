@@ -11,7 +11,7 @@ export function BannerOwnerActions({
   importsHref: string | null;
 }) {
   return (
-    <div className="absolute top-3 right-3 z-10 flex gap-2 sm:top-5 sm:right-5">
+    <div data-slot="member-banner-actions" className="absolute top-3 right-3 z-10 flex gap-2 sm:top-5 sm:right-5">
       {importsHref && (
         <ButtonLink
           href={importsHref}
