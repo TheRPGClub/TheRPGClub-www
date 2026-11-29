@@ -91,6 +91,7 @@ export function MemberBanner({
       )}
 
       <div
+        data-slot="member-banner-body"
         className={cn(
           "grid items-end gap-4 px-4.5 pb-5 sm:grid-cols-[auto_1fr] sm:gap-7 sm:px-8.5 sm:pb-7.5",
           owner ? (tape ? "pt-[6.75rem]" : "pt-16") : tape ? "pt-16" : "pt-6",
@@ -106,8 +107,9 @@ export function MemberBanner({
           className="size-24 shadow-[0_0_0_4px_var(--color-background),0_10px_30px_rgb(0_0_0/0.5)] sm:size-42"
           fallbackClassName="text-[3.5rem] sm:text-[6rem]"
         />
-        <div className="min-w-0">
+        <div data-slot="member-banner-info" className="min-w-0">
           <h1
+            data-slot="member-banner-name"
             className={cn(
               "font-headline leading-[0.8] tracking-[-0.01em] break-words",
               nameSize,

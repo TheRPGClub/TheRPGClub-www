@@ -7,6 +7,7 @@ export function BannerSocials({ socials }: { socials: UserSocial[] }) {
   return (
     <ul
       aria-label="Socials"
+      data-slot="member-banner-socials"
       className="mt-4 flex flex-wrap gap-x-4.5 gap-y-1.5"
     >
       {socials.map((social) => {

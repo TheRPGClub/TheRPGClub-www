@@ -22,7 +22,7 @@ export function BannerByline({
   if (parts.length === 0) return null;
 
   return (
-    <p className="font-label mt-3 text-[1.05rem] font-bold tracking-[0.06em] text-dim-foreground">
+    <p data-slot="member-banner-byline" className="font-label mt-3 text-[1.05rem] font-bold tracking-[0.06em] text-dim-foreground">
       {parts.map(({ key, node }, i) => (
         <Fragment key={key}>
           {i > 0 && (

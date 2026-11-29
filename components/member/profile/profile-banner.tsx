@@ -43,7 +43,7 @@ export function ProfileBanner({ profile }: { profile: MemberProfile }) {
 
 function BannerStats({ stats }: { stats: { value: string; label: string }[] }) {
   return (
-    <dl className="mt-4 flex flex-wrap gap-x-6.5 gap-y-2">
+    <dl data-slot="member-banner-stats" className="mt-4 flex flex-wrap gap-x-6.5 gap-y-2">
       {stats.map((stat) => (
         <div key={stat.label} className="flex flex-col-reverse">
           <dt className="font-label mt-1 text-[0.72rem] leading-tight font-bold tracking-[0.08em] text-faint-foreground">
