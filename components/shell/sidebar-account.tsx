@@ -47,6 +47,7 @@ export function SidebarAccount({ principal }: { principal: SessionPrincipal }) {
                 sibling because a form can't nest inside a link. */}
             <Link
               href={profileHref}
+              data-slot="sidebar-account-link"
               title="Your profile"
               aria-current={isCurrent(pathname, profileHref) ? "page" : undefined}
               className="-m-1 flex min-w-0 flex-1 items-center gap-2 rounded-md p-1 transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring focus-visible:outline-hidden aria-[current=page]:bg-sidebar-accent"
