@@ -1997,6 +1997,17 @@
         [data-slot="sidebar-menu-button"][data-variant="entry"][data-active] {
             border-radius: 14px;
         }
+        /* A Pinned row's Preview, Open or NEW mark sits at the right edge,
+           where the Browse rows' chevrons are; the room for Unpin opens
+           only while Unpin shows (hover, focus, or a touch screen). */
+        [data-slot="sidebar-menu-item"]:not([data-collapsible="icon"] *):not(:hover, :focus-within) > [data-slot="sidebar-menu-button"][data-variant="default"]:has(~ [data-slot="sidebar-menu-action"][data-show-on-hover]) {
+            padding-right: 0.625rem;
+        }
+        @media (hover: none) {
+            [data-slot="sidebar-menu-item"]:not([data-collapsible="icon"] *) > [data-slot="sidebar-menu-button"][data-variant="default"]:has(~ [data-slot="sidebar-menu-action"][data-show-on-hover]) {
+                padding-right: 0.625rem;
+            }
+        }
     }
 
 
