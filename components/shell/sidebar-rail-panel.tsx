@@ -54,6 +54,7 @@ export function SidebarRailPanel({
       />
       <nav
         ref={ref}
+        data-slot="sidebar-rail-panel"
         aria-label={shown ? `${shown.label} pages` : undefined}
         inert={!group}
         onKeyDown={(e) => e.key === "Escape" && onClose(true)}
