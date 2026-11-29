@@ -1665,7 +1665,7 @@
         }
     }
     [data-theme="aero"] {
-        [data-slot="button"]:is([data-variant="default"], [data-variant="nr"], [data-variant="highlight"], [data-variant="split"], [data-variant="split-caret"], [data-variant="inverse"]), [data-slot="badge"]:is([data-tone="neutral"], [data-tone="gotm"], [data-tone="nr"], [data-tone="highlight"], [data-tone="inverse"], [data-tone="region-na"], [data-tone="region-eu"], [data-tone="destructive"], [data-tone="foil"], [data-tone^="rarity-"]), [data-slot="tabs-list"][data-variant="chip"] [data-slot="tabs-trigger"], [data-slot="tabs-list"][data-variant="provider-chip"] [data-slot="tabs-trigger"][data-active], [data-slot="sidebar-menu-button"][data-active], [data-slot="platform-pill"], [data-slot="nr-feature-badge"] {
+        [data-slot="button"]:is([data-variant="default"], [data-variant="nr"], [data-variant="highlight"], [data-variant="split"], [data-variant="split-caret"], [data-variant="inverse"]), [data-slot="badge"]:is([data-tone="neutral"], [data-tone="gotm"], [data-tone="nr"], [data-tone="highlight"], [data-tone="inverse"], [data-tone="region-na"], [data-tone="region-eu"], [data-tone="destructive"], [data-tone="foil"], [data-tone^="rarity-"]), [data-slot="tabs-list"][data-variant="chip"] [data-slot="tabs-trigger"], [data-slot="tabs-list"][data-variant="provider-chip"] [data-slot="tabs-trigger"][data-active], [data-slot="sidebar-menu-button"][data-active], [data-slot="platform-pill"], [data-slot="nr-feature-badge"], [data-slot="tabs-list"][data-variant="line"] [data-slot="tabs-trigger"][data-active] {
             --gel-top: #ffffff;
             --gel-base: #e2eff9;
             --gel-bottom: #f6fbff;
@@ -2029,7 +2029,7 @@
             color: #ffffff;
             text-shadow: 0 -1px 0 rgb(0 20 60 / 0.45);
         }
-        :is([data-slot="toggle-group-item"][data-variant="track"][data-tone="nr"][aria-pressed="true"]) {
+        :is([data-slot="toggle-group-item"][data-variant="track"][data-tone="nr"][aria-pressed="true"], [data-slot="tabs-list"][data-variant="line"] [data-slot="tabs-trigger"][data-active][data-tone="nr"]) {
             --gel-top: #246f19;
             --gel-base: #1d6513;
             --gel-bottom: #257519;
