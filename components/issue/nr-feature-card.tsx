@@ -65,7 +65,7 @@ export function NrFeatureCard({
           {game.title}
         </h2>
         <div className="mt-2.5 flex flex-wrap gap-1.5">
-          <span className="font-label inline-flex h-6 items-center rounded-xs bg-nr px-2 text-[0.78rem] font-extrabold text-nr-foreground">
+          <span data-slot="nr-feature-badge" className="font-label inline-flex h-6 items-center rounded-xs bg-nr px-2 text-[0.78rem] font-extrabold text-nr-foreground">
             Non-RPG GOTM
           </span>
           {game.year && (
