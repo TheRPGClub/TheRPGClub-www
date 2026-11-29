@@ -272,6 +272,12 @@
             }
         }
 
+        /* The brand row is the bubble's height in both states, so the
+           nav under it never moves when the sidebar collapses. */
+        [data-slot="sidebar-header"] [data-slot="sidebar-menu-item"] {
+            min-height: 44px;
+        }
+
         /* The logo in a glass bubble. The image itself never changes. */
         [data-ornament="logo-halo"] {
             display: inline-flex;
