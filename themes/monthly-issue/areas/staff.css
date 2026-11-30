@@ -122,6 +122,12 @@
             @apply hover:shadow-[0_8px_18px_rgb(0_0_0/0.45)];
         }
 
+        /* The Themes tool: a specimen card's hard corners; the Feature
+           bar's state stamp is upright (a label, not a rubber stamp). */
+        [data-slot="theme-sheet-card"] {
+            @apply rounded-xs;
+        }
+
         /* Settings. The Staff tab's raised panel. */
         [data-slot="preference-list"][data-variant="panel"] {
             @apply rounded-md;
@@ -142,6 +148,23 @@
         }
         [data-slot="theme-swatch-action"] {
             @apply rounded-sm;
+        }
+    }
+
+    /* The Themes tool's Monthly Issue specimen, wherever it is drawn (on an
+       Aero page too): scoped to the specimen's own data-theme. Ink stock,
+       the round numeral and title in Anton, the title's second line in
+       highlighter yellow, hard-cornered chips and buttons. */
+    [data-theme="monthly-issue"][data-slot="theme-specimen"] {
+        --font-sans: var(--typeface-body);
+        --font-display: var(--typeface-display);
+        --font-cond: var(--typeface-label);
+        [data-slot="theme-specimen-title-accent"] {
+            color: var(--highlight);
+        }
+        [data-slot="theme-specimen-chip"],
+        [data-slot="theme-specimen-action"] {
+            @apply rounded-none;
         }
     }
 }

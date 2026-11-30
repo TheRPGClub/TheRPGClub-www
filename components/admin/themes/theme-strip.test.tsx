@@ -1,0 +1,83 @@
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it, vi } from "vitest";
+
+import type { ThemeReleaseEntry } from "@/lib/theme-releases";
+import { ThemeSpecimen } from "./theme-specimen";
+import { ThemeStrip, type StripState } from "./theme-strip";
+
+// next/font only runs in Next.
+vi.mock("@/themes/aero/fonts", () => ({ aeroFonts: "aero-fonts" }));
+vi.mock("@/themes/monthly-issue/fonts", () => ({ monthlyIssueFonts: "monthly-issue-fonts" }));
+
+const aero: ThemeReleaseEntry = {
+  key: "aero",
+  name: "Frutiger Aero",
+  default: false,
+  released: true,
+  released_by: "123",
+  released_by_name: "Ana",
+  released_at: "2026-11-30T12:00:00Z",
+  chosen_count: 12,
+};
+const monthly: ThemeReleaseEntry = { ...aero, key: "monthly-issue", name: "Monthly Issue", default: true };
+const idle: StripState = { confirming: false, busy: false, shown: true, error: null };
+const noop = () => {};
+
+const render = (entry: ThemeReleaseEntry, state: Partial<StripState> = {}) =>
+  renderToStaticMarkup(
+    <ThemeStrip
+      entry={entry}
+      state={{ ...idle, shown: entry.released, ...state }}
+      defaultName="Monthly Issue"
+      headingId="t"
+      onPick={noop}
+      onConfirm={noop}
+      onCancel={noop}
+    />,
+  );
+
+describe("ThemeStrip", () => {
+  it("locks the club default: a stamp, no control", () => {
+    const html = render(monthly);
+    expect(html).toContain('data-slot="desk-stamp"');
+    expect(html).toContain("Club default");
+    expect(html).not.toContain('data-slot="toggle-group-item"');
+  });
+
+  it("shows a released Theme's release and its Released / Unreleased control", () => {
+    const html = render(aero);
+    expect(html).toContain("Released <strong>30 Nov 2026</strong> by <strong>Ana</strong>");
+    expect(html).toContain("<strong>12 Members</strong>");
+    const items = html.match(/<button[^>]*data-slot="toggle-group-item"[^>]*>/g) ?? [];
+    expect(items).toHaveLength(2);
+    expect(items[1]).toContain('aria-pressed="true"');
+    expect(items[1]).toContain('data-tone="live"');
+    expect(html).not.toContain("<fieldset");
+  });
+
+  it("opens the unrelease confirm with who it reaches", () => {
+    const html = render(aero, { confirming: true });
+    expect(html).toContain("<fieldset");
+    expect(html).toContain("Unrelease Frutiger Aero?");
+    expect(html).toContain("Chosen by 12 Members. They&#x27;ll see Monthly Issue until it&#x27;s released again.");
+    expect(html).toMatch(/aria-expanded="true"[^>]*>Unreleased/);
+  });
+
+  it("says an unreleased Theme isn't released", () => {
+    const html = render({ ...aero, released: false, released_by: null, released_at: null, chosen_count: 1 });
+    expect(html).toContain("Not released · chosen by <strong>1 Member</strong>");
+  });
+
+  it("shows a save's error", () => {
+    expect(render(aero, { error: "Nope." })).toContain('role="alert"');
+  });
+});
+
+describe("ThemeSpecimen", () => {
+  it("draws under its own Theme, with its fonts, as a picture", () => {
+    const html = renderToStaticMarkup(<ThemeSpecimen theme="aero" mode="light" />);
+    expect(html).toMatch(/^<div data-theme="aero" data-mode="light" data-slot="theme-specimen" aria-hidden="true"/);
+    expect(html).toContain("aero-fonts");
+    expect(html).not.toContain("<button");
+  });
+});
