@@ -2385,9 +2385,13 @@
             color: var(--gotm);
         }
         [data-slot="button"][data-variant="sidebar-back"] {
+            margin: 0.25rem 0 0.75rem 0.25rem;
+            padding: 0.45rem 0.95rem 0.45rem 0.75rem;
             border: 0;
-            background: transparent;
-            color: var(--dim-foreground);
+            border-radius: 9999px;
+            background: var(--aero-gloss), rgb(255 255 255 / 0.8);
+            box-shadow: inset 0 0 0 1px var(--border-strong), 0 1px 3px rgb(16 64 96 / 0.14);
+            color: var(--foreground);
             font-size: 0.78rem;
             text-transform: uppercase;
             letter-spacing: 0.08em;
@@ -2397,7 +2401,8 @@
         }
         [data-slot="button"][data-variant="sidebar-back"]:hover {
             color: var(--foreground);
-            background: var(--sidebar-accent);
+            background: var(--aero-gloss), #ffffff;
+            box-shadow: inset 0 0 0 1px var(--gotm), 0 2px 6px rgb(16 64 96 / 0.2);
         }
         [data-slot="button"][data-variant="back"] {
             color: var(--dim-foreground);

@@ -142,6 +142,65 @@
                 background: linear-gradient(180deg, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0));
             }
         }
+        /* The GOTM History's Category switch: a glass capsule whose picked
+           option is an amber gel, like a highlight button; the sort is a
+           clear gel pill. */
+        [data-slot="gotm-kind-switch"] {
+            gap: 3px;
+            padding: 3px;
+            border: 0;
+            border-radius: 9999px;
+            background: var(--aero-glass);
+            box-shadow: inset 0 0 0 1px var(--border-strong), inset 0 2px 4px rgb(16 64 96 / 0.1), 0 1px 3px rgb(16 64 96 / 0.12);
+        }
+        [data-slot="gotm-kind-option"] {
+            border: 1px solid transparent;
+            border-radius: 9999px;
+            &:not([aria-current]):hover {
+                background: rgb(255 255 255 / 0.85);
+                box-shadow: inset 0 0 0 1px var(--border);
+            }
+            &[aria-current="page"] {
+                border-color: #c77800;
+                background:
+                    linear-gradient(180deg, rgb(255 255 255 / 0.85) 0%, rgb(255 255 255 / 0.3) 26%, rgb(255 255 255 / 0.3) 48%, rgb(255 255 255 / 0) 49%),
+                    radial-gradient(80% 50% at 50% 100%, rgb(255 244 180 / 0.95) 0%, rgb(255 255 255 / 0) 100%),
+                    linear-gradient(180deg, #ffd96e 0%, #ffa915 52%, #ffcb4f 100%);
+                box-shadow:
+                    inset 0 1px 0 rgb(255 255 255 / 0.85),
+                    inset 0 -1px 1px rgb(255 255 255 / 0.3),
+                    0 1px 1px rgb(150 90 0 / 0.35),
+                    0 3px 8px -3px rgb(150 90 0 / 0.35);
+                color: var(--highlight-foreground);
+                text-shadow: 0 1px 0 rgb(255 240 200 / 0.6);
+            }
+        }
+        [data-slot="gotm-sort-link"] {
+            padding: 0.5rem 0.95rem;
+            border-radius: 9999px;
+            background: var(--aero-gloss), rgb(255 255 255 / 0.8);
+            box-shadow: inset 0 0 0 1px var(--border-strong), 0 1px 3px rgb(16 64 96 / 0.14);
+            color: var(--foreground);
+            &:hover {
+                background: var(--aero-gloss), #ffffff;
+                box-shadow: inset 0 0 0 1px var(--gotm), 0 2px 6px rgb(16 64 96 / 0.2);
+                color: var(--foreground);
+            }
+            svg {
+                color: var(--gotm);
+            }
+        }
+        /* GOTY's Winners by year: Nunito's year is wider than Anton's, so
+           it steps down to fit its column instead of running under the
+           first cover. */
+        [data-slot="goty-history-year"] {
+            font-size: 2.75rem;
+            letter-spacing: -0.02em;
+            @media (width >= 48rem) {
+                font-size: 2.6rem;
+                line-height: 1;
+            }
+        }
         /* "18 nominated": the member-facing amber, set as type. */
         [data-slot="gotm-round-tag"][data-tone="highlight"] {
             border-color: var(--aero-amber-edge);
