@@ -1,6 +1,7 @@
 import { apiFetch } from "@/lib/api";
 import { requireAuth } from "@/lib/session";
 import { canUseTier, STAFF_DESK_BACK, staffSection } from "@/lib/staff";
+import { specimenPage } from "@/lib/theme-preview";
 import { releasedCount, releaseReachNote, THEMES_FEATURE, themesText, type ThemeReleaseEntry } from "@/lib/theme-releases";
 import { DeskHeader } from "@/components/templates/desk-header";
 import { ThemeSheet } from "@/components/admin/themes/theme-sheet";
@@ -25,14 +26,16 @@ async function fetchThemeReleases(): Promise<ThemeReleaseEntry[] | null> {
 }
 
 // /admin/themes (spec api#530): Admins and Superadmins release and unrelease
-// each Theme, seeing it as a specimen in its own look. The Themes Feature's
-// state comes from the session, which lists every Feature for staff.
-export default async function ThemesDeskPage() {
+// each Theme, seeing it as a specimen in its own look: a live window onto
+// the page `?specimen=` picks (the dashboard without one). The Themes
+// Feature's state comes from the session, which lists every Feature for staff.
+export default async function ThemesDeskPage({ searchParams }: { searchParams: Promise<{ specimen?: string | string[] }> }) {
   const session = await requireAuth();
   if (!canUseTier(session.membership, SECTION.tier)) {
     return <StaffOnly title={SECTION.label} tier={SECTION.tier} />;
   }
 
+  const page = specimenPage((await searchParams).specimen);
   const entries = await fetchThemeReleases();
   const feature = session.features?.find((f) => f.key === THEMES_FEATURE)?.state ?? null;
 
@@ -61,7 +64,7 @@ export default async function ThemesDeskPage() {
           {"Couldn't load the Themes. Refresh to try again."}
         </p>
       ) : (
-        <ThemeSheet entries={entries} />
+        <ThemeSheet entries={entries} page={page} />
       )}
     </div>
   );

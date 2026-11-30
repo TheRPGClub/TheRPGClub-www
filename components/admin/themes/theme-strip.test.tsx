@@ -1,13 +1,9 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 
 import type { ThemeReleaseEntry } from "@/lib/theme-releases";
 import { ThemeSpecimen } from "./theme-specimen";
 import { ThemeStrip, type StripState } from "./theme-strip";
-
-// next/font only runs in Next.
-vi.mock("@/themes/aero/fonts", () => ({ aeroFonts: "aero-fonts" }));
-vi.mock("@/themes/monthly-issue/fonts", () => ({ monthlyIssueFonts: "monthly-issue-fonts" }));
 
 const aero: ThemeReleaseEntry = {
   key: "aero",
@@ -63,6 +59,13 @@ describe("ThemeStrip", () => {
     expect(html).toMatch(/aria-expanded="true"[^>]*>Unreleased/);
   });
 
+  it("says a Theme the seed released was released at launch, naming no one", () => {
+    const html = render({ ...aero, released_by: "system", released_by_name: null });
+    expect(html).toContain('<span class="whitespace-nowrap">Released at launch, <strong>30 Nov 2026</strong></span>');
+    expect(html).not.toContain("System");
+    expect(html).not.toContain("</strong> by");
+  });
+
   it("says an unreleased Theme isn't released", () => {
     const html = render({ ...aero, released: false, released_by: null, released_at: null, chosen_count: 1 });
     expect(html).toContain(
@@ -81,12 +84,10 @@ describe("ThemeStrip", () => {
 });
 
 describe("ThemeSpecimen", () => {
-  it("draws under its own Theme, with its fonts, as a picture", () => {
-    const html = renderToStaticMarkup(<ThemeSpecimen theme="aero" mode="light" />);
-    expect(html).toMatch(/^<div data-theme="aero" data-mode="light" data-slot="theme-specimen" aria-hidden="true"/);
-    expect(html).toContain("aero-fonts");
-    expect(html).not.toContain("<button");
-    expect(html).toContain('data-slot="theme-specimen-actions"');
-    expect(html).not.toContain("Round 142");
+  // The frame itself is drawn only in the browser, once the box is measured.
+  it("holds a muted box of desktop's shape, a picture only", () => {
+    const html = renderToStaticMarkup(<ThemeSpecimen theme="aero" page="gotm" />);
+    expect(html).toMatch(/^<div data-slot="theme-specimen-frame" aria-hidden="true" class="[^"]*aspect-\[1440\/900\][^"]*bg-muted/);
+    expect(html).not.toContain("<iframe");
   });
 });

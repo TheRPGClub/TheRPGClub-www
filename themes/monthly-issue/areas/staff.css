@@ -162,21 +162,4 @@
             @apply rounded-sm;
         }
     }
-
-    /* The Themes tool's Monthly Issue specimen, wherever it is drawn (on an
-       Aero page too): scoped to the specimen's own data-theme. Ink stock,
-       the round numeral and title in Anton, the title's second line in
-       highlighter yellow, hard-cornered chips and buttons. */
-    [data-theme="monthly-issue"][data-slot="theme-specimen"] {
-        --font-sans: var(--typeface-body);
-        --font-display: var(--typeface-display);
-        --font-cond: var(--typeface-label);
-        [data-slot="theme-specimen-title-accent"] {
-            color: var(--highlight);
-        }
-        [data-slot="theme-specimen-chip"],
-        [data-slot="theme-specimen-action"] {
-            @apply rounded-none;
-        }
-    }
 }

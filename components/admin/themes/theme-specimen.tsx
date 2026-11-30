@@ -1,62 +1,59 @@
-import type { ThemeMode } from "@/themes/registry";
-import { THEME_FONTS } from "@/themes/fonts";
+"use client";
 
-const CHIPS = ["RPG", "PS5", "2024"];
+import { useEffect, useRef, useState } from "react";
+import { specimenSrc, type SpecimenPage } from "@/lib/theme-preview";
+import { cn } from "@/lib/utils";
 
-// A Theme's specimen on the desk's Themes tool (spec api#530, sketch
-// "specimen sheet"): a small issue page printed in that Theme's own look,
-// whatever Theme the viewer wears. Like the Settings swatch, it sits under
-// its own data-theme, so every token (colours, radius, type) resolves to
-// that Theme's, and it carries that Theme's font classes. Each part has a
-// slot; a Theme draws its specimen's shapes and scene in a rule scoped to
-// the specimen's own data-theme ([data-theme="x"][data-slot="theme-specimen"]),
-// never the page's, so the viewer's Theme can't reach in. It is a picture
-// only: spans, no controls.
-export function ThemeSpecimen({ theme, mode }: { theme: string; mode: ThemeMode }) {
+// The page is drawn at desktop size, then scaled down to the card.
+const FRAME_W = 1440;
+const FRAME_H = 900;
+
+// The box every specimen sits in, whether it draws or not: desktop's
+// shape at the card's width, so nothing moves as a frame arrives.
+export const SPECIMEN_BOX = "relative w-full overflow-hidden aspect-[1440/900]";
+
+// A Theme's specimen on the desk's Themes tool (spec api#530, owner pick
+// 2026-11-30): a live window onto a real page of the site, worn in that
+// Theme whatever the viewer wears (`?theme-preview=`, staff only; see
+// lib/theme-preview.ts). It is a picture only: out of the tab order, hidden
+// from assistive tech, and deaf to the pointer. Until the frame has loaded
+// the box shows a muted fill of the same size.
+export function ThemeSpecimen({ theme, page }: { theme: string; page: SpecimenPage }) {
+  const src = specimenSrc(page, theme);
+  const box = useRef<HTMLDivElement>(null);
+  // Null until measured, so the frame is first drawn already at its scale
+  // (and only in the browser, where its load is heard).
+  const [scale, setScale] = useState<number | null>(null);
+  const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
+
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const measure = () => setScale(el.clientWidth / FRAME_W);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div
-      data-theme={theme}
-      data-mode={mode}
-      data-slot="theme-specimen"
-      aria-hidden
-      className={`relative isolate h-[21.5rem] overflow-hidden bg-background p-5 sm:h-[19rem] text-foreground sm:p-6 lg:h-[23.75rem] lg:p-7 ${THEME_FONTS[theme] ?? ""}`}
-    >
-      <div data-slot="theme-specimen-page" className="relative flex h-full flex-col font-sans">
-        <span className="flex items-start gap-4">
-          <span data-slot="theme-specimen-numeral" className="font-headline text-[4rem] leading-[0.8] text-gotm sm:text-[5rem]">
-            142
-          </span>
-          <span data-slot="theme-specimen-title" className="font-headline min-w-0 text-[1.75rem] leading-[0.95] sm:text-[2.4rem]">
-            Metaphor:
-            <span data-slot="theme-specimen-title-accent" className="block">
-              ReFantazio
-            </span>
-          </span>
-        </span>
-        <span data-slot="theme-specimen-rule" className="mt-5 mb-3 block border-t-2 border-foreground" />
-        <span data-slot="theme-specimen-dek" className="mb-3.5 line-clamp-2 shrink-0 max-w-[34ch] text-[0.92rem] leading-snug text-dim-foreground">
-          Lead a band of rebels through a kingdom at war: the club&apos;s pick this month.
-        </span>
-        <span className="flex flex-wrap gap-1.5">
-          {CHIPS.map((chip) => (
-            <span
-              key={chip}
-              data-slot="theme-specimen-chip"
-              className="font-label border border-border-strong px-2 py-1 text-[0.78rem] font-bold text-dim-foreground"
-            >
-              {chip}
-            </span>
-          ))}
-        </span>
-        <span data-slot="theme-specimen-actions" className="flex flex-wrap gap-2 pt-4">
-          <span data-slot="theme-specimen-action" data-tone="gotm" className="font-label bg-gotm px-4.5 py-2.5 text-[0.92rem] font-extrabold text-gotm-foreground">
-            View game
-          </span>
-          <span data-slot="theme-specimen-action" data-tone="nr" className="font-label bg-nr px-4.5 py-2.5 text-[0.92rem] font-extrabold text-nr-foreground">
-            NR pick
-          </span>
-        </span>
-      </div>
+    <div ref={box} data-slot="theme-specimen-frame" aria-hidden className={cn(SPECIMEN_BOX, "bg-muted")}>
+      {scale !== null && (
+        <iframe
+          key={src}
+          src={src}
+          title=""
+          tabIndex={-1}
+          aria-hidden
+          loading="lazy"
+          onLoad={() => setLoadedSrc(src)}
+          className={cn(
+            "pointer-events-none absolute top-0 left-0 origin-top-left border-0 opacity-0 motion-safe:transition-opacity motion-safe:duration-300",
+            loadedSrc === src && "opacity-100",
+          )}
+          style={{ width: FRAME_W, height: FRAME_H, transform: `scale(${scale})` }}
+        />
+      )}
     </div>
   );
 }

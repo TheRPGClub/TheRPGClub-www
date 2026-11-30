@@ -68,10 +68,16 @@ export function unreleaseWarning(count: number, defaultName: string): string {
   return `Chosen by ${membersText(count)}. They'll see ${defaultName} until it's released again.`;
 }
 
-// Who released a Theme: the member's name, "System" for the seed.
+// Whether the seed released a Theme (`released_by` "system"): the desk says
+// "Released at launch" and names no one.
+export function releasedAtLaunch(entry: Pick<ThemeReleaseEntry, "released_by">): boolean {
+  return entry.released_by === "system";
+}
+
+// Who released a Theme: the member's name; null for the seed (released at
+// launch) or when it was never released.
 export function releaserName(entry: Pick<ThemeReleaseEntry, "released_by" | "released_by_name">): string | null {
-  if (!entry.released_by) return null;
-  if (entry.released_by === "system") return "System";
+  if (!entry.released_by || releasedAtLaunch(entry)) return null;
   return entry.released_by_name ?? entry.released_by;
 }
 

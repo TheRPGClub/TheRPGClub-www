@@ -2,22 +2,26 @@
 
 import { useId } from "react";
 import type { ThemeReleaseEntry } from "@/lib/theme-releases";
+import type { SpecimenPage } from "@/lib/theme-preview";
 import { useThemeRelease } from "@/hooks/use-theme-release";
 import { THEMES } from "@/themes/registry";
-import { ThemeSpecimen } from "./theme-specimen";
+import { cn } from "@/lib/utils";
+import { SPECIMEN_BOX, ThemeSpecimen } from "./theme-specimen";
 import { ThemeStrip } from "./theme-strip";
 
-// One Theme on the specimen sheet: its specimen on top, in its own look, and
-// the desk strip under it. An unreleased Theme's specimen sits behind a
+// One Theme on the specimen sheet: its specimen on top, a live window onto
+// the picked page in that Theme, and the desk strip under it. An unreleased Theme's specimen sits behind a
 // faint veil with a small "Staff only" chip on it, both in the viewer's
 // Theme (themes/*/areas/staff.css). A Theme the API lists that this
 // website has no stylesheet for gets a note in place of a specimen.
 export function ThemeSpecimenCard({
   entry,
+  page,
   defaultName,
   onSaved,
 }: {
   entry: ThemeReleaseEntry;
+  page: SpecimenPage;
   defaultName: string;
   onSaved: (entry: ThemeReleaseEntry) => void;
 }) {
@@ -29,9 +33,9 @@ export function ThemeSpecimenCard({
     <article data-slot="theme-sheet-card" aria-labelledby={headingId} className="flex min-w-0 flex-col overflow-hidden rounded-md border border-border bg-card">
       <div className="relative">
         {theme ? (
-          <ThemeSpecimen theme={theme.name} mode={theme.mode} />
+          <ThemeSpecimen theme={theme.name} page={page} />
         ) : (
-          <p className="grid h-[21.5rem] place-items-center sm:h-[19rem] px-6 text-center text-sm text-dim-foreground lg:h-[23.75rem]">
+          <p className={cn(SPECIMEN_BOX, "grid place-items-center px-6 text-center text-sm text-dim-foreground")}>
             This website can&apos;t draw {entry.name} yet.
           </p>
         )}

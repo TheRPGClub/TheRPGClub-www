@@ -2,13 +2,18 @@
 
 import { useState } from "react";
 import type { ThemeReleaseEntry } from "@/lib/theme-releases";
+import { specimenHref, type SpecimenPage } from "@/lib/theme-preview";
+import { SpecimenSwitcher } from "./specimen-switcher";
 import { ThemeSpecimenCard } from "./theme-specimen-card";
 
 // The specimen sheet (design pick 2026-11-30, www#261): every Theme as a
 // specimen card, two across from lg, one across below, each card as tall as
 // its row's. Rows come from the server's entries; a saved release shows its
 // returned entry only until the refresh brings new entries, which win.
-export function ThemeSheet({ entries }: { entries: ThemeReleaseEntry[] }) {
+// Above it, the switcher picks the page every specimen shows; it starts at
+// the server's `?specimen=` and keeps the URL in step without a navigation.
+export function ThemeSheet({ entries, page: initialPage }: { entries: ThemeReleaseEntry[]; page: SpecimenPage }) {
+  const [page, setPage] = useState(initialPage);
   const [saved, setSaved] = useState<Record<string, ThemeReleaseEntry>>({});
   const [from, setFrom] = useState(entries);
   if (from !== entries) {
@@ -30,11 +35,19 @@ export function ThemeSheet({ entries }: { entries: ThemeReleaseEntry[] }) {
     );
   }
 
+  const pick = (next: SpecimenPage) => {
+    setPage(next);
+    window.history.replaceState(null, "", specimenHref(next));
+  };
+
   return (
-    <div data-slot="theme-sheet" className="mt-6 grid gap-7 lg:grid-cols-2">
-      {rows.map((entry) => (
-        <ThemeSpecimenCard key={entry.key} entry={entry} defaultName={defaultName} onSaved={onSaved} />
-      ))}
-    </div>
+    <>
+      <SpecimenSwitcher value={page} onChange={pick} />
+      <div data-slot="theme-sheet" className="mt-4 grid gap-7 lg:grid-cols-2">
+        {rows.map((entry) => (
+          <ThemeSpecimenCard key={entry.key} entry={entry} page={page} defaultName={defaultName} onSaved={onSaved} />
+        ))}
+      </div>
+    </>
   );
 }

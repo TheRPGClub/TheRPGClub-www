@@ -5,6 +5,7 @@ import {
   membersText,
   releaseDate,
   releasedCount,
+  releasedAtLaunch,
   releaserName,
   releaseReachNote,
   releaseStep,
@@ -60,11 +61,17 @@ describe("the desk's words", () => {
 
   it("names the releaser and the date", () => {
     expect(releaserName(aero)).toBe("Ana");
-    expect(releaserName({ released_by: "system", released_by_name: null })).toBe("System");
+    expect(releaserName({ released_by: "system", released_by_name: null })).toBeNull();
     expect(releaserName({ released_by: "42", released_by_name: null })).toBe("42");
     expect(releaserName({ released_by: null, released_by_name: null })).toBeNull();
     expect(releaseDate("2026-11-30T23:30:00Z")).toBe("30 Nov 2026");
     expect(releaseDate(null)).toBeNull();
+  });
+
+  it("knows a Theme the seed released at launch", () => {
+    expect(releasedAtLaunch({ released_by: "system" })).toBe(true);
+    expect(releasedAtLaunch(aero)).toBe(false);
+    expect(releasedAtLaunch({ released_by: null })).toBe(false);
   });
 
   it("takes only key-shaped Theme keys", () => {
