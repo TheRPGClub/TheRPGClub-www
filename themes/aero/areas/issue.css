@@ -88,10 +88,59 @@
             border-top: 0;
             padding: 0.75rem;
         }
-        /* The round numeral sat on the page ground; in its year's window
-           its notch is the window's white. */
-        [data-slot="gotm-year"] [data-slot="gotm-round-number"] {
-            background: #ffffff;
+        /* The GOTM History's round numeral: an aqua gel bubble floating
+           over the banners' corner (owner pick 2026-11-30, option C), in
+           place of Monthly Issue's ink tab notched into the art. The
+           seals' material in water's colour, so it belongs to neither
+           Category; the numeral in white. */
+        [data-slot="gotm-round-number"] {
+            display: grid;
+            place-items: center;
+            width: 5.75rem;
+            height: 5.75rem;
+            margin: -0.5rem 0 0 -0.5rem;
+            padding: 0;
+            border-radius: 9999px;
+            isolation: isolate;
+            background:
+                radial-gradient(circle at 50% 110%, rgb(255 255 255 / 0.6) 0 16%, rgb(255 255 255 / 0) 40%),
+                radial-gradient(circle at 36% 28%, #d9f6ff 0%, #6fcdec 34%, #1a9cc6 72%, #0d6f96 100%);
+            box-shadow:
+                inset 0 0 0 2px rgb(255 255 255 / 0.6),
+                inset 0 -12px 22px rgb(255 255 255 / 0.3),
+                0 14px 28px -10px rgb(5 50 80 / 0.55),
+                0 0 0 5px rgb(255 255 255 / 0.4);
+            color: #ffffff;
+            font-size: 2.75rem;
+            line-height: 1;
+            letter-spacing: -0.02em;
+            text-shadow: 0 2px 6px rgb(5 50 80 / 0.45);
+            @media (width >= 40rem) {
+                width: 8.25rem;
+                height: 8.25rem;
+                margin: -0.6rem 0 0 -0.75rem;
+                font-size: 4.25rem;
+            }
+            /* A three-digit round steps down a size to clear the rim. */
+            &[data-digits="3"] {
+                font-size: 2.2rem;
+                letter-spacing: -0.04em;
+                @media (width >= 40rem) {
+                    font-size: 3.4rem;
+                }
+            }
+            /* The gel's top light, behind the numeral. */
+            &::before {
+                content: "";
+                position: absolute;
+                z-index: -1;
+                top: 5%;
+                left: 24%;
+                width: 52%;
+                height: 22%;
+                border-radius: 50%;
+                background: linear-gradient(180deg, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0));
+            }
         }
         /* "18 nominated": the member-facing amber, set as type. */
         [data-slot="gotm-round-tag"][data-tone="highlight"] {
