@@ -16,7 +16,7 @@ export function NewsMarkAllSeen({ back }: { back: string }) {
   } satisfies MarkAllSeenState);
 
   return (
-    <form action={formAction} className="flex items-center gap-2">
+    <form data-slot="news-mark-all-seen" action={formAction} className="flex items-center gap-2">
       <Button type="submit" variant="link" size="sm" disabled={pending} className="cursor-pointer px-1">
         <span className="font-label font-bold tracking-[0.07em] uppercase">
           {pending ? "Marking…" : "Mark all seen"}

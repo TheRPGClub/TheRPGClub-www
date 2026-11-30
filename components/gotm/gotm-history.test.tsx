@@ -182,7 +182,7 @@ describe("GotmHistory", () => {
     const html = render([R144], { kind: "gotm" });
     expect(html).toContain('aria-label="Category"');
     expect(html).toContain('aria-label="Year"');
-    expect(html).toMatch(/<a aria-current="page"[^>]*href="\/gotm\?kind=gotm">/);
+    expect(html).toMatch(/<a [^>]*aria-current="page"[^>]*href="\/gotm\?kind=gotm">/);
     expect(html).toContain('href="/gotm?kind=gotm&amp;year=2024"');
     expect(html).not.toContain('name="q"');
     expect(html).not.toContain("<input");
