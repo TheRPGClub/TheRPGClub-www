@@ -45,6 +45,19 @@ export function releasedCount(entries: readonly ThemeReleaseEntry[]): number {
   return entries.filter((e) => e.released).length;
 }
 
+// "1 Theme", "2 Themes".
+export function themesText(count: number): string {
+  return `${count} ${count === 1 ? "Theme" : "Themes"}`;
+}
+
+// The desk header's note on when a release reaches Members: on their next
+// page only while the Themes Feature is Live.
+export function releaseReachNote(state: FeatureState | null): string {
+  if (state === "live") return "Changes reach Members on their next page";
+  if (state === null) return "Releases reach Members only while Themes is Live";
+  return "Releases reach Members once Themes is Live";
+}
+
 // "1 Member", "12 Members".
 export function membersText(count: number): string {
   return `${count} ${count === 1 ? "Member" : "Members"}`;

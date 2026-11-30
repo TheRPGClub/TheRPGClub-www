@@ -46,7 +46,7 @@ describe("ThemeStrip", () => {
 
   it("shows a released Theme's release and its Released / Unreleased control", () => {
     const html = render(aero);
-    expect(html).toContain("Released <strong>30 Nov 2026</strong> by <strong>Ana</strong>");
+    expect(html).toContain('<span class="whitespace-nowrap">Released <strong>30 Nov 2026</strong> by <strong>Ana</strong></span>');
     expect(html).toContain("<strong>12 Members</strong>");
     const items = html.match(/<button[^>]*data-slot="toggle-group-item"[^>]*>/g) ?? [];
     expect(items).toHaveLength(2);
@@ -65,7 +65,14 @@ describe("ThemeStrip", () => {
 
   it("says an unreleased Theme isn't released", () => {
     const html = render({ ...aero, released: false, released_by: null, released_at: null, chosen_count: 1 });
-    expect(html).toContain("Not released · chosen by <strong>1 Member</strong>");
+    expect(html).toContain(
+      '<span class="whitespace-nowrap">Not released</span> · <span class="whitespace-nowrap">chosen by <strong>1 Member</strong></span>',
+    );
+  });
+
+  it("marks a saved release for the Theme's stamp, and nothing before", () => {
+    expect(render(aero)).not.toContain("data-moment");
+    expect(render(aero, { stamped: true })).toContain('data-moment="released"');
   });
 
   it("shows a save's error", () => {
@@ -79,5 +86,7 @@ describe("ThemeSpecimen", () => {
     expect(html).toMatch(/^<div data-theme="aero" data-mode="light" data-slot="theme-specimen" aria-hidden="true"/);
     expect(html).toContain("aero-fonts");
     expect(html).not.toContain("<button");
+    expect(html).toContain('data-slot="theme-specimen-actions"');
+    expect(html).not.toContain("Round 142");
   });
 });

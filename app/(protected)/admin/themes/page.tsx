@@ -1,7 +1,7 @@
 import { apiFetch } from "@/lib/api";
 import { requireAuth } from "@/lib/session";
 import { canUseTier, STAFF_DESK_BACK, staffSection } from "@/lib/staff";
-import { releasedCount, THEMES_FEATURE, type ThemeReleaseEntry } from "@/lib/theme-releases";
+import { releasedCount, releaseReachNote, THEMES_FEATURE, themesText, type ThemeReleaseEntry } from "@/lib/theme-releases";
 import { DeskHeader } from "@/components/templates/desk-header";
 import { ThemeSheet } from "@/components/admin/themes/theme-sheet";
 import { ThemesFeatureBar } from "@/components/admin/themes/themes-feature-bar";
@@ -46,12 +46,12 @@ export default async function ThemesDeskPage() {
             {entries && (
               <>
                 <span className="tabular-nums">
-                  <b>{entries.length} Themes</b> · {releasedCount(entries)} released
+                  <b>{themesText(entries.length)}</b> · {releasedCount(entries)} released
                 </span>
                 <br />
               </>
             )}
-            Changes reach Members on their next page
+            {releaseReachNote(feature)}
           </>
         }
       />

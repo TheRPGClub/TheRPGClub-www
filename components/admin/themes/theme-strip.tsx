@@ -1,36 +1,25 @@
 import { EyeOff } from "lucide-react";
-import { membersText, releaseDate, releaserName, unreleaseWarning, type ThemeReleaseEntry } from "@/lib/theme-releases";
+import { unreleaseWarning, type ThemeReleaseEntry } from "@/lib/theme-releases";
 import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { ReleaseLine } from "./theme-release-line";
 
 export interface StripState {
   confirming: boolean;
   busy: boolean;
   // The state the control shows: the one being saved while a save is on.
   shown: boolean;
+  // A release just saved: the Theme stamps the Released state in.
+  stamped?: boolean;
   error: string | null;
-}
-
-// "Released 30 Nov 2026 by Ana · chosen by 12 Members"; the default says
-// what it is instead.
-function ReleaseLine({ entry }: { entry: ThemeReleaseEntry }) {
-  const chosen = <>chosen by <strong>{membersText(entry.chosen_count)}</strong></>;
-  if (entry.default) return <>The club default · {chosen} · Visitors always see it</>;
-  if (!entry.released) return <>Not released · {chosen}</>;
-  const date = releaseDate(entry.released_at);
-  const by = releaserName(entry);
-  return (
-    <>
-      Released{date && <> <strong>{date}</strong></>}
-      {by && <> by <strong>{by}</strong></>} · {chosen}
-    </>
-  );
 }
 
 // A specimen's desk strip, in the viewer's Theme: the Theme's name on the
 // rule, its release line, and the Released / Unreleased control (a CLUB
 // DEFAULT stamp on the default, which is always released). Unreleasing a
-// Theme Members chose opens a signal-orange confirm inside the strip.
+// Theme Members chose opens a signal-orange confirm inside the strip. A
+// saved release marks the strip data-moment="released", for the Theme to
+// stamp the Released state in with its own motion.
 export function ThemeStrip({
   entry,
   state,
@@ -50,7 +39,11 @@ export function ThemeStrip({
 }) {
   const confirmId = `${headingId}-confirm`;
   return (
-    <div data-slot="theme-strip" className="border-t-2 border-foreground px-4 py-4 sm:px-5.5">
+    <div
+      data-slot="theme-strip"
+      data-moment={state.stamped ? "released" : undefined}
+      className="flex-1 border-t-2 border-foreground px-4 py-4 sm:px-5.5"
+    >
       <div className="grid items-center gap-x-4 gap-y-1.5 sm:grid-cols-[minmax(0,1fr)_auto]">
         <h2 id={headingId} className="font-headline text-[1.7rem] leading-none sm:text-[2rem]">
           {entry.name}

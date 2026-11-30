@@ -6,11 +6,13 @@ import { releaseStep, type ThemeReleaseEntry } from "@/lib/theme-releases";
 
 // One Theme's release strip on the desk: the unrelease confirm, the save in
 // flight and its error. Releasing saves on pick; unreleasing a Theme Members
-// chose opens the confirm first (releaseStep).
+// chose opens the confirm first (releaseStep). `stamped` is set by a release
+// that changed something, for the Theme to play its stamp on the strip.
 export function useThemeRelease(entry: ThemeReleaseEntry, onSaved: (entry: ThemeReleaseEntry) => void) {
   const [confirming, setConfirming] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState<boolean | null>(null);
+  const [stamped, setStamped] = useState(false);
   const [, startTransition] = useTransition();
   const busy = saving !== null;
 
@@ -18,6 +20,7 @@ export function useThemeRelease(entry: ThemeReleaseEntry, onSaved: (entry: Theme
     // One change at a time: a second click while saving is dropped.
     if (busy) return;
     setError(null);
+    setStamped(false);
     setSaving(released);
     startTransition(async () => {
       let result: Awaited<ReturnType<typeof setThemeReleaseAction>>;
@@ -27,9 +30,10 @@ export function useThemeRelease(entry: ThemeReleaseEntry, onSaved: (entry: Theme
         result = { ok: false, error: "Couldn't reach the club's server. Nothing changed." };
       }
       setSaving(null);
-      if (result.ok && result.entry) {
+      if (result.ok) {
         setConfirming(false);
-        onSaved(result.entry);
+        setStamped(released && result.changed !== false);
+        if (result.entry) onSaved(result.entry);
       } else {
         setError(result.error ?? "Couldn't save the change. Try again.");
       }
@@ -53,5 +57,5 @@ export function useThemeRelease(entry: ThemeReleaseEntry, onSaved: (entry: Theme
     setError(null);
   };
 
-  return { confirming, error, busy, shown: saving ?? entry.released, pick, save, cancel };
+  return { confirming, error, busy, stamped, shown: saving ?? entry.released, pick, save, cancel };
 }

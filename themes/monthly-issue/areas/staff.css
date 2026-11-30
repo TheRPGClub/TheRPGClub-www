@@ -127,6 +127,18 @@
         [data-slot="theme-sheet-card"] {
             @apply rounded-xs;
         }
+        /* An unreleased Theme's specimen behind a veil: the stock at about
+           a third, with a faint 45-degree hatch. */
+        [data-slot="theme-specimen-veil"] {
+            background:
+                repeating-linear-gradient(45deg, color-mix(in oklab, var(--foreground) 7%, transparent) 0 1px, transparent 1px 9px),
+                color-mix(in oklab, var(--background) 35%, transparent);
+        }
+        /* A release saved: the Released segment stamps in (burst-stamp,
+           pressed flat upright). */
+        [data-slot="theme-strip"][data-moment="released"] [data-slot="toggle-group-item"][data-tone="live"][aria-pressed="true"] {
+            @apply motion-safe:animate-[burst-stamp_400ms_cubic-bezier(0.16,1,0.3,1)_both];
+        }
 
         /* Settings. The Staff tab's raised panel. */
         [data-slot="preference-list"][data-variant="panel"] {

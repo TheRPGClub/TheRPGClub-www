@@ -6,7 +6,9 @@ import {
   releaseDate,
   releasedCount,
   releaserName,
+  releaseReachNote,
   releaseStep,
+  themesText,
   unreleaseWarning,
   type ThemeReleaseEntry,
 } from "./theme-releases";
@@ -69,5 +71,21 @@ describe("the desk's words", () => {
     expect(isThemeKey("monthly-issue")).toBe(true);
     expect(isThemeKey("../x")).toBe(false);
     expect(isThemeKey(3)).toBe(false);
+  });
+});
+
+describe("themesText", () => {
+  it("counts one Theme and many Themes", () => {
+    expect(themesText(1)).toBe("1 Theme");
+    expect(themesText(2)).toBe("2 Themes");
+  });
+});
+
+describe("releaseReachNote", () => {
+  it("says changes reach Members on their next page only while Themes is Live", () => {
+    expect(releaseReachNote("live")).toBe("Changes reach Members on their next page");
+    expect(releaseReachNote("preview")).toBe("Releases reach Members once Themes is Live");
+    expect(releaseReachNote("off")).toBe("Releases reach Members once Themes is Live");
+    expect(releaseReachNote(null)).toBe("Releases reach Members only while Themes is Live");
   });
 });

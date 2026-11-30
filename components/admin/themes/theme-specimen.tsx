@@ -19,13 +19,10 @@ export function ThemeSpecimen({ theme, mode }: { theme: string; mode: ThemeMode 
       data-mode={mode}
       data-slot="theme-specimen"
       aria-hidden
-      className={`relative h-[21.5rem] overflow-hidden bg-background p-5 sm:h-[19rem] text-foreground sm:p-6 lg:h-[23.75rem] lg:p-7 ${THEME_FONTS[theme] ?? ""}`}
+      className={`relative isolate h-[21.5rem] overflow-hidden bg-background p-5 sm:h-[19rem] text-foreground sm:p-6 lg:h-[23.75rem] lg:p-7 ${THEME_FONTS[theme] ?? ""}`}
     >
       <div data-slot="theme-specimen-page" className="relative flex h-full flex-col font-sans">
-        <span data-slot="theme-specimen-cover-line" className="font-label text-[0.78rem] font-extrabold text-gotm">
-          GOTM · Round 142
-        </span>
-        <span className="mt-3 flex items-start gap-4">
+        <span className="flex items-start gap-4">
           <span data-slot="theme-specimen-numeral" className="font-headline text-[4rem] leading-[0.8] text-gotm sm:text-[5rem]">
             142
           </span>
@@ -51,7 +48,7 @@ export function ThemeSpecimen({ theme, mode }: { theme: string; mode: ThemeMode 
             </span>
           ))}
         </span>
-        <span className="mt-auto flex flex-wrap gap-2 pt-4">
+        <span data-slot="theme-specimen-actions" className="flex flex-wrap gap-2 pt-4">
           <span data-slot="theme-specimen-action" data-tone="gotm" className="font-label bg-gotm px-4.5 py-2.5 text-[0.92rem] font-extrabold text-gotm-foreground">
             View game
           </span>
