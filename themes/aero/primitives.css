@@ -3447,9 +3447,17 @@
         [data-slot="label"][data-variant="choice"]:hover {
             background: #ffffff;
         }
+        /* A picked choice card glows amber inside an amber gel rim. */
         [data-slot="label"]:is([data-variant="choice"], [data-variant="choice-tile"]):has([data-checked]) {
-            background: linear-gradient(180deg, #fffaf0, #ffffff);
-            box-shadow: inset 0 0 0 2px var(--aero-amber-edge), 0 2px 8px rgb(150 90 0 / 0.15);
+            background:
+                var(--aero-gloss),
+                radial-gradient(90% 70% at 50% 100%, rgb(255 210 90 / 0.35) 0%, rgb(255 210 90 / 0) 100%),
+                linear-gradient(180deg, #ffffff, #fff6dc);
+            box-shadow:
+                inset 0 0 0 2px var(--aero-amber-edge),
+                inset 0 1px 0 #ffffff,
+                0 0 0 3px rgb(255 201 58 / 0.3),
+                0 3px 8px -3px rgb(150 90 0 / 0.35);
         }
         [data-slot="label"][data-variant="choice"] small {
             color: var(--faint-foreground);
@@ -4265,10 +4273,16 @@
         [data-slot="tabs-list"][data-variant="masthead"]:not(:has([data-slot="tabs-trigger"] > span:last-child:not(:first-child):not([aria-hidden="true"]))) [data-slot="tabs-trigger"] > span[aria-hidden="true"] {
             display: none;
         }
+        /* /goty's Award envelopes: glass cards with their Award's ink
+           as a tint in the top of the glass (no hard rule); the open one
+           a white glass card in a gel rim of that ink, with a glow. */
         [data-slot="tabs-list"][data-variant="envelope"] [data-slot="tabs-trigger"] {
             border-radius: var(--radius-lg);
-            background: rgb(255 255 255 / 0.55);
-            box-shadow: inset 0 4px 0 var(--tab-ink), inset 0 0 0 1px rgb(255 255 255 / 0.8);
+            background:
+                linear-gradient(180deg, color-mix(in oklab, var(--tab-ink) 22%, transparent) 0%, rgb(255 255 255 / 0) 60%),
+                var(--aero-gloss),
+                rgb(255 255 255 / 0.7);
+            box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.9), 0 1px 3px rgb(16 64 96 / 0.14);
             color: var(--dim-foreground);
         }
         [data-slot="tabs-list"][data-variant="envelope"] [data-slot="tabs-trigger"] b {
@@ -4282,8 +4296,15 @@
             background: rgb(255 255 255 / 0.8);
         }
         [data-slot="tabs-list"][data-variant="envelope"] [data-slot="tabs-trigger"][data-active] {
-            background: var(--aero-gloss), #ffffff;
-            box-shadow: inset 0 4px 0 var(--tab-ink), var(--aero-edge), var(--aero-day);
+            background:
+                linear-gradient(180deg, color-mix(in oklab, var(--tab-ink) 26%, transparent) 0%, rgb(255 255 255 / 0) 60%),
+                var(--aero-gloss),
+                #ffffff;
+            box-shadow:
+                inset 0 0 0 2px var(--tab-ink),
+                inset 0 1px 0 #ffffff,
+                0 0 0 3px color-mix(in oklab, var(--tab-ink) 18%, transparent),
+                var(--aero-day);
             color: var(--foreground);
         }
         [data-slot="tabs-list"][data-variant="envelope"] [data-slot="tabs-trigger"][data-active]::after {
