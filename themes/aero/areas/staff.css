@@ -335,11 +335,71 @@
 
         /* ---- Feedback Board: an aligned grid of glass cards, each headed by
            a status gel band. ---- */
+        /* The board's kinds: a glass capsule of bubble tabs, the open one
+           the gel in its kind's ink; on a phone the names stay whole and
+           the capsule wraps. */
         [data-slot="feedback-kind-tabs"] {
-            border-bottom-color: var(--border-strong);
+            width: fit-content;
+            max-width: 100%;
+            border: 0;
+            border-radius: 9999px;
+            padding: 4px;
+            background: var(--aero-glass);
+            box-shadow: var(--aero-capsule-ring);
+            & > ul {
+                gap: 4px;
+            }
+            & li {
+                flex: none;
+            }
+            /* On a phone the capsule fills the row and each kind fills its
+               own full-width share, its name and count centred. */
+            @media (max-width: 639px) {
+                width: 100%;
+                border-radius: 1.4rem;
+                & > ul {
+                    display: grid;
+                    grid-template-columns: minmax(0, 1fr);
+                }
+                & [data-slot="feedback-kind-tab"] {
+                    justify-content: center;
+                    flex-wrap: wrap;
+                    row-gap: 0.2rem;
+                }
+            }
         }
         [data-slot="feedback-kind-tab"] {
+            align-items: center;
+            gap: 0.5rem;
+            border: 1px solid transparent;
+            border-radius: 9999px;
+            padding: 0.5rem 1.1rem 0.55rem 0.85rem;
             opacity: 1;
+            &::after {
+                display: none;
+            }
+            & > :is([data-slot="feedback-kind-tab-name"], span) {
+                font-weight: 800;
+                font-size: 1.1rem;
+                line-height: 1;
+                @media (min-width: 640px) {
+                    font-size: 1.35rem;
+                }
+            }
+            & [data-slot="feedback-kind-tab-name"] {
+                overflow: visible;
+            }
+            & svg {
+                width: 18px;
+                height: 18px;
+            }
+            &:hover {
+                opacity: 1;
+            }
+            &:focus-visible {
+                outline: 2px solid var(--ring);
+                outline-offset: 2px;
+            }
         }
         /* Off tabs recede by colour (still 4.5:1), never by opacity. */
         [data-slot="feedback-kind-tab"]:not([aria-current]) :is(svg, [data-slot="feedback-kind-tab-name"]) {
@@ -348,28 +408,55 @@
         [data-slot="feedback-kind-tab"]:not([aria-current]) > span {
             color: var(--dim-foreground);
         }
-        [data-slot="feedback-kind-tab"]:not([aria-current]):hover :is(svg, [data-slot="feedback-kind-tab-name"]) {
-            color: var(--k);
+        [data-slot="feedback-kind-tab"]:not([aria-current]):hover {
+            background: rgb(255 255 255 / 0.85);
+            box-shadow: inset 0 0 0 1px var(--border);
+            & :is(svg, [data-slot="feedback-kind-tab-name"]) {
+                color: var(--k);
+            }
         }
-        [data-slot="feedback-kind-tab"][aria-current]::after {
-            height: 4px;
-            border-radius: 9999px;
-            background: linear-gradient(180deg, color-mix(in srgb, var(--k) 45%, #ffffff), var(--k));
+        /* The open tab wears its kind's gel, as the Give feedback head. */
+        [data-slot="feedback-kind-tab"][aria-current] {
+            border-color: var(--kg-edge);
+            background:
+                linear-gradient(180deg, rgb(255 255 255 / calc(var(--kg-gloss) + 0.3)) 0%, rgb(255 255 255 / 0.05) 26%, rgb(255 255 255 / 0.05) 48%, rgb(255 255 255 / 0) 49%),
+                radial-gradient(80% 24% at 50% 100%, var(--kg-glow) 0%, rgb(255 255 255 / 0) 100%),
+                linear-gradient(180deg, var(--kg-top) 0%, var(--kg-mid) 52%, var(--kg-bottom) 100%);
+            box-shadow:
+                inset 0 1px 0 rgb(255 255 255 / 0.55),
+                0 1px 1px color-mix(in oklab, var(--kg-edge) 50%, transparent),
+                0 3px 8px -3px color-mix(in oklab, var(--kg-edge) 70%, transparent);
+            text-shadow: var(--kg-etch);
+            & > :is(svg, [data-slot="feedback-kind-tab-name"], span) {
+                color: var(--kg-on);
+            }
         }
         [data-slot="feedback-status-switch"] {
             overflow: hidden;
+            gap: 3px;
             border: 0;
             border-radius: 9999px;
-            background: var(--aero-gloss), #ffffff;
-            box-shadow: inset 0 0 0 1px var(--border-strong), 0 1px 3px rgb(16 64 96 / 0.15);
+            padding: 3px;
+            background: var(--aero-glass);
+            box-shadow: var(--aero-capsule-ring);
         }
         [data-slot="feedback-status-switch"] > a {
-            border: 0;
+            border: 1px solid transparent;
             border-radius: 9999px;
+            &:not([aria-current]):hover {
+                background: rgb(255 255 255 / 0.85);
+                box-shadow: inset 0 0 0 1px var(--border);
+            }
         }
         [data-slot="feedback-status-switch"] > a[aria-current] {
-            background: var(--aero-gloss), var(--muted);
-            box-shadow: inset 0 -2px 0 var(--k), inset 0 0 0 1px rgb(24 84 150 / 0.25);
+            border-color: var(--aero-gel-blue-edge);
+            background: var(--aero-gel-blue);
+            box-shadow: var(--aero-gel-blue-shadow);
+            color: #ffffff;
+            text-shadow: 0 -1px 0 rgb(0 20 60 / 0.45);
+            & * {
+                color: inherit;
+            }
         }
         [data-slot="feedback-pinned-note"] {
             border-radius: 9999px;
@@ -436,6 +523,209 @@
            eyebrow keeps 4.5:1. */
         :is([data-slot="dialog-content"], [data-slot="sheet-content"]):has([data-slot="feedback-kind-head"])::before {
             background: none;
+        }
+        /* Each kind wears its own gel (bright upper half, glow at the
+           foot), derived from its ink: Feature Requests a deep sky blue
+           with a cyan glow, Suggestions the amber gel under dark amber
+           type, Bug Reports a coral red. White type keeps 4.5:1 on the
+           blue and red; the amber gel carries dark type (7:1). */
+        :is([data-slot="feedback-kind-head"], [data-slot="feedback-kind-tab"]) {
+            --kg-top: color-mix(in oklab, var(--k) 88%, black);
+            --kg-mid: color-mix(in oklab, var(--k) 76%, black);
+            --kg-bottom: color-mix(in oklab, var(--k) 86%, black);
+            --kg-glow: color-mix(in oklab, var(--k) 40%, white);
+            --kg-edge: color-mix(in oklab, var(--k) 60%, black);
+            --kg-gloss: 0.22;
+            --kg-on: #ffffff;
+            --kg-etch: 0 -1px 0 rgb(0 0 0 / 0.28);
+            &[data-kind="feature_request"] {
+                --kg-glow: rgb(120 215 255 / 0.85);
+            }
+            &[data-kind="bug_report"] {
+                --kg-top: color-mix(in oklab, var(--k) 94%, black);
+                --kg-mid: color-mix(in oklab, var(--k) 86%, black);
+                --kg-bottom: color-mix(in oklab, var(--k) 92%, black);
+                --kg-glow: rgb(255 160 130 / 0.8);
+            }
+            &[data-kind="suggestion"] {
+                --kg-top: #ffd25c;
+                --kg-mid: #ffaa1a;
+                --kg-bottom: #ffc23f;
+                --kg-glow: rgb(255 244 180 / 0.95);
+                --kg-edge: #c77800;
+                --kg-gloss: 0.6;
+                --kg-on: #4a2a00;
+                --kg-etch: 0 1px 0 rgb(255 240 200 / 0.6);
+            }
+        }
+        [data-slot="feedback-kind-head"] {
+            background:
+                linear-gradient(180deg, rgb(255 255 255 / var(--kg-gloss)) 0%, rgb(255 255 255 / 0.04) 46%, rgb(255 255 255 / 0) 47%),
+                radial-gradient(70% 34% at 50% 112%, var(--kg-glow) 0%, rgb(255 255 255 / 0) 100%),
+                linear-gradient(180deg, var(--kg-top), var(--kg-mid) 55%, var(--kg-bottom));
+            box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), inset 0 -1px 0 var(--kg-edge);
+            color: var(--kg-on);
+            text-shadow: var(--kg-etch);
+            & [data-slot="dialog-title"] {
+                color: inherit;
+            }
+        }
+        /* Its kind switch: clear gel pills on the band, the picked kind a
+           white gel pill in its ink. */
+        [data-slot="label"][data-variant="kind-switch"] {
+            border-radius: 9999px;
+            padding-inline: 0.85rem;
+            background:
+                linear-gradient(180deg, rgb(255 255 255 / 0.32) 0%, rgb(255 255 255 / 0.1) 48%, rgb(255 255 255 / 0) 49%),
+                rgb(255 255 255 / 0.1);
+            box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.75), 0 1px 3px rgb(0 0 0 / 0.18);
+            color: #ffffff;
+            &:hover {
+                background:
+                    linear-gradient(180deg, rgb(255 255 255 / 0.42) 0%, rgb(255 255 255 / 0.16) 48%, rgb(255 255 255 / 0) 49%),
+                    rgb(255 255 255 / 0.18);
+            }
+            &:has([data-checked]) {
+                background:
+                    linear-gradient(180deg, rgb(255 255 255 / 0.9) 0%, rgb(255 255 255 / 0.4) 48%, rgb(255 255 255 / 0) 49%),
+                    radial-gradient(80% 50% at 50% 100%, #ffffff 0%, rgb(255 255 255 / 0) 100%),
+                    linear-gradient(180deg, #ffffff 0%, #e2eff9 52%, #f6fbff 100%);
+                box-shadow: inset 0 0 0 1px #ffffff, 0 1px 1px rgb(0 0 0 / 0.2), 0 3px 8px -3px rgb(0 0 0 / 0.35);
+                color: var(--k);
+                text-shadow: none;
+            }
+        }
+        /* On the amber gel the clear pills take the band's dark type and
+           an amber rim. */
+        [data-slot="feedback-kind-head"][data-kind="suggestion"] [data-slot="label"][data-variant="kind-switch"]:not(:has([data-checked])) {
+            background:
+                linear-gradient(180deg, rgb(255 255 255 / 0.6) 0%, rgb(255 255 255 / 0.25) 48%, rgb(255 255 255 / 0.1) 49%),
+                rgb(255 255 255 / 0.2);
+            box-shadow: inset 0 0 0 1px rgb(150 90 0 / 0.55), 0 1px 2px rgb(150 90 0 / 0.25);
+            color: var(--kg-on);
+            &:hover {
+                background:
+                    linear-gradient(180deg, rgb(255 255 255 / 0.75) 0%, rgb(255 255 255 / 0.4) 48%, rgb(255 255 255 / 0.2) 49%),
+                    rgb(255 255 255 / 0.3);
+            }
+        }
+        /* The review sheet's Approve / Reject / Duplicate: bubble tabs on
+           a glass capsule, the open one the blue gel, as the news tabs. */
+        [data-slot="tabs-list"][data-variant="desk"] {
+            width: fit-content;
+            max-width: calc(100% - 1.5rem);
+            margin: 0.75rem 0.75rem 0;
+            gap: 3px;
+            border: 0;
+            border-radius: 9999px;
+            padding: 3px;
+            background: var(--aero-glass);
+            box-shadow: var(--aero-capsule-ring);
+        }
+        [data-slot="tabs-list"][data-variant="desk"] [data-slot="tabs-trigger"] {
+            border: 1px solid transparent;
+            border-radius: 9999px;
+            padding: 0.4rem 1rem 0.45rem;
+            color: var(--dim-foreground);
+            &::after {
+                display: none;
+            }
+            &:not([data-active]):hover {
+                background: rgb(255 255 255 / 0.85);
+                box-shadow: inset 0 0 0 1px var(--border);
+                color: var(--foreground);
+            }
+            &[data-active] {
+                border-color: var(--aero-gel-blue-edge);
+                background: var(--aero-gel-blue);
+                box-shadow: var(--aero-gel-blue-shadow);
+                color: #ffffff;
+                text-shadow: 0 -1px 0 rgb(0 20 60 / 0.45);
+            }
+        }
+        /* The repo it opens in (Bot, Website, API): rounded glass cards
+           like the completion slip's choices, the picked one a blue gel
+           ring with a blue gel radio. */
+        [data-slot="label"][data-variant="choice-tile"] {
+            border-radius: var(--radius-lg);
+            background: var(--aero-gloss), rgb(255 255 255 / 0.85);
+            box-shadow: inset 0 0 0 1px var(--border-strong), 0 1px 3px rgb(16 64 96 / 0.12);
+            &:hover {
+                background: var(--aero-gloss), #ffffff;
+                box-shadow: inset 0 0 0 1px var(--gotm), 0 2px 6px rgb(16 64 96 / 0.18);
+            }
+            &:has([data-checked]) {
+                background:
+                    var(--aero-gloss),
+                    radial-gradient(90% 70% at 50% 100%, rgb(120 205 255 / 0.28) 0%, rgb(120 205 255 / 0) 100%),
+                    linear-gradient(180deg, #ffffff 0%, #e6f2fc 100%);
+                box-shadow:
+                    inset 0 0 0 2px var(--gotm),
+                    inset 0 1px 0 #ffffff,
+                    0 0 0 3px rgb(23 105 189 / 0.14),
+                    0 3px 8px -3px rgb(8 50 120 / 0.35);
+            }
+            & [data-slot="radio-group-item"][data-checked] {
+                --gel-top: #1c62b6;
+                --gel-base: #1158b0;
+                --gel-bottom: #1f6cc0;
+                --gel-glow: rgb(120 205 255 / 0.8);
+                --gel-edge: #0b4691;
+                --gel-shade: rgb(8 50 120 / 0.4);
+                --glare-hi: rgb(255 255 255 / 0.6);
+                --glare-lo: rgb(255 255 255 / 0.05);
+                color: #ffffff;
+            }
+        }
+        /* Cancel in the Give feedback card and the review sheet: a clear
+           gel pill beside the gel submit. */
+        :is([data-slot="dialog-content"], [data-slot="sheet-content"]):has([data-slot="feedback-kind-head"]) [data-slot="button"][data-variant="ghost"] {
+            border-radius: 9999px;
+            background: var(--aero-clear);
+            box-shadow: var(--aero-clear-ring);
+            color: var(--foreground);
+            &:hover:not(:disabled) {
+                background: var(--aero-clear-hover);
+                box-shadow: var(--aero-clear-ring-hover);
+            }
+        }
+        /* A desk lane's card: a glass card with its kind's ink as a tint
+           in the top of the glass, not a hard coloured left edge; open,
+           an amber gel rim. */
+        [data-slot="button"][data-variant="lane-card"] {
+            border: 0;
+            border-radius: var(--radius-lg);
+            background:
+                linear-gradient(180deg, color-mix(in oklab, var(--k) 16%, transparent) 0%, rgb(255 255 255 / 0) 55%),
+                var(--aero-gloss),
+                rgb(255 255 255 / 0.92);
+            box-shadow: inset 0 0 0 1px #ffffff, 0 0 0 1px rgb(16 64 96 / 0.1), 0 6px 14px -8px rgb(16 64 96 / 0.4);
+            &:hover {
+                background:
+                    linear-gradient(180deg, color-mix(in oklab, var(--k) 22%, transparent) 0%, rgb(255 255 255 / 0) 55%),
+                    var(--aero-gloss),
+                    #ffffff;
+                box-shadow: inset 0 0 0 1px #ffffff, 0 0 0 1px var(--gotm), 0 8px 18px -8px rgb(16 64 96 / 0.45);
+            }
+            &[aria-expanded="true"] {
+                box-shadow: inset 0 0 0 2px var(--aero-amber-edge), 0 0 0 3px rgb(255 201 58 / 0.3), 0 8px 18px -8px rgb(16 64 96 / 0.45);
+            }
+        }
+        /* The patch rail: the patch being read is an amber gel rim with a
+           glow on a glass row. */
+        [data-slot="patch-rail"] a {
+            border-radius: var(--radius-md);
+            &:hover:not([aria-current]) {
+                background: rgb(255 255 255 / 0.85);
+                box-shadow: inset 0 0 0 1px var(--border);
+            }
+            &[aria-current] {
+                background:
+                    var(--aero-gloss),
+                    radial-gradient(90% 70% at 50% 100%, rgb(255 210 90 / 0.35) 0%, rgb(255 210 90 / 0) 100%),
+                    linear-gradient(180deg, #ffffff, #fff6dc);
+                box-shadow: inset 0 0 0 2px var(--aero-amber-edge), 0 0 0 3px rgb(255 201 58 / 0.3), 0 3px 8px -3px rgb(150 90 0 / 0.35);
+            }
         }
         /* A closed card's reason: an inset glass well, upright, no tape. */
         [data-slot="closed-slip"] {

@@ -45,6 +45,7 @@ export function ProgressCover({
         {state === "done" && (
           <span
             aria-hidden
+            data-slot="progress-cover-check"
             className={cn(
               "absolute top-0 right-0 z-[2] grid place-items-center rounded-tr-sm rounded-bl-sm bg-foreground text-background",
               big ? "size-[26px]" : "size-5",
@@ -55,6 +56,8 @@ export function ProgressCover({
         )}
         <span
           aria-hidden
+          data-slot="progress-cover-tag"
+          data-quiet={tag.quiet || undefined}
           className={cn(
             "absolute z-[2] rounded-xs bg-background/86",
             big ? "bottom-1.5 left-1.5" : "bottom-1 left-1",

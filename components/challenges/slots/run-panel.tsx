@@ -84,7 +84,6 @@ function RunBody({
       matrix={matrix}
       own={own}
       pastPlay={page.challenge.slots?.counts_past_play ?? false}
-      owner={name}
     >
       <RunPanelHeader
         title={member ? `${name}'s Run` : `Your Run · from ${run.slots?.first_year ?? "…"}`}

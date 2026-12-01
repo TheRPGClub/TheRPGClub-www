@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   coverState,
   dialArcs,
+  dialGlass,
+  playedCount,
   clampDone,
   dialPercent,
   formatPlaytime,
@@ -192,5 +194,41 @@ describe("clampDone", () => {
     expect(clampDone(18, 16)).toBe(16);
     expect(clampDone(-1, 16)).toBe(0);
     expect(clampDone(3, 0)).toBe(0);
+  });
+});
+
+describe("dialGlass", () => {
+  const geo = { width: 200, stroke: 21 };
+  it("is null for an empty meter", () => {
+    expect(dialGlass(0, 0, geo)).toBeNull();
+  });
+  it("draws a bead per game, the done ones first, inside the stroke", () => {
+    const glass = dialGlass(2, 11, geo)!;
+    expect(glass.rail).toBeNull();
+    expect(glass.beads).toHaveLength(11);
+    expect(glass.beads!.map((b) => b.on)).toEqual([true, true, ...Array(9).fill(false)]);
+    expect(glass.beads![0].r).toBeLessThanOrEqual(9.5);
+    expect(glass.beads![0].cx).toBeLessThan(glass.beads![10].cx);
+  });
+  it("marks played games after the done ones, then the unplayed", () => {
+    const glass = dialGlass(2, 6, geo, 3)!;
+    expect(glass.beads!.map((b) => b.state)).toEqual(["done", "done", "played", "played", "played", "unplayed"]);
+    expect(dialGlass(5, 6, geo, 3)!.beads!.map((b) => b.state)).toEqual([...Array(5).fill("done"), "played"]);
+  });
+  it("counts a game played but not done", () => {
+    expect(
+      playedCount([
+        { done: true, playtime_minutes: 300 },
+        { done: false, playtime_minutes: 45 },
+        { done: false, playtime_minutes: 0 },
+      ]),
+    ).toBe(1);
+  });
+  it("turns into a rail and band past the bead limit", () => {
+    const glass = dialGlass(30, 60, geo)!;
+    expect(glass.beads).toBeNull();
+    expect(glass.rail!.track).toMatch(/^M /);
+    expect(glass.rail!.band).toMatch(/^M /);
+    expect(dialGlass(0, 60, geo)!.rail!.band).toBeNull();
   });
 });

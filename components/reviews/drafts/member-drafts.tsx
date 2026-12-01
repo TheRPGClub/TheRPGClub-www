@@ -32,7 +32,7 @@ export function MemberDrafts({
             {read.total} · only you see these
           </span>
           {more && (
-            <Link href="/reviews/drafts" className={`${headingLinkClass} ml-auto`}>
+            <Link href="/reviews/drafts" data-slot="heading-link" className={`${headingLinkClass} ml-auto`}>
               All {draftCount(read.total)}
               <ArrowRight aria-hidden />
             </Link>
