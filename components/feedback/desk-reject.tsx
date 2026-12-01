@@ -13,11 +13,11 @@ import { Textarea } from "@/components/ui/textarea";
 import { Toggle } from "@/components/ui/toggle";
 import { cn } from "@/lib/utils";
 import { DeskFormFoot } from "./desk-form-foot";
-import type { DeskSheetActions } from "./desk-sheet";
+import type { DeskReviewActions } from "./desk-review-dialog";
 
 const CAPTION = "font-label block text-[0.8rem] font-bold tracking-[0.06em] text-faint-foreground";
 
-// Reject in the review Sheet: the reason its author will read. A Bug Report
+// Reject in the review dialog: the reason its author will read. A Bug Report
 // offers "Can't reproduce" and "Working as intended" as quick picks; a pick
 // fills the reason, which stays editable. The confirm is signal orange.
 export function DeskReject({
@@ -25,7 +25,7 @@ export function DeskReject({
   onClose,
   onDecided,
   onGone,
-}: { feedback: Feedback; onClose: () => void } & DeskSheetActions) {
+}: { feedback: Feedback; onClose: () => void } & DeskReviewActions) {
   const [reason, setReason] = useState("");
   const action = useDeskAction(() => onGone(feedback.feedback_id));
   const picks = rejectPicksFor(feedback.kind);

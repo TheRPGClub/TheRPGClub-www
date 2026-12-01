@@ -71,9 +71,7 @@ export function CompletionForm({
               <Trash2 aria-hidden />Remove from Completed
             </Button>
           )}
-          <Button type="button" variant="inverse-outline" className="max-sm:flex-1" onClick={onCancel} disabled={log.pending}>
-            Cancel
-          </Button>
+          <Button type="button" variant="inverse-outline" className="max-sm:flex-1" onClick={onCancel} disabled={log.pending}>Cancel</Button>
           <Button type="submit" variant="inverse" className="max-sm:flex-[2]" disabled={log.pending}>
             {log.pending ? <Loader2 aria-hidden className="motion-safe:animate-spin" /> : log.editing ? <Check aria-hidden /> : <Flag aria-hidden />}
             {log.editing ? "Save" : "Log it"}
@@ -92,7 +90,7 @@ export function CompletionForm({
           max={values.finished ?? today}
           other={values.finished}
           error={problems.started}
-          sub={log.startedFromNowPlaying ? <><Gamepad2 aria-hidden className="size-3" />From Now Playing</> : values.started ? null : "Leave it if unsure"}
+          sub={log.startedFromNowPlaying ? <><Gamepad2 aria-hidden className="size-3" />From Now Playing</> : null}
         />
         <p className="font-label flex flex-col items-center gap-0.5 pt-7 text-center text-[0.7rem] leading-tight font-bold tracking-[0.07em] text-background/62 uppercase">
           <ArrowRight aria-hidden className="size-4 text-background" />
@@ -101,6 +99,7 @@ export function CompletionForm({
         <DateField
           variant="block"
           label="Finished"
+          optional
           value={values.finished}
           onChange={(day) => set("finished", day)}
           today={today}

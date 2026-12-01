@@ -7,7 +7,7 @@ import { kindMeta } from "@/lib/feedback";
 import { changeFeedbackKindAction } from "@/app/actions/feedback-review";
 import { useDeskAction } from "@/hooks/use-desk-action";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetClose, SheetContent } from "@/components/ui/sheet";
+import { Dialog, DialogClose, DialogContent } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DeskApprove } from "./desk-approve";
 import { DeskDuplicate } from "./desk-duplicate";
@@ -16,16 +16,17 @@ import type { DeskDecision } from "./desk-notice";
 import { DeskReject } from "./desk-reject";
 import { KindHeader } from "./kind-header";
 
-export interface DeskSheetActions {
+export interface DeskReviewActions {
   onDecided: (decision: DeskDecision) => void;
   onGone: (id: number) => void;
 }
 
-// The review Sheet from the right (full width on phones): the inked header
-// with the three-way kind switch, the Feedback's fields read-only, then
-// Approve / Reject / Duplicate. A kind change saves at once and moves the
-// card to its new lane.
-export function DeskSheet({
+// The review dialog, a modal like the Give feedback one (the kind-card
+// dialog, owner's call 2026-12-01, was a Sheet from the right): the inked
+// header with the three-way kind switch, the Feedback's fields read-only,
+// then Approve / Reject / Duplicate. A kind change saves at once and moves
+// the card to its new lane.
+export function DeskReviewDialog({
   feedback,
   open,
   onClose,
@@ -35,16 +36,16 @@ export function DeskSheet({
   open: boolean;
   onClose: () => void;
   onChanged: (f: Feedback) => void;
-} & DeskSheetActions) {
+} & DeskReviewActions) {
   return (
-    <Sheet open={open} onOpenChange={(next) => !next && onClose()}>
+    <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
       {/* Keyed so one Feedback's refusal doesn't show on the next one opened. */}
-      {feedback && <DeskSheetBody key={feedback.feedback_id} feedback={feedback} onClose={onClose} {...rest} />}
-    </Sheet>
+      {feedback && <DeskReviewBody key={feedback.feedback_id} feedback={feedback} onClose={onClose} {...rest} />}
+    </Dialog>
   );
 }
 
-function DeskSheetBody({
+function DeskReviewBody({
   feedback,
   onClose,
   onChanged,
@@ -54,7 +55,7 @@ function DeskSheetBody({
   feedback: Feedback;
   onClose: () => void;
   onChanged: (f: Feedback) => void;
-} & DeskSheetActions) {
+} & DeskReviewActions) {
   const kindAction = useDeskAction(() => onGone(feedback.feedback_id));
 
   function changeKind(kind: FeedbackKind) {
@@ -63,11 +64,11 @@ function DeskSheetBody({
   }
 
   return (
-    <SheetContent
-      side="right"
+    <DialogContent
+      variant="kind-card"
       showCloseButton={false}
       style={{ "--k": kindMeta(feedback.kind).ink } as CSSProperties}
-      className="gap-0 overflow-y-auto p-0 data-[side=right]:w-full data-[side=right]:sm:max-w-[440px]"
+      className="max-h-[calc(100dvh-2rem)] w-[calc(100%-1.5rem)] max-w-[640px] gap-0 p-0 sm:max-h-[calc(100dvh-4rem)] sm:p-0"
     >
       <KindHeader
         kind={feedback.kind}
@@ -77,10 +78,10 @@ function DeskSheetBody({
         onKind={changeKind}
         disabled={kindAction.pending}
         end={
-          <SheetClose render={<Button variant="inverse-ghost" size="icon-sm" className="self-start" />}>
+          <DialogClose render={<Button variant="inverse-ghost" size="icon-sm" className="self-start" />}>
             <X aria-hidden />
             <span className="sr-only">Close</span>
-          </SheetClose>
+          </DialogClose>
         }
       />
       {kindAction.error && (
@@ -106,6 +107,6 @@ function DeskSheetBody({
           <DeskDuplicate feedback={feedback} onClose={onClose} onDecided={onDecided} onGone={onGone} />
         </TabsContent>
       </Tabs>
-    </SheetContent>
+    </DialogContent>
   );
 }
