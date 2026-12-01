@@ -3715,6 +3715,54 @@
             box-shadow: none;
             background: transparent;
         }
+        /* A switcher (the Codex's order, a date's precision, a release's
+           kind): its options on a glass capsule, the picked one the blue
+           gel. */
+        [data-slot="toggle-group"][data-variant="switcher"] {
+            gap: 3px;
+            border-radius: 9999px;
+            padding: 3px;
+            background: var(--aero-glass);
+            box-shadow: var(--aero-capsule-ring);
+        }
+        [data-slot="toggle-group-item"][data-variant="switcher"] {
+            border-radius: 9999px;
+            color: var(--dim-foreground);
+        }
+        [data-slot="toggle-group-item"][data-variant="switcher"]:not([aria-pressed="true"]):hover {
+            background: rgb(255 255 255 / 0.85);
+            box-shadow: inset 0 0 0 1px var(--border);
+            color: var(--foreground);
+        }
+        /* The Codex date card: each part of the date in a recessed glass
+           well, the month's caret beside it. */
+        [data-slot="drawer-card"] [data-slot="input"][data-variant="readout"],
+        [data-slot="drawer-card"] [data-slot="select-trigger"][data-variant="bare"] {
+            border-radius: 12px;
+            padding: 0.08em 0.22em 0.04em;
+            background: linear-gradient(180deg, #eaf4fa 0, #ffffff 0.4em);
+            box-shadow: var(--aero-well);
+            text-decoration: none;
+        }
+        /* The day and the year set as big as the month, as Monthly Issue
+           sets all three. */
+        [data-slot="drawer-card"] [data-slot="input"][data-variant="readout"] {
+            font: inherit;
+            line-height: 1;
+        }
+        [data-slot="drawer-card"] [data-slot="input"][data-variant="readout"]:is(:hover, :focus),
+        [data-slot="drawer-card"] [data-slot="select-trigger"][data-variant="bare"]:is(:hover, :focus-visible, [aria-expanded="true"]) {
+            background: linear-gradient(180deg, #eaf4fa 0, #ffffff 0.4em);
+            box-shadow: inset 0 1px 2px rgb(16 64 96 / 0.16), inset 0 0 0 1.5px var(--gotm), 0 0 0 3px rgb(23 105 189 / 0.14);
+            color: var(--foreground);
+        }
+        [data-slot="drawer-card"] [data-slot="select-trigger"][data-variant="bare"] [data-slot="select-trigger-icon"] {
+            color: var(--gotm);
+        }
+        [data-slot="drawer-card"] :is([data-slot="input"], [data-slot="select-trigger"]):disabled {
+            background: rgb(255 255 255 / 0.5);
+            box-shadow: inset 0 0 0 1px var(--border);
+        }
         [data-slot="toggle"][data-variant="toolbar"] {
             position: relative;
             border-radius: 10px;
