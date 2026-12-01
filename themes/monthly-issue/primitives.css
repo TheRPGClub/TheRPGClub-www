@@ -238,9 +238,9 @@
                 }
             }
         }
-        /* The carousel's arrows are round. */
+        /* The carousel's arrows are square, like every other button. */
         :is([data-slot="carousel-previous"], [data-slot="carousel-next"])[data-size] {
-            @apply rounded-full;
+            @apply rounded-sm;
         }
         /* The combobox's open trigger stays clear. */
         [data-slot="input-group-button"][data-variant][data-pressed] {
@@ -1701,6 +1701,35 @@
             }
             &[data-selected] {
                 @apply bg-highlight/10 font-bold text-highlight opacity-100 shadow-[inset_0_0_0_2px_var(--color-highlight)];
+            }
+        }
+        /* The calendar's drill-down (owner pick, 2026-12-01): the month's
+           name is a button in its own Anton caps over a rule that turns
+           yellow on hover and focus. The year and month cells are hard tiles
+           like the days: the one on show stroked in ink, the picked one
+           ringed yellow, today's with the short GOTM-red bar. */
+        [data-slot="calendar-nav"] {
+            @apply disabled:opacity-35;
+        }
+        [data-slot="calendar-drill"] {
+            @apply font-headline cursor-pointer rounded-none border-b-2 border-border text-[1.3rem] leading-none uppercase transition-colors hover:border-highlight hover:text-highlight focus-visible:border-highlight focus-visible:text-highlight focus-visible:ring-0 motion-reduce:transition-none;
+            svg {
+                @apply size-3.5 text-faint-foreground [stroke-width:3];
+            }
+        }
+        [data-slot="calendar-cell"] {
+            @apply font-headline cursor-pointer rounded-none text-[1.15rem] leading-none text-foreground uppercase shadow-[inset_0_0_0_1px_var(--color-border)] transition-colors hover:bg-muted motion-reduce:transition-none;
+            &[data-current] {
+                @apply shadow-[inset_0_0_0_1.5px_var(--color-foreground)];
+            }
+            &[data-today] {
+                @apply after:absolute after:bottom-2 after:left-1/2 after:h-0.5 after:w-4 after:-translate-x-1/2 after:bg-gotm;
+            }
+            &[data-disabled] {
+                @apply text-faint-foreground opacity-35 shadow-none;
+            }
+            &[data-selected] {
+                @apply bg-highlight/10 text-highlight opacity-100 shadow-[inset_0_0_0_2px_var(--color-highlight)];
             }
         }
         /* The paper slip's fields (api#451): Paper stock with ink type, so

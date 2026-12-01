@@ -1,6 +1,6 @@
 "use client";
 
-import { useTransition } from "react";
+import { useState, useTransition } from "react";
 import { ArrowLeft } from "lucide-react";
 import { moveSlotAction } from "@/app/actions/challenge-slots";
 import type { MovableGame } from "@/lib/challenges/slots";
@@ -13,33 +13,31 @@ import { YearChoices } from "@/components/challenges/slots/year-choices";
 export type ShownGame = MovableGame & { tag?: "past" | "moved" | null };
 
 const TAG_LINE = {
-  past: (owner: string) => `Cleared before the Run started, picked by ${owner}.`,
-  moved: (owner: string) => `Moved here by ${owner} from another year it was released in.`,
+  past: "Cleared before the Run started, picked by you.",
+  moved: "Moved here by you from another year it was released in.",
 };
 
 // Move a game (surface brief challenges-slots): choose one of the Run's
 // Cleared games that fits an open year, then the year. From a Cleared tile it
-// opens on that game; on another member's Run (or an ended one) it only shows
-// the game, which is the phone's way to see a tile's cover. A refusal goes to
-// the panel's notice slip.
+// opens on that game. A refusal goes to the panel's notice slip.
 export function MoveDialog({
   runId,
   state,
   games,
-  canMove,
-  owner,
   onState,
 }: {
   runId: number;
   state: { game: ShownGame | null } | null;
   games: MovableGame[];
-  canMove: boolean;
-  owner: string;
   onState: (state: { game: ShownGame | null } | null) => void;
 }) {
   const setNotice = useRunNotice();
   const [pending, startTransition] = useTransition();
-  const game = state?.game ?? null;
+  // While the dialog animates closed, keep drawing what it showed, so the
+  // game list never flashes in behind a closing game.
+  const [shown, setShown] = useState(state);
+  if (state && state !== shown) setShown(state);
+  const game = (state ?? shown)?.game ?? null;
   const move = (target: MovableGame, year: number) =>
     startTransition(async () => {
       setNotice(null);
@@ -56,7 +54,7 @@ export function MoveDialog({
           <DialogDescription>
             {game
               ? game.year
-                ? `Fills ${game.year}.${game.tag ? ` ${TAG_LINE[game.tag](canMove ? "you" : owner)}` : ""}`
+                ? `Fills ${game.year}.${game.tag ? ` ${TAG_LINE[game.tag]}` : ""}`
                 : "Cleared, waiting for an open year it was released in."
               : "A Cleared game can fill any open year it was released in."}
           </DialogDescription>
@@ -65,16 +63,14 @@ export function MoveDialog({
           <div className="grid grid-cols-[96px_1fr] items-start gap-4">
             <GameCover title={game.title} coverUrl={game.cover_url} className="w-24" fallbackClassName="text-sm" />
             <div className="space-y-3">
-              {canMove && (
-                <YearChoices
-                  label="Move it to"
-                  years={game.moveYears}
-                  pending={pending}
-                  empty="No other open year of your Run fits it."
-                  onPick={(year) => move(game, year)}
-                />
-              )}
-              {canMove && games.length > 1 && (
+              <YearChoices
+                label="Move it to"
+                years={game.moveYears}
+                pending={pending}
+                empty="No other open year of your Run fits it."
+                onPick={(year) => move(game, year)}
+              />
+              {games.length > 1 && (
                 <Button type="button" variant="ghost" size="sm" onClick={() => onState({ game: null })}>
                   <ArrowLeft aria-hidden /> Another game
                 </Button>

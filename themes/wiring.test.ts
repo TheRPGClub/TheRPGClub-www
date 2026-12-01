@@ -46,9 +46,9 @@ describe("every Theme is wired in", () => {
   );
 
   it.each(folders.filter((name) => existsSync(path.join(root, "themes", name, "fonts.ts"))))(
-    "gives the %s Theme's fonts their classes in themes/index.ts",
+    "gives the %s Theme's fonts their classes in themes/fonts.ts",
     (name) => {
-      expect(read("themes/index.ts")).toMatch(new RegExp(`"${name}":`));
+      expect(read("themes/fonts.ts")).toMatch(new RegExp(`"${name}":`));
     },
   );
 });

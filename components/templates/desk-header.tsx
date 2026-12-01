@@ -35,7 +35,7 @@ export function DeskHeader({
         {title}
       </h1>
       {side && (
-        <div className="font-label text-[0.9rem] leading-[1.4] tracking-[0.08em] text-faint-foreground md:text-right [&_b]:font-bold [&_b]:text-foreground">
+        <div className="font-label text-[0.9rem] leading-[1.4] tracking-[0.08em] text-pretty text-faint-foreground md:text-right [&_b]:font-bold [&_b]:text-foreground">
           {side}
         </div>
       )}

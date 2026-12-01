@@ -19,7 +19,7 @@ export function ShelfChips({ chips }: { chips: ShelfChip[] }) {
         const Icon = SHELF_ICONS[chip.list];
         return (
           <li key={chip.list} className="contents">
-            <Badge tone="shelf" className="h-7 gap-1.5 px-2.25">
+            <Badge tone="shelf" data-list={chip.list} className="h-7 gap-1.5 px-2.25">
               <Icon aria-hidden />
               {chip.label}
               {chip.figure && <span data-part="figure">{chip.figure}</span>}
