@@ -287,18 +287,22 @@
             [data-slot="conquered-stamp"] b {
                 font-size: 1.05rem;
             }
-            /* A phone's dial column is narrow: the pill drops its date, which
-               the "You" line already gives. */
+            /* A phone's dial column is narrow: the pill stacks its date
+               under the word. */
             @media (width < 40rem) {
                 margin-top: 0.4rem;
                 [data-slot="conquered-stamp"] {
-                    padding: 0.2rem 0.6rem;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: 0.1rem;
+                    padding: 0.25rem 0.7rem;
+                    border-radius: 0.9rem;
                 }
                 [data-slot="conquered-stamp"] b {
-                    font-size: 0.8rem;
+                    font-size: 0.82rem;
                 }
                 [data-slot="conquered-stamp"] small {
-                    display: none;
+                    font-size: 0.56rem;
                 }
             }
         }

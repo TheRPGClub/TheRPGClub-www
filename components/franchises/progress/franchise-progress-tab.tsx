@@ -44,7 +44,7 @@ export function FranchiseProgressTab({ franchiseId, progress }: { franchiseId: n
           </ButtonLink>
         </div>
       )}
-      <ProgressDials progress={shown} name={name} markName={real} markSrc={avatar} />
+      <ProgressDials progress={shown} />
       <Legend />
       <ProgressWall key={shown.user_id} progress={shown} />
       <ProgressMembers franchiseId={franchiseId} members={members} viewerId={yours.user_id} selectedId={theirs?.user_id ?? null} />
