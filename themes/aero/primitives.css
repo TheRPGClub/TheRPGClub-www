@@ -3621,63 +3621,96 @@
             opacity: 0.5;
             filter: saturate(0.3);
         }
+        /* The ruler (a review's score and facets): faint ticks over a
+           recessed glass rail; the range a gel band in the ruler's ink
+           (GOTM blue unless toned), the thumb a pearl gel pebble on it. */
         [data-slot="slider"][data-variant="ruler"] {
-            --ruler-ink: var(--foreground);
-            --ruler-tick: 10px;
-            --ruler-band: 6px;
-        }
-        [data-slot="slider"][data-variant="ruler"][data-tone="gotm"] {
             --ruler-ink: var(--gotm);
+            --ruler-edge: #0b4691;
+            --ruler-tick: 9px;
+            --ruler-band: 8px;
         }
         [data-slot="slider"][data-variant="ruler"][data-tone="nr"] {
             --ruler-ink: var(--nr);
+            --ruler-edge: #165210;
         }
         [data-slot="slider"][data-variant="ruler"][data-size="sm"] {
-            --ruler-tick: 8px;
-            --ruler-band: 5px;
+            --ruler-tick: 7px;
+            --ruler-band: 7px;
         }
         [data-slot="slider"][data-variant="ruler"] [data-slot="slider-track"] {
-            border-radius: 0;
             box-shadow: none;
             background:
-                linear-gradient(var(--border-strong), var(--border-strong)) bottom / 100% var(--ruler-band) no-repeat,
-                repeating-linear-gradient(90deg, var(--faint-foreground) 0 1px, transparent 1px 10%) 0 calc(100% - var(--ruler-band) - 2px) / 100% var(--ruler-tick) no-repeat,
-                repeating-linear-gradient(90deg, var(--border-strong) 0 1px, transparent 1px 2%) 0 calc(100% - var(--ruler-band) - 2px) / 100% calc(var(--ruler-tick) / 2) no-repeat;
+                linear-gradient(180deg, rgb(16 64 96 / 0.22) 0, rgb(16 64 96 / 0.08) 2px, rgb(255 255 255 / 0) 3px) bottom / 100% var(--ruler-band) no-repeat,
+                linear-gradient(180deg, #d4e3ec, #eef6fa) bottom / 100% var(--ruler-band) no-repeat,
+                repeating-linear-gradient(90deg, var(--faint-foreground) 0 1px, transparent 1px 10%) 0 calc(100% - var(--ruler-band) - 3px) / 100% var(--ruler-tick) no-repeat,
+                repeating-linear-gradient(90deg, var(--border-strong) 0 1px, transparent 1px 2%) 0 calc(100% - var(--ruler-band) - 3px) / 100% calc(var(--ruler-tick) / 2) no-repeat;
+            border-radius: 0 0 4px 4px;
         }
         [data-slot="slider"][data-variant="ruler"] [data-slot="slider-range"] {
-            border-radius: 9999px;
+            border-radius: 0;
             box-shadow: none;
-            background: linear-gradient(180deg, rgb(255 255 255 / 0.55) 0 45%, rgb(255 255 255 / 0) 50%), var(--ruler-ink);
+            background: none;
+            &::after {
+                content: "";
+                position: absolute;
+                inset: auto 0 0;
+                height: var(--ruler-band);
+                border-radius: 9999px;
+                background:
+                    linear-gradient(180deg, rgb(255 255 255 / 0.6) 0 42%, rgb(255 255 255 / 0) 48%),
+                    linear-gradient(180deg, color-mix(in oklab, var(--ruler-ink) 82%, white), var(--ruler-ink) 55%, color-mix(in oklab, var(--ruler-ink) 88%, white));
+                box-shadow: inset 0 0 0 1px var(--ruler-edge), 0 1px 3px -1px var(--ruler-edge);
+            }
         }
         [data-slot="slider"][data-variant="ruler"] [data-slot="slider-thumb"] {
             translate: -50% 0;
             border-radius: 0;
-            background: linear-gradient(var(--ruler-ink), var(--ruler-ink)) center / 2px 100% no-repeat;
+            background: none;
             box-shadow: none;
             color: var(--ruler-ink);
         }
         [data-slot="slider"][data-variant="ruler"] [data-slot="slider-thumb"]::before {
             content: "";
             position: absolute;
-            inset: -4px 0 auto;
-            height: 12px;
-            border-radius: 9999px 9999px 9999px 9999px / 80% 80% 100% 100%;
-            background: radial-gradient(55% 45% at 50% 28%, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0) 100%), var(--ruler-ink);
-            clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%);
-            box-shadow: 0 1px 2px rgb(16 64 96 / 0.4);
+            inset: auto auto calc(var(--ruler-band) / 2) 50%;
+            width: 16px;
+            height: 16px;
+            translate: -50% 50%;
+            border-radius: 9999px;
+            clip-path: none;
+            background:
+                radial-gradient(55% 40% at 50% 26%, #ffffff, rgb(255 255 255 / 0) 100%),
+                linear-gradient(180deg, #ffffff, #d6e5ef);
+            box-shadow: 0 0 0 1px rgb(16 64 96 / 0.32), 0 2px 5px rgb(16 64 96 / 0.4);
+        }
+        [data-slot="slider"][data-variant="ruler"][data-size="sm"] [data-slot="slider-thumb"]::before {
+            width: 13px;
+            height: 13px;
+        }
+        [data-slot="slider"][data-variant="ruler"] [data-slot="slider-thumb"]:is(:hover, [data-dragging])::before {
+            box-shadow: 0 0 0 1px rgb(16 64 96 / 0.32), 0 2px 5px rgb(16 64 96 / 0.4), 0 0 0 5px rgb(23 105 189 / 0.18);
         }
         [data-slot="slider"][data-tone="year-ruler"] [data-slot="slider-track"] {
             background: transparent;
             box-shadow: none;
         }
+        /* The year ruler's span: a pale blue gel window over the years,
+           its ends blue gel pebbles. */
         [data-slot="slider"][data-tone="year-ruler"] [data-slot="slider-range"] {
-            background: rgb(23 105 189 / 0.12);
-            box-shadow: inset 0 0 0 1.5px var(--gotm);
+            border-radius: 9999px;
+            background:
+                linear-gradient(180deg, rgb(255 255 255 / 0.7) 0 42%, rgb(255 255 255 / 0) 50%),
+                linear-gradient(180deg, rgb(160 210 250 / 0.4), rgb(23 105 189 / 0.22));
+            box-shadow: inset 0 0 0 1.5px rgb(23 105 189 / 0.7), 0 2px 6px -2px rgb(8 50 120 / 0.35);
         }
         [data-slot="slider"][data-tone="year-ruler"] [data-slot="slider-thumb"] {
             border-radius: 9999px;
-            background: linear-gradient(180deg, #2474c8, #1158b0);
-            box-shadow: 0 0 0 3px #ffffff, 0 2px 4px rgb(16 64 96 / 0.4);
+            background:
+                radial-gradient(55% 35% at 50% 22%, rgb(255 255 255 / 0.75), rgb(255 255 255 / 0) 100%),
+                linear-gradient(180deg, #2474c8, #1158b0 55%, #2272c6);
+            box-shadow: 0 0 0 1px #0b4691, 0 0 0 3px #ffffff, 0 2px 5px rgb(16 64 96 / 0.4);
+            width: 14px;
         }
     }
     [data-theme="aero"] {
