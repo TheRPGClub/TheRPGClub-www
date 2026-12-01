@@ -1436,6 +1436,29 @@
             outline: 2px solid var(--challenge-tint-hi);
             outline-offset: 0;
         }
+        /* The Franchise meters' colours (owner call 2026-12-01): a Cleared
+           year a green gel bead, an open year white glass, the birth year
+           a blue gel ring. */
+        :is([data-slot="lane-cell"], [data-slot="lane-key"]) {
+            --bead-ink: #2f9a2a;
+            &:not([data-state="cleared"], [data-state="fits"], [data-state="none"]) {
+                background: rgb(255 255 255 / 0.7);
+                box-shadow: inset 0 0 0 1px rgb(16 64 96 / 0.2), inset 0 1px 0 #ffffff, 0 1px 2px rgb(16 64 96 / 0.1);
+            }
+            &[data-state="cleared"] {
+                box-shadow: inset 0 0 0 1px #1d6513, 0 1px 2px rgb(16 70 10 / 0.3);
+            }
+            &[data-first] {
+                outline: 2px solid #1769bd;
+                box-shadow: 0 0 0 4px rgb(23 105 189 / 0.18);
+            }
+            &[data-first][data-state="cleared"] {
+                box-shadow: inset 0 0 0 1px #1d6513, 0 0 0 4px rgb(23 105 189 / 0.18);
+            }
+        }
+        [data-slot="lane-key"][data-state="first"] {
+            outline-color: #1769bd;
+        }
         [data-slot="lane-cell"] {
             height: 1.25rem;
             @container (min-width: 480px) {
