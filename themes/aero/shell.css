@@ -220,6 +220,34 @@
         [data-slot="sidebar-footer"] {
             border-color: rgb(16 64 96 / 0.12);
         }
+        /* A nav row under the pointer is a clear gel pill (a two-line
+           group-view row a rounded gel window), its name deep blue, not a
+           flat square with amber type. */
+        [data-slot="sidebar-menu-button"]:not([data-active]):hover {
+            border-radius: 9999px;
+            background: var(--aero-gloss), rgb(255 255 255 / 0.78);
+            box-shadow: inset 0 0 0 1px #ffffff, 0 1px 3px rgb(16 64 96 / 0.16);
+            color: var(--foreground);
+            & span {
+                color: var(--gotm);
+            }
+            & .text-faint-foreground, & .text-dim-foreground {
+                color: var(--dim-foreground);
+            }
+        }
+        [data-slot="sidebar-menu-button"][data-variant="entry"]:not([data-active]):hover {
+            border-radius: 14px;
+        }
+        /* A group view's heading in mixed case over a soft etched line. */
+        [data-slot="sidebar-group-view"] > div[aria-hidden] {
+            height: 1px;
+            background: rgb(16 64 96 / 0.16);
+            box-shadow: 0 1px 0 rgb(255 255 255 / 0.85);
+        }
+        [data-slot="button"][data-variant="sidebar-back"] {
+            text-transform: none;
+            letter-spacing: 0.01em;
+        }
         /* The icon rail's slide-out group panel: white frosted glass like
            the sidebar's nav, so its rows read over the scene. It sits
            outside the sidebar's backdrop, so the frost is nearly opaque. */

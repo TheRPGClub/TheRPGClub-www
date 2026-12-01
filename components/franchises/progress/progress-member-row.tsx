@@ -78,15 +78,15 @@ function Segments({ meter }: { meter: FranchiseProgressMeter }) {
   const done = clampDone(meter.done, meter.total);
   if (meter.total > 40) {
     return (
-      <span aria-hidden className="flex h-2.5 min-w-0 flex-1 overflow-hidden rounded-[1px] bg-muted">
-        <i className="bg-foreground" style={{ width: `${(done / meter.total) * 100}%` }} />
+      <span aria-hidden data-slot="member-rail" className="flex h-2.5 min-w-0 flex-1 overflow-hidden rounded-[1px] bg-muted">
+        <i data-slot="member-rail-band" className="bg-foreground" style={{ width: `${(done / meter.total) * 100}%` }} />
       </span>
     );
   }
   return (
-    <span aria-hidden className="flex h-2.5 min-w-0 flex-1 gap-0.5">
+    <span aria-hidden data-slot="member-segments" className="flex h-2.5 min-w-0 flex-1 gap-0.5">
       {Array.from({ length: meter.total }, (_, i) => (
-        <i key={i} className={cn("flex-1 rounded-[1px]", i < done ? "bg-foreground" : "bg-muted")} />
+        <i key={i} data-slot="member-segment" data-on={i < done || undefined} className={cn("flex-1 rounded-[1px]", i < done ? "bg-foreground" : "bg-muted")} />
       ))}
     </span>
   );

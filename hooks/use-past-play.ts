@@ -8,8 +8,8 @@ import { settlePastPlay, type PastPlay } from "@/lib/challenges/slot-requests";
 // their Run that fit an open year, read when the picker opens and again
 // (debounced) as the title search changes. A newer read wins over a slower
 // older one; a read that fails or throws shows its error and always ends
-// the loading state.
-export function usePastPlay(runId: number, open: boolean) {
+// the loading state. A new `refreshKey` (the Run's open years) reads again.
+export function usePastPlay(runId: number, open: boolean, refreshKey = "") {
   const [query, setQuery] = useState("");
   const [items, setItems] = useState<PastPlay[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -40,7 +40,7 @@ export function usePastPlay(runId: number, open: boolean) {
       current = false;
       clearTimeout(timer);
     };
-  }, [runId, open, query]);
+  }, [runId, open, query, refreshKey]);
 
   return { query, setQuery, items, error, loading };
 }

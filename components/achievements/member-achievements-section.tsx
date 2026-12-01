@@ -27,7 +27,7 @@ export function MemberAchievementsSection({
         title={<span id="achievements">Achievements</span>}
         count={summary.totals.unlocks}
         action={
-          <Link href={href} className={headingLinkClass}>
+          <Link href={href} data-slot="heading-link" className={headingLinkClass}>
             See all
             <ArrowRight aria-hidden />
           </Link>

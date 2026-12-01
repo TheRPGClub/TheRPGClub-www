@@ -68,7 +68,7 @@ export function PanelBoard({
   const freshLeft = !opened && fresh.some((key) => hidden.includes(key));
 
   return (
-    <section aria-labelledby="around-the-club" className="space-y-5">
+    <section data-slot="panel-board" data-editing={editing || undefined} aria-labelledby="around-the-club" className="space-y-5">
       <SectionHeading
         title={<span id="around-the-club">Around the club</span>}
         action={
@@ -95,7 +95,7 @@ export function PanelBoard({
         }
       />
       {editing && (
-        <p className="font-label -mt-2 text-[0.78rem] font-bold tracking-[0.08em] text-faint-foreground">
+        <p data-slot="dashboard-edit-hint" className="font-label -mt-2 text-[0.78rem] font-bold tracking-[0.08em] text-faint-foreground">
           <span className="hidden pointer-fine:inline">Editing · drag a panel to move it</span>
           <span className="pointer-fine:hidden">Editing · press and hold a panel to move it</span>
         </p>

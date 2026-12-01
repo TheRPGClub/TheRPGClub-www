@@ -6,6 +6,7 @@ import {
   type FranchiseTile,
 } from "@/lib/franchises/browse";
 import { Progress } from "@/components/ui/progress";
+import { ProgressBeads } from "./progress-beads";
 import { BoxSetFan } from "@/components/franchises/index/box-set-fan";
 import { BoxSetTag } from "@/components/franchises/index/box-set-tag";
 import { CountLine } from "@/components/franchises/index/count-line";
@@ -47,6 +48,7 @@ export function BoxSetTile({ tile }: { tile: FranchiseTile }) {
             aria-label={`Your Mainline: ${tile.progress.done} of ${tile.progress.total}`}
             className="flex-1"
           />
+          <ProgressBeads done={tile.progress.done} total={tile.progress.total} />
         </div>
       )}
       <BoxSetTag tile={tile} />

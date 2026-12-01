@@ -35,7 +35,7 @@ export function RoadmapPage({
           (boardHref || actions) && (
             <>
               {boardHref && (
-                <Link href={boardHref} className={headingLinkClass}>
+                <Link href={boardHref} data-slot="heading-link" className={headingLinkClass}>
                   Want something? Ask on the Feedback Board
                   <ArrowRight aria-hidden />
                 </Link>

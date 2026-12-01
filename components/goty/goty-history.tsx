@@ -17,7 +17,7 @@ export function GotyHistory({ years }: { years: GotyVote[] }) {
             key={vote.year}
             className="grid gap-3 border-b border-border py-5 md:grid-cols-[9rem_minmax(0,1fr)] md:gap-5"
           >
-            <p className="font-headline text-5xl leading-[0.8] md:text-[4.5rem]">{vote.year}</p>
+            <p data-slot="goty-history-year" className="font-headline text-5xl leading-[0.8] md:text-[4.5rem]">{vote.year}</p>
             <div className="grid gap-5 md:grid-cols-3">
               {vote.awards.map((award) => (
                 <HistoryAward key={award.award} award={award} />
