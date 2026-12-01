@@ -25,9 +25,20 @@ const STATUSES: Statuses = {
   bot: { state: "online", detail: "Last checked 12s ago" },
 };
 
-const render = (props: Partial<Parameters<typeof AboutPage>[0]> = {}) =>
+const CHECKED_AT = "2026-12-01T20:40:00.000Z";
+
+const render = (
+  { statuses = STATUSES, ...props }: Partial<Omit<Parameters<typeof AboutPage>[0], "status">> & { statuses?: Statuses } = {},
+) =>
   renderToStaticMarkup(
-    <AboutPage latestPatch={null} versions={null} statuses={STATUSES} developers={developerLinks(false)} {...props} />,
+    <AboutPage
+      latestPatch={null}
+      versions={null}
+      status={{ statuses, checkedAt: CHECKED_AT }}
+      developers={developerLinks(false)}
+      canOpenFeedback={false}
+      {...props}
+    />,
   );
 
 // Each status chip's opening tag, in page order.
@@ -141,15 +152,20 @@ describe("AboutPage", () => {
     expect(html.indexOf('href="https://github.com/mfagerstrom"')).toBeLessThan(html.indexOf('href="https://github.com/xergg"'));
     expect(html).toContain('src="https://github.com/mfagerstrom.png?size=144"');
     expect(html).not.toContain('href="/members/');
+    for (const login of ["mfagerstrom", "xergg"]) {
+      expect(html).toMatch(new RegExp(`<a[^>]*href="https://github.com/${login}"[^>]*target="_blank"[^>]*rel="noreferrer"`));
+    }
   });
 
   it("links a signed-in reader to the developers' member pages with their Discord avatars", () => {
     const members = [member("317765099165057026", "xerhash"), member("191938640413327360", "merphhash")];
     const html = render({ developers: developerLinks(true, members) });
     expect(html.indexOf('href="/members/191938640413327360"')).toBeLessThan(html.indexOf('href="/members/317765099165057026"'));
-    expect(html).toContain("https://cdn.discordapp.com/avatars/191938640413327360/merphhash.png?size=144");
-    expect(html).toContain("https://cdn.discordapp.com/avatars/317765099165057026/xerhash.png?size=144");
+    // 256: Discord's CDN only serves power-of-two sizes (144 broke the image).
+    expect(html).toContain("https://cdn.discordapp.com/avatars/191938640413327360/merphhash.png?size=256");
+    expect(html).toContain("https://cdn.discordapp.com/avatars/317765099165057026/xerhash.png?size=256");
     expect(html).not.toContain('href="https://github.com/mfagerstrom"');
+    expect(html).not.toMatch(/<a[^>]*href="\/members\/[^"]*"[^>]*target=/);
   });
 
   it("still links a signed-in reader to member pages when the directory can't be read", () => {
@@ -158,9 +174,15 @@ describe("AboutPage", () => {
     expect(html).toContain('src="/api/members/191938640413327360/avatar"');
   });
 
-  it("points to the Feedback Board", () => {
-    const html = render();
+  it("points to the Feedback Board when the reader can open it", () => {
+    const html = render({ canOpenFeedback: true });
     expect(text(html)).toContain("Want to help, or found a bug? Tell us on the Feedback Board");
     expect(html).toContain('href="/feedback"');
+  });
+
+  it("leaves the Feedback Board line out when the reader can't open it", () => {
+    const html = render({ canOpenFeedback: false });
+    expect(text(html)).not.toContain("Want to help");
+    expect(html).not.toContain('href="/feedback"');
   });
 });

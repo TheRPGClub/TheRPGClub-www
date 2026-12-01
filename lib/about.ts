@@ -65,7 +65,9 @@ export const githubAvatar = (login: string) => `${GITHUB}/${login}.png?size=144`
 // Signed in, each developer opens their member page with their Discord
 // avatar (from the member directory rows read by Discord id; a missing row
 // falls back to their stored avatar). A Visitor, who can't open member
-// pages, gets their GitHub profile and GitHub avatar.
+// pages, gets their GitHub profile and GitHub avatar. The Discord avatar is
+// asked at MEMBER_PICTURE_SIZE: Discord's CDN refuses sizes that aren't a
+// power of two (144 broke the image).
 export function developerLinks(signedIn: boolean, members: readonly UserSummary[] | null = null): DeveloperLink[] {
   return DEVELOPERS.map((dev) => {
     if (!signedIn) {
@@ -76,7 +78,7 @@ export function developerLinks(signedIn: boolean, members: readonly UserSummary[
       name: dev.name,
       role: dev.role,
       href: `/members/${dev.discordId}`,
-      avatar: memberPictureSrc(row ?? { user_id: dev.discordId }, 144),
+      avatar: memberPictureSrc(row ?? { user_id: dev.discordId }),
     };
   });
 }

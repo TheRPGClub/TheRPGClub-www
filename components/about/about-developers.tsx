@@ -5,13 +5,20 @@ import { SectionHeading } from "@/components/templates/page-header";
 
 const FEEDBACK_PATH = "/feedback";
 
+// A member page is a route in this app (next/link); a GitHub profile opens
+// in a new tab, as the repo and tool links do.
+const NEW_TAB = { target: "_blank", rel: "noreferrer" };
+
 function Developer({ dev }: { dev: DeveloperLink }) {
+  const internal = dev.href.startsWith("/");
+  const Anchor = internal ? Link : "a";
   return (
     <Tooltip>
       <TooltipTrigger
         render={
-          <a
+          <Anchor
             href={dev.href}
+            {...(internal ? {} : NEW_TAB)}
             aria-label={`${dev.name}, ${dev.role}`}
             data-slot="about-developer"
             className="group/dev flex items-center gap-3 rounded-[3px] transition-colors hover:text-highlight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-highlight"
@@ -25,7 +32,7 @@ function Developer({ dev }: { dev: DeveloperLink }) {
               className="size-18 shrink-0 rounded-full bg-muted ring-2 ring-transparent transition-shadow group-hover/dev:ring-highlight"
             />
             {dev.name}
-          </a>
+          </Anchor>
         }
       />
       <TooltipContent>{dev.role}</TooltipContent>
@@ -33,9 +40,30 @@ function Developer({ dev }: { dev: DeveloperLink }) {
   );
 }
 
+function FeedbackLine() {
+  return (
+    <p className="text-dim-foreground">
+      Want to help, or found a bug?{" "}
+      <Link
+        href={FEEDBACK_PATH}
+        className="font-semibold text-foreground underline decoration-border-strong underline-offset-4 hover:text-highlight"
+      >
+        Tell us on the Feedback Board
+      </Link>
+    </p>
+  );
+}
+
 // The page's close: one centred line, "Made by (avatar) merph518 & (avatar)
-// Xer", each name's role in a tooltip, then where to help or report a bug.
-export function AboutDevelopers({ developers }: { developers: readonly DeveloperLink[] }) {
+// Xer", each name's role in a tooltip, then where to help or report a bug
+// for a reader who can open the Feedback Board.
+export function AboutDevelopers({
+  developers,
+  canOpenFeedback,
+}: {
+  developers: readonly DeveloperLink[];
+  canOpenFeedback: boolean;
+}) {
   return (
     <section data-slot="about-developers" className="space-y-8">
       <SectionHeading title="Developers" />
@@ -49,15 +77,7 @@ export function AboutDevelopers({ developers }: { developers: readonly Developer
             </span>
           ))}
         </p>
-        <p className="text-dim-foreground">
-          Want to help, or found a bug?{" "}
-          <Link
-            href={FEEDBACK_PATH}
-            className="font-semibold text-foreground underline decoration-border-strong underline-offset-4 hover:text-highlight"
-          >
-            Tell us on the Feedback Board
-          </Link>
-        </p>
+        {canOpenFeedback && <FeedbackLine />}
       </div>
     </section>
   );
