@@ -123,7 +123,8 @@ export type StaffSectionKey =
   | "images"
   | "feedback"
   | "completions"
-  | "features";
+  | "features"
+  | "themes";
 
 // The `/admin` sections, each with the lowest tier that can use it. The desk
 // (`/admin`) lists the ones the viewer passes, grouped by area; the sidebar's
@@ -346,6 +347,15 @@ export const STAFF_SECTIONS: readonly StaffSection[] = [
     blurb: "Set each Feature Off, Preview or Live for the site and the bot.",
     line: "Set each Feature Off, Preview or Live, for the site and the bot.",
     jobKinds: ["feature_flag_changed"],
+  },
+  {
+    key: "themes",
+    href: "/admin/themes",
+    label: "Themes",
+    tier: "admin",
+    group: "flags",
+    blurb: "Release or unrelease each Theme, seeing it in its own look.",
+    line: "Release or unrelease each Theme; a release reaches Members once Themes is Live.",
   },
 ];
 

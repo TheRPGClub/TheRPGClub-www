@@ -238,9 +238,9 @@
                 }
             }
         }
-        /* The carousel's arrows are round. */
+        /* The carousel's arrows are square, like every other button. */
         :is([data-slot="carousel-previous"], [data-slot="carousel-next"])[data-size] {
-            @apply rounded-full;
+            @apply rounded-sm;
         }
         /* The combobox's open trigger stays clear. */
         [data-slot="input-group-button"][data-variant][data-pressed] {

@@ -1,6 +1,7 @@
 import { dialArcs, dialPercent, formatPlaytime } from "@/lib/franchises/progress";
 import type { FranchiseProgressMeter } from "@/lib/franchises/types";
 import { cn } from "@/lib/utils";
+import { DialGlass } from "@/components/franchises/progress/dial-glass";
 
 // One dial (pick 1E): an upward semicircle with a segment per game, the
 // done ones in paper, then N/M in Anton, the % and the dial's Playtime. On
@@ -14,12 +15,15 @@ const GEO = { width: 200, stroke: 21 };
 
 export function ProgressDial({
   meter,
+  played = 0,
   label,
   shortLabel,
   empty,
   stamp,
 }: {
   meter: FranchiseProgressMeter;
+  // Games in this meter played but not finished (the glass dial shows them).
+  played?: number;
   label: string;
   // The phone's label ("Everything" for "Mainline + spin-offs").
   shortLabel?: string;
@@ -40,6 +44,7 @@ export function ProgressDial({
           {dial.segments.map((s, i) => (
             <path
               key={i}
+              data-slot="dial-arc"
               d={s.d}
               fill="none"
               strokeDasharray={dial.empty ? "3 5" : undefined}
@@ -50,6 +55,7 @@ export function ProgressDial({
               )}
             />
           ))}
+          <DialGlass done={meter.done} total={meter.total} played={played} geo={GEO} />
         </svg>
         <div className="mt-1.5 flex flex-col items-center lg:absolute lg:inset-x-0 lg:bottom-0 lg:mt-0">
           {pct === null ? (

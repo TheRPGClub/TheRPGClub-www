@@ -84,7 +84,7 @@ export function SectionLink({
   ...props
 }: Omit<ComponentProps<typeof Link>, "className">) {
   return (
-    <Link {...props} className={headingLinkClass}>
+    <Link {...props} data-slot="heading-link" className={headingLinkClass}>
       {children}
       <ArrowRight aria-hidden />
     </Link>

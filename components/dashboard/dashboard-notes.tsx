@@ -13,7 +13,7 @@ export function NoRound() {
         This round&apos;s Game of the Month hasn&apos;t been decided. Once the
         vote is in, the winners land here.
       </p>
-      <Link href="/gotm" className={headingLinkClass}>
+      <Link href="/gotm" data-slot="heading-link" className={headingLinkClass}>
         Full history
         <ArrowRight aria-hidden />
       </Link>

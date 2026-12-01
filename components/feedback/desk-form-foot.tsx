@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 
-// The foot of a review tab in the Sheet: its refusal, if any, then Cancel
-// (closes the Sheet) and the tab's own submit.
+// The foot of a review tab in the review dialog: its refusal, if any, then Cancel
+// (closes the dialog) and the tab's own submit.
 export function DeskFormFoot({
   error,
   pending,

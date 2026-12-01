@@ -32,7 +32,7 @@ export function NewsShowAll({
         title={`${total} new`}
         count={filters.since ? `since ${sinceLabel(filters.since, now)}` : null}
         action={
-          <Link href={back} className={headingLinkClass}>
+          <Link href={back} data-slot="heading-link" className={headingLinkClass}>
             <ArrowLeft aria-hidden />
             Back to Catch-up
           </Link>

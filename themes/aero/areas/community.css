@@ -197,8 +197,10 @@
         [data-slot="your-run-chip"] {
             border-radius: 9999px;
             background:
-                linear-gradient(180deg, rgb(255 255 255 / 0.26) 0%, rgb(255 255 255 / 0.02) 30%, rgb(255 255 255 / 0) 49%),
-                linear-gradient(180deg, color-mix(in srgb, var(--challenge-tint) 76%, #000000), color-mix(in srgb, var(--challenge-tint) 62%, #000000));
+                linear-gradient(180deg, rgb(255 255 255 / 0.5) 0%, rgb(255 255 255 / 0.06) 26%, rgb(255 255 255 / 0.06) 48%, rgb(255 255 255 / 0) 49%),
+                radial-gradient(80% 26% at 50% 100%, color-mix(in srgb, var(--challenge-tint) 45%, #ffffff) 0%, rgb(255 255 255 / 0) 100%),
+                linear-gradient(180deg, color-mix(in srgb, var(--challenge-tint) 80%, #000000), color-mix(in srgb, var(--challenge-tint) 62%, #000000) 55%, color-mix(in srgb, var(--challenge-tint) 74%, #000000));
+            box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--challenge-tint) 50%, #000000), 0 1px 1px rgb(0 40 20 / 0.3), 0 3px 8px -3px rgb(0 40 20 / 0.4);
             padding: 5px 12px;
             letter-spacing: 0;
             color: #ffffff;
@@ -273,6 +275,12 @@
             padding-inline: 9px;
             letter-spacing: 0;
             font-weight: 700;
+            /* A solid chip (the Edition) is a gel in its own fill. */
+            &:not([class*="bg-foreground"]) {
+                background-image: linear-gradient(180deg, rgb(255 255 255 / 0.45) 0%, rgb(255 255 255 / 0.06) 26%, rgb(255 255 255 / 0.06) 48%, rgb(255 255 255 / 0) 49%);
+                box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.18), 0 1px 1px rgb(0 40 20 / 0.3), 0 3px 8px -3px rgb(0 40 20 / 0.4);
+                text-shadow: 0 -1px 0 rgb(0 0 0 / 0.3);
+            }
             /* The quiet chips are white glass, not a wash over the art. */
             &[class*="bg-foreground"] {
                 background: rgb(255 255 255 / 0.92);
@@ -321,12 +329,105 @@
                 border-radius: 10px;
             }
         }
+        /* An open year is a glass tile (no dashed outline); a past year
+           to pick from lifts to a blue gel rim on hover; a year a running
+           game fits glows in the Challenge's tint. Empty ghost years are
+           faint wells. */
         [data-slot="year-tile"] {
-            border-radius: 10px;
-            background: linear-gradient(180deg, rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.4));
-            &[data-fits] {
-                background: linear-gradient(180deg, color-mix(in srgb, var(--challenge-tint) 8%, #ffffff), color-mix(in srgb, var(--challenge-tint) 16%, #ffffff));
+            border-radius: 12px;
+            border-style: solid;
+            &[data-variant="open"] {
+                border-color: rgb(255 255 255 / 0.95);
+                background: var(--aero-gloss), linear-gradient(180deg, rgb(255 255 255 / 0.92), rgb(240 248 253 / 0.86));
+                box-shadow: 0 1px 2px rgb(16 64 96 / 0.12), 0 6px 14px -8px rgb(16 64 96 / 0.4);
             }
+            &[data-variant="ghost"] {
+                border-color: transparent;
+                background: rgb(255 255 255 / 0.35);
+                box-shadow: inset 0 1px 2px rgb(16 64 96 / 0.12), inset 0 0 0 1px rgb(16 64 96 / 0.08);
+            }
+            /* A year you can fill now (www#270's picker): sky glass with a
+               blue gel rim, the meters' blue for "something to finish". */
+            &[data-fits] {
+                border: 1.5px solid #1769bd;
+                background:
+                    var(--aero-gloss),
+                    radial-gradient(90% 40% at 50% 100%, rgb(120 205 255 / 0.35) 0%, rgb(255 255 255 / 0) 100%),
+                    linear-gradient(180deg, #f2f8fe, #dcecfb);
+                box-shadow: inset 0 1px 0 #ffffff, 0 0 0 3px rgb(23 105 189 / 0.14), 0 6px 14px -8px rgb(8 50 120 / 0.45);
+                b {
+                    color: #1769bd;
+                }
+                small {
+                    font-weight: 700;
+                    color: var(--foreground);
+                }
+            }
+        }
+        [data-slot="button"][data-variant="pool-tile"]:is(:hover, :focus-visible) [data-slot="year-tile"] {
+            border-color: var(--gotm);
+            box-shadow: 0 0 0 3px rgb(23 105 189 / 0.16), 0 8px 18px -8px rgb(8 50 120 / 0.5);
+        }
+        [data-slot="button"][data-variant="pool-tile"]:is(:hover, :focus-visible) [data-slot="year-tile"][data-fits] {
+            background:
+                var(--aero-gloss),
+                radial-gradient(90% 40% at 50% 100%, rgb(120 205 255 / 0.55) 0%, rgb(255 255 255 / 0) 100%),
+                linear-gradient(180deg, #e8f3fd, #cce3f8);
+            box-shadow: inset 0 1px 0 #ffffff, 0 0 0 4px rgb(23 105 189 / 0.22), 0 8px 18px -8px rgb(8 50 120 / 0.55);
+        }
+        /* A Cleared year: on a phone (no cover) a green gel tile, the
+           meters' done; over a cover its year is a white glass pill. */
+        [data-slot="year-tile-cleared"] {
+            border-radius: 12px;
+            background:
+                linear-gradient(180deg, rgb(255 255 255 / 0.5) 0%, rgb(255 255 255 / 0.08) 42%, rgb(255 255 255 / 0) 44%),
+                radial-gradient(80% 40% at 50% 100%, rgb(180 245 120 / 0.55) 0%, rgb(255 255 255 / 0) 100%),
+                linear-gradient(180deg, #3aa832 0%, #22801b 55%, #2f9a2a 100%);
+            box-shadow: inset 0 0 0 1px #165210, inset 0 1px 0 rgb(255 255 255 / 0.5), 0 3px 8px -3px rgb(16 70 10 / 0.45);
+            color: #ffffff;
+            text-shadow: 0 -1px 0 rgb(0 30 10 / 0.4);
+        }
+        [data-slot="year-tile-year"] {
+            top: 0.3rem;
+            left: 0.3rem;
+            padding: 0.2rem 0.45rem 0.15rem;
+            border-radius: 9999px;
+            background: var(--aero-gloss), rgb(255 255 255 / 0.88);
+            box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.95), 0 1px 4px rgb(16 64 96 / 0.35);
+            backdrop-filter: blur(4px);
+            font-size: 0.8rem;
+            text-shadow: none;
+        }
+        /* The picker cover's "Add to 1992" / "Move to 1992": a blue gel
+           pill floating over the cover's foot, mixed case. */
+        [data-slot="fill-cover-action"] {
+            inset-inline: 0.45rem;
+            bottom: 0.45rem;
+            border-radius: 9999px;
+            padding-block: 0.45rem;
+            background:
+                linear-gradient(180deg, rgb(255 255 255 / 0.5) 0%, rgb(255 255 255 / 0.06) 45%, rgb(255 255 255 / 0) 46%),
+                radial-gradient(80% 40% at 50% 100%, rgb(120 205 255 / 0.7) 0%, rgb(255 255 255 / 0) 100%),
+                linear-gradient(180deg, #1c62b6 0%, #1158b0 55%, #1f6cc0 100%);
+            box-shadow: inset 0 0 0 1px #0b4691, inset 0 1px 0 rgb(255 255 255 / 0.5), 0 4px 10px -2px rgb(8 50 120 / 0.5);
+            color: #ffffff;
+            font-size: 0.8rem;
+            letter-spacing: 0.01em;
+            text-transform: none;
+            text-shadow: 0 -1px 0 rgb(0 20 60 / 0.45);
+        }
+        /* The year picker's rows: mixed-case labels, a glass well when empty. */
+        [data-slot="year-shelf-title"] {
+            font-size: 0.95rem;
+            font-weight: 800;
+            letter-spacing: 0.01em;
+            text-transform: none;
+        }
+        [data-slot="year-shelf-empty"] {
+            border: 0;
+            border-radius: var(--radius-xl);
+            background: rgb(255 255 255 / 0.55);
+            box-shadow: inset 0 1px 2px rgb(16 64 96 / 0.14), inset 0 0 0 1px rgb(16 64 96 / 0.08);
         }
 
         /* Secret Santa: advent doors as upright panes of holly glass with
@@ -599,6 +700,19 @@
         }
         [data-slot="fact-band"] {
             box-shadow: inset 0 4px 0 color-mix(in srgb, var(--codex-fact) 60%, #ffffff), var(--aero-edge), var(--aero-day);
+        }
+        /* "Another one" beside "Read the story": the same clear gel pill,
+           not a bare ghost. */
+        [data-slot="fact-band"] [data-slot="button"][data-variant="ghost"] {
+            background: var(--aero-gloss), rgb(255 255 255 / 0.8);
+            box-shadow: inset 0 0 0 1px var(--border-strong), 0 1px 3px rgb(16 64 96 / 0.14);
+            &:hover {
+                background: var(--aero-gloss), #ffffff;
+                box-shadow: inset 0 0 0 1px var(--gotm), 0 2px 6px rgb(16 64 96 / 0.2);
+            }
+            svg {
+                color: var(--gotm);
+            }
         }
 
         /* The Lore shelf: spines lie down as horizontal glass capsules, one
@@ -887,16 +1001,26 @@
             }
             &[data-today] {
                 position: relative;
-                box-shadow: inset 0 0 0 2px var(--gotm), inset 0 0 0 4px rgb(255 255 255 / 0.9);
-                background: var(--aero-sky-wash);
+                background: linear-gradient(180deg, rgb(23 105 189 / 0.1), rgb(23 105 189 / 0.03) 5rem);
+                box-shadow: none;
             }
         }
         [data-slot="release-calendar-date"] {
             border-radius: 9999px;
         }
+        /* Today's date floats in a blue gel bubble. */
         [data-slot="release-calendar-day"][data-today] [data-slot="release-calendar-date"] {
-            box-shadow: inset 0 -2px 0 var(--gotm);
-            border-radius: 0;
+            display: inline-grid;
+            place-items: center;
+            min-width: 2.1em;
+            height: 2.1em;
+            margin: -0.3em 0 0 -0.4em;
+            padding-inline: 0.3em;
+            border: 1px solid var(--aero-gel-blue-edge);
+            background: var(--aero-gel-blue);
+            box-shadow: var(--aero-gel-blue-shadow);
+            color: #ffffff;
+            text-shadow: 0 -1px 0 rgb(0 20 60 / 0.45);
         }
         [data-slot="release-agenda-group"] {
             border-color: rgb(16 64 96 / 0.1);
@@ -971,6 +1095,58 @@
         [data-slot="panel-new-chip"] {
             padding: 1px 7px;
             font-size: 0.7rem;
+        }
+        /* Edit mode: roomy glass cards with real air between them. The
+           hint is a glass chip (the scene shows through bare type), each
+           panel's control strip a sunken glass well, the tray's cards
+           padded like the panels. */
+        [data-slot="panel-board"][data-editing] {
+            & > :not(:last-child) {
+                margin-block-end: 1.75rem;
+            }
+            & > div:has([data-slot="dashboard-panel"]),
+            & > div > div:has(> div > [data-slot="dashboard-panel"]) {
+                gap: 1.75rem;
+            }
+        }
+        [data-slot="dashboard-edit-hint"] {
+            width: fit-content;
+            margin-top: -0.5rem;
+            border-radius: 9999px;
+            padding: 0.45rem 1rem;
+            background: var(--community-window);
+            box-shadow: var(--aero-edge), 0 1px 3px rgb(16 64 96 / 0.16);
+            color: var(--dim-foreground);
+            letter-spacing: 0.02em;
+        }
+        [data-slot="dashboard-panel"][data-editing] {
+            padding: 1.5rem 1.75rem 1.25rem;
+            @media (max-width: 639px) {
+                padding: 1.25rem 1.25rem 1rem;
+            }
+        }
+        [data-slot="panel-controls"] {
+            height: 3.5rem;
+            margin-block: 1rem 1.1rem;
+            border-radius: 9999px;
+            padding-inline: 1.25rem 0.85rem;
+            background: rgb(23 105 189 / 0.06);
+            box-shadow: var(--community-well);
+        }
+        [data-slot="hidden-tray"] {
+            padding: 1.75rem;
+            @media (max-width: 639px) {
+                padding: 1.25rem;
+            }
+            & > ul {
+                gap: 1.25rem;
+            }
+        }
+        [data-slot="hidden-panel"] {
+            padding: 1.1rem 1.25rem 0.9rem;
+            & > div:last-child {
+                padding-top: 0.6rem;
+            }
         }
 
         /* ---------------------------------------------------------------
@@ -1091,6 +1267,88 @@
             box-shadow: var(--aero-edge), var(--aero-day);
             padding: 0.5rem 0.875rem;
         }
+        /* A Challenge's views (Runs, The Pool, Proposals): bubble tabs on
+           the strip, the open one the blue gel, as the news tabs. */
+        [data-slot="challenge-view-switch"]:has(> nav) {
+            align-items: center;
+            padding: 0.375rem;
+            & > nav {
+                gap: 0.25rem;
+                max-width: 100%;
+                overflow-x: auto;
+                scrollbar-width: none;
+            }
+            & > div {
+                padding-inline: 0.5rem;
+            }
+        }
+        [data-slot="challenge-view-switch"] > nav > a {
+            align-items: baseline;
+            border: 1px solid transparent;
+            border-radius: 9999px;
+            padding: 0.45rem 0.75rem 0.5rem;
+            font-size: 1.05rem;
+            line-height: 1;
+            color: var(--dim-foreground);
+            @media (min-width: 640px) {
+                padding-inline: 1rem;
+                font-size: 1.3rem;
+            }
+            &::after {
+                display: none;
+            }
+            & > span {
+                letter-spacing: 0.02em;
+            }
+            &:not([aria-current]):hover {
+                background: rgb(255 255 255 / 0.85);
+                box-shadow: inset 0 0 0 1px var(--border);
+                color: var(--foreground);
+            }
+            &[aria-current="page"] {
+                border-color: var(--aero-gel-blue-edge);
+                background: var(--aero-gel-blue);
+                box-shadow: var(--aero-gel-blue-shadow);
+                color: #ffffff;
+                text-shadow: 0 -1px 0 rgb(0 20 60 / 0.45);
+                & > span {
+                    color: rgb(255 255 255 / 0.88);
+                }
+            }
+            &:focus-visible {
+                outline: 2px solid var(--ring);
+                outline-offset: 2px;
+            }
+        }
+        /* The Codex date card: each part of the date in a recessed glass
+           well, the month's caret beside it. */
+        [data-slot="drawer-card"] [data-slot="input"][data-variant="readout"],
+        [data-slot="drawer-card"] [data-slot="select-trigger"][data-variant="bare"] {
+            border-radius: 12px;
+            padding: 0.08em 0.22em 0.04em;
+            background: linear-gradient(180deg, #eaf4fa 0, #ffffff 0.4em);
+            box-shadow: var(--aero-well);
+            text-decoration: none;
+        }
+        /* The day and the year set as big as the month, as Monthly Issue
+           sets all three. */
+        [data-slot="drawer-card"] [data-slot="input"][data-variant="readout"] {
+            font: inherit;
+            line-height: 1;
+        }
+        [data-slot="drawer-card"] [data-slot="input"][data-variant="readout"]:is(:hover, :focus),
+        [data-slot="drawer-card"] [data-slot="select-trigger"][data-variant="bare"]:is(:hover, :focus-visible, [aria-expanded="true"]) {
+            background: linear-gradient(180deg, #eaf4fa 0, #ffffff 0.4em);
+            box-shadow: inset 0 1px 2px rgb(16 64 96 / 0.16), inset 0 0 0 1.5px var(--gotm), 0 0 0 3px rgb(23 105 189 / 0.14);
+            color: var(--foreground);
+        }
+        [data-slot="drawer-card"] [data-slot="select-trigger"][data-variant="bare"] [data-slot="select-trigger-icon"] {
+            color: var(--gotm);
+        }
+        [data-slot="drawer-card"] :is([data-slot="input"], [data-slot="select-trigger"]):disabled {
+            background: rgb(255 255 255 / 0.5);
+            box-shadow: inset 0 0 0 1px var(--border);
+        }
         /* A note or a strip that says one short thing is as wide as it. */
         :is([data-slot="news-utc-note"], [data-slot="pick-reel-note"], [data-slot="history-intro"]) {
             width: fit-content;
@@ -1136,11 +1394,55 @@
         [data-slot="news-shelf"] {
             padding-block: 0.875rem 1rem;
         }
-        /* The views' tabs: the open one's blue bar rides the strip's foot. */
+        /* The views' tabs: bubble tabs on the strip, the open one the
+           blue gel, as Aero draws a line tab. */
         [data-slot="news-tabs"] {
-            padding: 0.5rem 1.25rem 0;
-            & a::after {
-                border-radius: 9999px 9999px 0 0;
+            column-gap: 0.375rem;
+            padding: 0.375rem;
+        }
+        [data-slot="news-tab"] {
+            margin: 0;
+            border: 1px solid transparent;
+            border-radius: 9999px;
+            padding: 0.45rem 1.1rem 0.55rem;
+            &::after {
+                display: none;
+            }
+            &:not([aria-current]):hover {
+                background: var(--aero-sky-wash);
+                color: var(--foreground);
+            }
+            &[aria-current="page"] {
+                border-color: #0b4691;
+                background:
+                    linear-gradient(180deg, rgb(255 255 255 / 0.6) 0%, rgb(255 255 255 / 0.05) 26%, rgb(255 255 255 / 0.05) 48%, rgb(255 255 255 / 0) 49%),
+                    radial-gradient(80% 22% at 50% 100%, rgb(120 205 255 / 0.8) 0%, rgb(255 255 255 / 0) 100%),
+                    linear-gradient(180deg, #1c62b6 0%, #1158b0 52%, #1f6cc0 100%);
+                box-shadow:
+                    inset 0 1px 0 rgb(255 255 255 / 0.6),
+                    0 1px 1px rgb(8 50 120 / 0.4),
+                    0 3px 8px -3px rgb(8 50 120 / 0.4);
+                color: #ffffff;
+                text-shadow: 0 -1px 0 rgb(0 20 60 / 0.45);
+            }
+            &:focus-visible {
+                outline: 2px solid var(--ring);
+                outline-offset: 2px;
+            }
+        }
+        /* Mark all seen beside the masthead's tools: a clear gel pill like
+           Categories, not a bare link. */
+        [data-slot="news-mark-all-seen"] [data-slot="button"] {
+            height: 2.25rem;
+            padding-inline: 0.95rem;
+            background: var(--aero-gloss), rgb(255 255 255 / 0.8);
+            box-shadow: inset 0 0 0 1px var(--border-strong), 0 1px 3px rgb(16 64 96 / 0.14);
+            color: var(--foreground);
+            text-decoration: none;
+            &:hover {
+                background: var(--aero-gloss), #ffffff;
+                box-shadow: inset 0 0 0 1px var(--gotm), 0 2px 6px rgb(16 64 96 / 0.2);
+                color: var(--foreground);
             }
         }
 
@@ -1157,28 +1459,13 @@
             }
         }
 
-        /* Challenges: the views' underline rides the strip's foot; the
-           Other Runs window keeps its heading in mixed case. */
+        /* Challenges: the Other Runs window keeps its heading in mixed
+           case (the views' bubble tabs are above). */
         [data-slot="challenge-rules"] {
             margin-top: 1.25rem;
         }
         [data-slot="challenge-view-switch"] {
-            padding: 0.75rem 1rem;
             border-bottom: 0;
-            & nav a::after {
-                bottom: -0.75rem;
-                border-radius: 9999px 9999px 0 0;
-            }
-            /* Three views fit a phone's strip. */
-            @media (width < 30rem) {
-                padding-inline: 0.75rem;
-                & nav {
-                    column-gap: 0.85rem;
-                }
-                & nav a {
-                    font-size: 1.3rem;
-                }
-            }
         }
         [data-slot="runs-timeline"] {
             margin-top: 2.5rem;
@@ -1187,6 +1474,81 @@
             }
             & h2 {
                 text-transform: none;
+            }
+        }
+        /* Other Runs' meters: a row of little glass beads on the shared
+           year axis, a Cleared year a gel bead in the ink, an open year
+           clear glass, a year an In Progress game fits clear glass with
+           the tint's stripes; the birth year wears a tint ring. Tall
+           capsules while a year's column is narrow (phones), round
+           bubbles once the row has room. */
+        [data-slot="lane-meter"] {
+            container-type: inline-size;
+            align-items: center;
+        }
+        :is([data-slot="lane-cell"], [data-slot="lane-key"]) {
+            outline: 0;
+            &[data-state="none"] {
+                background: none;
+                box-shadow: none;
+            }
+            &[data-state="fits"] {
+                background:
+                    linear-gradient(180deg, rgb(255 255 255 / 0.9) 0%, rgb(255 255 255 / 0.3) 38%, rgb(255 255 255 / 0) 40%),
+                    repeating-linear-gradient(135deg, color-mix(in oklab, var(--challenge-tint-hi) 55%, transparent) 0 2px, transparent 2px 5px),
+                    #f4f9fc;
+                box-shadow: inset 0 0 0 1.5px var(--challenge-tint-hi), 0 1px 2px rgb(16 64 96 / 0.14);
+            }
+            &[data-first] {
+                outline: 2px solid var(--challenge-tint-hi);
+                outline-offset: 1px;
+            }
+        }
+        [data-slot="lane-key"][data-state="first"] {
+            background: #f4f9fc;
+            outline: 2px solid var(--challenge-tint-hi);
+            outline-offset: 0;
+        }
+        /* The Franchise meters' colours (owner call 2026-12-01): a Cleared
+           year a green gel bead, an open year white glass, the birth year
+           a blue gel ring. */
+        :is([data-slot="lane-cell"], [data-slot="lane-key"]) {
+            --bead-ink: #2f9a2a;
+            &:not([data-state="cleared"], [data-state="fits"], [data-state="none"]) {
+                background: rgb(255 255 255 / 0.7);
+                box-shadow: inset 0 0 0 1px rgb(16 64 96 / 0.2), inset 0 1px 0 #ffffff, 0 1px 2px rgb(16 64 96 / 0.1);
+            }
+            &[data-state="cleared"] {
+                box-shadow: inset 0 0 0 1px #1d6513, 0 1px 2px rgb(16 70 10 / 0.3);
+            }
+            /* A year an In Progress game fits: a blue gel pill, the
+               Franchise meters' "played, not finished". */
+            &[data-state="fits"] {
+                background:
+                    linear-gradient(180deg, rgb(255 255 255 / 0.5) 0%, rgb(255 255 255 / 0.08) 38%, rgb(255 255 255 / 0) 40%),
+                    radial-gradient(80% 35% at 50% 100%, rgb(120 205 255 / 0.6) 0%, rgb(255 255 255 / 0) 100%),
+                    linear-gradient(180deg, #4f9ce0 0%, #1769bd 55%, #3a86d4 100%);
+                box-shadow: inset 0 0 0 1px #0b4691, 0 1px 2px rgb(8 50 120 / 0.3);
+            }
+            &[data-first] {
+                outline: 2px solid #1769bd;
+                box-shadow: 0 0 0 4px rgb(23 105 189 / 0.18);
+            }
+            &[data-first][data-state="cleared"] {
+                box-shadow: inset 0 0 0 1px #1d6513, 0 0 0 4px rgb(23 105 189 / 0.18);
+            }
+        }
+        [data-slot="lane-key"][data-state="first"] {
+            outline-color: #1769bd;
+        }
+        [data-slot="lane-cell"] {
+            height: 1.25rem;
+            @container (min-width: 480px) {
+                width: 100%;
+                max-width: 1.1rem;
+                height: auto;
+                aspect-ratio: 1;
+                justify-self: center;
             }
         }
         [data-slot="december-strip"] {

@@ -13,7 +13,7 @@ import { KIND_ICON } from "./kind-icon";
 // page's ink type: the kind's big icon, "Give feedback" (or "Edit") over the
 // kind's name in Anton and its one line. On the right the three-way kind
 // switch recolours the whole card; it is gone when editing, since an author
-// can't change the kind (staff can, on review). The review desk's Sheet
+// can't change the kind (staff can, on review). The review desk's review dialog
 // (www#227) reuses it with its own eyebrow and its close button as `end`.
 export function KindHeader({
   kind,
@@ -30,15 +30,15 @@ export function KindHeader({
   eyebrow?: string;
   onKind?: (kind: FeedbackKind) => void;
   disabled: boolean;
-  // Trailing controls after the kind switch (the Sheet's close).
+  // Trailing controls after the kind switch (the review dialog's close).
   end?: ReactNode;
-  // The narrow Sheet: a smaller title, no blurb, the switch on its own row.
+  // The review dialog: a smaller title, no blurb, the switch on its own row.
   compact?: boolean;
 }) {
   const meta = kindMeta(kind);
   const Icon = KIND_ICON[kind];
   return (
-    <header data-slot="feedback-kind-head" className="flex flex-wrap items-center gap-x-[18px] gap-y-4 bg-(--k) px-5 py-5 text-background sm:px-6">
+    <header data-slot="feedback-kind-head" data-kind={kind} className="flex flex-wrap items-center gap-x-[18px] gap-y-4 bg-(--k) px-5 py-5 text-background sm:px-6">
       <Icon aria-hidden className={cn("size-11 shrink-0 stroke-[2.5]", compact ? "size-9" : "sm:size-14")} />
       <div className="min-w-0 flex-1">
         <DialogTitle variant="kind" className={compact ? "text-[2.1rem]" : "text-[2.4rem] sm:text-[3.2rem]"}>

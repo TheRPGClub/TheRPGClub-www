@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { hltbFailureKind, hltbForceBlockedUntil, hltbSearchAgainLabel } from "./hltb";
+import { hltbBars, hltbFailureKind, hltbForceBlockedUntil, hltbSearchAgainLabel } from "./hltb";
 
 // A forced HowLongToBeat search (spec api#437): members may force one per
 // game once every 30 days; the API says when on the saved times.
@@ -36,5 +36,20 @@ describe("hltbFailureKind", () => {
   it("reads a forced search inside the interval as too soon", () => {
     expect(hltbFailureKind(429, "hltb_search_too_soon")).toBe("too_soon");
     expect(hltbFailureKind(429, undefined)).toBe("too_soon");
+  });
+});
+
+describe("hltbBars", () => {
+  const times = (main: string) => ({ main }) as unknown as Parameters<typeof hltbBars>[0];
+
+  it("splits a single time into its figure and unit", () => {
+    expect(hltbBars(times("62½ Hours"))[0]).toMatchObject({ figure: "62½", unit: "h" });
+  });
+
+  // HLTB gives a range for some games (live-service ones): it reads as one
+  // short figure, never the raw text, so it fits the card's figure column.
+  it("reads a range as one figure with an en dash", () => {
+    expect(hltbBars(times("46½ - 130 Hours"))[0]).toMatchObject({ figure: "46½–130", unit: "h" });
+    expect(hltbBars(times("20–35 Mins"))[0]).toMatchObject({ figure: "20–35", unit: "m" });
   });
 });
