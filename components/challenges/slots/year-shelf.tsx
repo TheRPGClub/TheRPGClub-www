@@ -23,7 +23,7 @@ export function YearShelf({
       <Carousel opts={{ align: "start", dragFree: true }} className="space-y-3">
         <header className="flex items-end gap-3">
           <div className="min-w-0 flex-1">
-            <h3 className="font-label text-[0.82rem] tracking-[0.08em] uppercase">
+            <h3 data-slot="year-shelf-title" className="font-label text-[0.82rem] tracking-[0.08em] uppercase">
               {title} {count > 0 && <span className="text-faint-foreground">{count}</span>}
             </h3>
             <p className="text-sm text-dim-foreground">{note}</p>
@@ -31,7 +31,7 @@ export function YearShelf({
           <ShelfArrows />
         </header>
         {count === 0 ? (
-          <p className="rounded-sm border border-dashed border-border-strong px-4 py-3 text-sm text-dim-foreground">{empty}</p>
+          <p data-slot="year-shelf-empty" className="rounded-sm border border-dashed border-border-strong px-4 py-3 text-sm text-dim-foreground">{empty}</p>
         ) : (
           <CarouselContent className="pt-1.5 pb-1">{children}</CarouselContent>
         )}

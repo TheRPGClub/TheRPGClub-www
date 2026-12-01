@@ -48,10 +48,10 @@ function ClearedTile({ tile }: { tile: Extract<YearTile, { kind: "cleared" }> })
           className="size-full shadow-[0_6px_14px_rgb(0_0_0/0.45)] max-[479px]:hidden"
           fallbackClassName="p-1.5 text-[0.85rem]"
         />
-        <span className="font-headline grid size-full place-items-center rounded-sm bg-(--challenge-tint) text-[0.8rem] text-(--challenge-type) min-[480px]:hidden">
+        <span data-slot="year-tile-cleared" className="font-headline grid size-full place-items-center rounded-sm bg-(--challenge-tint) text-[0.8rem] text-(--challenge-type) min-[480px]:hidden">
           <Year year={tile.year} />
         </span>
-        <span className="font-headline absolute top-1 left-1.5 text-[0.95rem] leading-none text-foreground [text-shadow:0_1px_8px_rgb(0_0_0/0.85)] max-[479px]:hidden">
+        <span data-slot="year-tile-year" className="font-headline absolute top-1 left-1.5 text-[0.95rem] leading-none text-foreground [text-shadow:0_1px_8px_rgb(0_0_0/0.85)] max-[479px]:hidden">
           {tile.year}
         </span>
         {tile.tag && (

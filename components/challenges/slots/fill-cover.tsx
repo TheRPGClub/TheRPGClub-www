@@ -43,7 +43,7 @@ export function FillCover({
             className="w-full shadow-[0_8px_18px_rgb(0_0_0/0.4)] transition-transform duration-200 ease-out group-hover/fill:-translate-y-1 group-focus-visible/fill:-translate-y-1"
             fallbackClassName="text-sm p-2"
           />
-          <span className="font-label absolute inset-x-0 bottom-0 flex translate-y-1 items-center justify-center gap-1.5 rounded-b-sm bg-foreground py-2 text-[0.78rem] font-extrabold tracking-[0.06em] text-background uppercase opacity-0 transition duration-200 ease-out group-hover/fill:-translate-y-1 group-hover/fill:opacity-100 group-focus-visible/fill:-translate-y-1 group-focus-visible/fill:opacity-100">
+          <span data-slot="fill-cover-action" className="font-label absolute inset-x-0 bottom-0 flex translate-y-1 items-center justify-center gap-1.5 rounded-b-sm bg-foreground py-2 text-[0.78rem] font-extrabold tracking-[0.06em] text-background uppercase opacity-0 transition duration-200 ease-out group-hover/fill:-translate-y-1 group-hover/fill:opacity-100 group-focus-visible/fill:-translate-y-1 group-focus-visible/fill:opacity-100">
             <Icon aria-hidden className="size-3.5" />
             {action}
           </span>
