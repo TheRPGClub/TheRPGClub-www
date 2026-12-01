@@ -1279,4 +1279,146 @@
             box-shadow: 0 0 0 3px var(--highlight), 0 6px 14px -2px rgb(16 64 96 / 0.45);
         }
     }
+
+    /* Completion beads (www#264), shared with the
+       Years Alive lanes (community.css): a meter with a step per game or year is a
+       row of little glass bubbles, a done step a gel bead in the meter's
+       ink (--bead-ink), a step to go clear glass. Too many steps for beads
+       read as the glass rail and gel band of the progress bar. */
+    [data-theme="aero"] {
+        :is([data-slot="lane-cell"], [data-slot="lane-key"], [data-slot="member-segment"], [data-slot="progress-bead"]) {
+            --bead-ink: var(--foreground);
+            border-radius: 9999px;
+            background:
+                linear-gradient(180deg, rgb(255 255 255 / 0.95) 0%, rgb(255 255 255 / 0.5) 38%, rgb(255 255 255 / 0) 40%),
+                linear-gradient(180deg, #f4f9fc 0%, #dbe8f0 100%);
+            box-shadow: inset 0 0 0 1px var(--border-strong), 0 1px 2px rgb(16 64 96 / 0.14);
+            &:is([data-on], [data-state="cleared"]) {
+                background:
+                    linear-gradient(180deg, rgb(255 255 255 / 0.55) 0%, rgb(255 255 255 / 0.08) 38%, rgb(255 255 255 / 0) 40%),
+                    radial-gradient(80% 35% at 50% 100%, rgb(160 220 255 / 0.55) 0%, rgb(255 255 255 / 0) 100%),
+                    linear-gradient(180deg, color-mix(in oklab, var(--bead-ink) 78%, white) 0%, var(--bead-ink) 55%, color-mix(in oklab, var(--bead-ink) 85%, white) 100%);
+                box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--bead-ink) 78%, black), 0 1px 2px rgb(16 64 96 / 0.3);
+            }
+        }
+        /* A member's row on a Franchise's Progress tab: beads up to their
+           own size, shrinking as the games grow. */
+        [data-slot="member-segments"] {
+            height: auto;
+            align-items: center;
+            gap: 3px;
+        }
+        [data-slot="member-segment"] {
+            flex: 0 1 0.95rem;
+            min-width: 0;
+            aspect-ratio: 1;
+        }
+        [data-slot="member-rail"] {
+            height: 0.8rem;
+            border-radius: 9999px;
+            background: linear-gradient(180deg, #d6e4ec, #eef5f9);
+            box-shadow: inset 0 1px 2px rgb(16 64 96 / 0.3), 0 1px 0 #ffffff;
+        }
+        [data-slot="member-rail-band"] {
+            border-radius: 9999px;
+            background:
+                linear-gradient(180deg, rgb(255 255 255 / 0.6) 0%, rgb(255 255 255 / 0.12) 48%, rgb(255 255 255 / 0) 49%),
+                linear-gradient(180deg, color-mix(in oklab, var(--foreground) 80%, white), var(--foreground) 55%, color-mix(in oklab, var(--foreground) 88%, white));
+            box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--foreground) 75%, black);
+        }
+        /* A box set's tile: the beads take the bar's place (the bar stays
+           for screen readers). */
+        [data-slot="progress"]:has(+ [data-slot="progress-beads"]) {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+        }
+        [data-slot="progress-beads"] {
+            display: flex;
+            flex: 1;
+            min-width: 0;
+            align-items: center;
+            gap: 3px;
+        }
+        [data-slot="progress-bead"] {
+            flex: 0 1 0.8rem;
+            min-width: 0;
+            aspect-ratio: 1;
+            --bead-ink: #ffb21f;
+            &[data-on] {
+                box-shadow: inset 0 0 0 1px #c77800, 0 1px 2px rgb(150 90 0 / 0.3);
+            }
+        }
+        [data-slot="box-set-tag"] [data-slot="progress-bead"] {
+            --bead-ink: var(--foreground);
+            &[data-on] {
+                box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--foreground) 78%, black), 0 1px 2px rgb(16 64 96 / 0.3);
+            }
+        }
+        /* A Franchise's dials: the glass drawing in place of the arc
+           segments, beads or the rail and band. */
+        [data-slot="dial-glass"] {
+            display: inline;
+        }
+        svg:has([data-slot="dial-glass"]) [data-slot="dial-arc"] {
+            display: none;
+        }
+        [data-slot="dial-stop"] {
+            &[data-at="on-top"] {
+                stop-color: color-mix(in oklab, var(--foreground) 62%, white);
+            }
+            &[data-at="on-mid"] {
+                stop-color: var(--foreground);
+            }
+            &[data-at="on-foot"] {
+                stop-color: color-mix(in oklab, var(--foreground) 70%, #7fd0ff);
+            }
+            &[data-at="off-top"] {
+                stop-color: #ffffff;
+            }
+            &[data-at="off-foot"] {
+                stop-color: #d6e5ee;
+            }
+        }
+        [data-slot="dial-bead"] {
+            & circle {
+                stroke: var(--border-strong);
+                stroke-width: 1;
+                filter: drop-shadow(0 1px 1px rgb(16 64 96 / 0.25));
+            }
+            &[data-on] circle {
+                stroke: color-mix(in oklab, var(--foreground) 78%, black);
+            }
+        }
+        [data-slot="dial-bead-shine"] {
+            fill: rgb(255 255 255 / 0.9);
+        }
+        [data-slot="dial-bead"][data-on] [data-slot="dial-bead-shine"] {
+            fill: rgb(255 255 255 / 0.42);
+        }
+        [data-slot="dial-rail"] {
+            stroke: #dde9f0;
+            stroke-width: 21px;
+            stroke-linecap: round;
+            filter: drop-shadow(0 0 0.5px var(--border-strong));
+            @media (min-width: 1024px) {
+                stroke-width: 17px;
+            }
+        }
+        [data-slot="dial-band"] {
+            stroke: var(--foreground);
+            stroke-width: 19px;
+            stroke-linecap: round;
+            @media (min-width: 1024px) {
+                stroke-width: 15px;
+            }
+        }
+        [data-slot="dial-band-gloss"] {
+            stroke: rgb(255 255 255 / 0.4);
+            stroke-width: 4px;
+            stroke-linecap: round;
+        }
+    }
 }

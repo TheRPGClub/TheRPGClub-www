@@ -1403,6 +1403,49 @@
                 text-transform: none;
             }
         }
+        /* Other Runs' meters: a row of little glass beads on the shared
+           year axis, a Cleared year a gel bead in the ink, an open year
+           clear glass, a year an In Progress game fits clear glass with
+           the tint's stripes; the birth year wears a tint ring. Tall
+           capsules while a year's column is narrow (phones), round
+           bubbles once the row has room. */
+        [data-slot="lane-meter"] {
+            container-type: inline-size;
+            align-items: center;
+        }
+        :is([data-slot="lane-cell"], [data-slot="lane-key"]) {
+            outline: 0;
+            &[data-state="none"] {
+                background: none;
+                box-shadow: none;
+            }
+            &[data-state="fits"] {
+                background:
+                    linear-gradient(180deg, rgb(255 255 255 / 0.9) 0%, rgb(255 255 255 / 0.3) 38%, rgb(255 255 255 / 0) 40%),
+                    repeating-linear-gradient(135deg, color-mix(in oklab, var(--challenge-tint-hi) 55%, transparent) 0 2px, transparent 2px 5px),
+                    #f4f9fc;
+                box-shadow: inset 0 0 0 1.5px var(--challenge-tint-hi), 0 1px 2px rgb(16 64 96 / 0.14);
+            }
+            &[data-first] {
+                outline: 2px solid var(--challenge-tint-hi);
+                outline-offset: 1px;
+            }
+        }
+        [data-slot="lane-key"][data-state="first"] {
+            background: #f4f9fc;
+            outline: 2px solid var(--challenge-tint-hi);
+            outline-offset: 0;
+        }
+        [data-slot="lane-cell"] {
+            height: 1.25rem;
+            @container (min-width: 480px) {
+                width: 100%;
+                max-width: 1.1rem;
+                height: auto;
+                aspect-ratio: 1;
+                justify-self: center;
+            }
+        }
         [data-slot="december-strip"] {
             padding-block: 0.5rem 1.6rem;
         }

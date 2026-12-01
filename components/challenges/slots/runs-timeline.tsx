@@ -64,9 +64,9 @@ export function RunsTimeline({
             ))}
           </div>
           <div className="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.84rem] text-faint-foreground">
-            <Key className="bg-foreground">Cleared</Key>
-            <Key className="shadow-[inset_0_0_0_1.5px_var(--color-border-strong)]">Open year</Key>
-            <Key className="outline-2 outline-(--challenge-tint-hi) outline-solid">{birthYear ? "Birth year" : "First year"}</Key>
+            <Key state="cleared" className="bg-foreground">Cleared</Key>
+            <Key state="open" className="shadow-[inset_0_0_0_1.5px_var(--color-border-strong)]">Open year</Key>
+            <Key state="first" className="outline-2 outline-(--challenge-tint-hi) outline-solid">{birthYear ? "Birth year" : "First year"}</Key>
             {lanes.length > SHOWN && (
               <Link
                 href={`/challenges/${challengeId}?${new URLSearchParams({
@@ -86,10 +86,10 @@ export function RunsTimeline({
   );
 }
 
-function Key({ className, children }: { className: string; children: React.ReactNode }) {
+function Key({ state, className, children }: { state: string; className: string; children: React.ReactNode }) {
   return (
     <span className="inline-flex items-center gap-1.5">
-      <i aria-hidden className={`inline-block size-3.5 rounded-[1.5px] ${className}`} />
+      <i aria-hidden data-slot="lane-key" data-state={state} className={`inline-block size-3.5 rounded-[1.5px] ${className}`} />
       {children}
     </span>
   );

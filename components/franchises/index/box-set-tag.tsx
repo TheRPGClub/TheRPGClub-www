@@ -5,6 +5,7 @@ import {
   type FranchiseTile,
 } from "@/lib/franchises/browse";
 import { Progress } from "@/components/ui/progress";
+import { ProgressBeads } from "./progress-beads";
 import { GameCover } from "@/components/issue/game-cover";
 import { CountLine } from "@/components/franchises/index/count-line";
 
@@ -59,6 +60,7 @@ export function BoxSetTag({ tile }: { tile: FranchiseTile }) {
               value={progressPercent(tile.progress)}
               className="flex-1"
             />
+            <ProgressBeads done={tile.progress.done} total={tile.progress.total} />
           </>
         )}
         {/* Beside the bar only the years fit; without one, the plays too. */}
