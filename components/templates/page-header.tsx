@@ -12,6 +12,7 @@ export function PageHeader({
   badge,
   count,
   description,
+  wideDescription = false,
   actions,
   back,
   className,
@@ -24,6 +25,9 @@ export function PageHeader({
   // A tally beside the title, e.g. "312 games".
   count?: ReactNode;
   description?: ReactNode;
+  // The intro runs the page's full width instead of a 65ch measure (About,
+  // whose intro sits over full-width bands).
+  wideDescription?: boolean;
   actions?: ReactNode;
   className?: string;
 }) {
@@ -45,7 +49,7 @@ export function PageHeader({
         )}
       </div>
       {description && (
-        <p data-slot="page-header-description" className="max-w-[65ch] text-dim-foreground">{description}</p>
+        <p data-slot="page-header-description" className={cn("text-dim-foreground", !wideDescription && "max-w-[65ch]")}>{description}</p>
       )}
     </header>
   );

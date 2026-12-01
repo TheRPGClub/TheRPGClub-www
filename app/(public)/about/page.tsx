@@ -1,0 +1,35 @@
+import type { Metadata } from "next";
+
+import { ABOUT_PATH, DEVELOPERS, developerLinks } from "@/lib/about";
+import { fetchMembersByDiscordId } from "@/lib/api/members";
+import { fetchPatches } from "@/lib/api/patches";
+import { featureView } from "@/lib/features";
+import { patchPath } from "@/lib/patch-notes/paths";
+import { getSession } from "@/lib/session";
+import { AboutPage } from "@/components/about/about-page";
+import { PatchNotesFrame } from "@/components/patch-notes/patch-notes-frame";
+
+// About (spec api#535): a plain public page, not a Feature. A Visitor gets
+// the public frame, a Member the app shell, as Patch Notes does. "Latest:
+// Patch N" shows when the reader can open Patch Notes (a Visitor's read is
+// not found unless that Feature is Live).
+export const metadata: Metadata = { title: "About · The RPG Club" };
+
+export default async function About() {
+  const session = await getSession();
+  const canReadPatches = !session || featureView(session.features).canOpen("patch_notes");
+  const [patches, members] = await Promise.all([
+    canReadPatches ? fetchPatches() : null,
+    session ? fetchMembersByDiscordId(DEVELOPERS.map((d) => d.discordId)) : null,
+  ]);
+  const newest = Array.isArray(patches) ? patches[0] : undefined;
+
+  return (
+    <PatchNotesFrame session={session} path={ABOUT_PATH}>
+      <AboutPage
+        latestPatch={newest ? { number: newest.number, href: patchPath(newest.number) } : null}
+        developers={developerLinks(!!session, members)}
+      />
+    </PatchNotesFrame>
+  );
+}

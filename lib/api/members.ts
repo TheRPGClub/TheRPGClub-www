@@ -1,5 +1,6 @@
 import { memberName } from "@/lib/achievements";
 import { fetchMembers } from "@/lib/api/shared";
+import type { UserSummary } from "@/lib/api/types";
 
 // How long the member directory (`/users`) is cached. Pages that list members
 // share it, and the "members" tag lets an update refresh them together.
@@ -24,4 +25,14 @@ export async function fetchMemberNames(
   }
   const data = await fetchMembers(qs.toString(), MEMBERS_REVALIDATE_SECONDS);
   return new Map((data ?? []).map((user) => [user.user_id, memberName(user)]));
+}
+
+// The member directory rows for these Discord ids (one cached `discord_id`
+// read), e.g. the About page's developers for their Discord avatars. Null
+// when it can't be read.
+export async function fetchMembersByDiscordId(ids: readonly string[]): Promise<UserSummary[] | null> {
+  const unique = [...new Set(ids)].sort();
+  if (unique.length === 0) return [];
+  const qs = new URLSearchParams({ per: String(MAX_PER), discord_id: unique.join(",") });
+  return fetchMembers(qs.toString(), MEMBERS_REVALIDATE_SECONDS);
 }

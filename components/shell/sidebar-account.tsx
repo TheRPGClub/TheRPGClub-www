@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LogOut, Settings } from "lucide-react";
+import { Info, LogOut, Settings } from "lucide-react";
 import {
   SidebarFooter,
   SidebarMenu,
@@ -11,12 +11,14 @@ import {
 } from "@/components/ui/sidebar";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
+import { ABOUT_PATH } from "@/lib/about";
 import { discordAvatarUrl, type SessionPrincipal } from "@/lib/auth-types";
 import { signOut } from "@/app/actions/auth";
 import { NAV_BUTTON_CLASS, SETTINGS_HREF, isCurrent } from "@/components/shell/nav-items";
 
-// The sidebar's foot: the member's own settings (never flagged, so every
-// signed-in member has it), their profile and sign-out.
+// The sidebar's foot: About (spec api#535), the member's own settings (both
+// never flagged and never pinnable, so every signed-in member has them),
+// their profile and sign-out.
 export function SidebarAccount({ principal }: { principal: SessionPrincipal }) {
   const pathname = usePathname();
   const displayName = principal.global_name ?? principal.username;
@@ -27,6 +29,17 @@ export function SidebarAccount({ principal }: { principal: SessionPrincipal }) {
   return (
     <SidebarFooter className="border-t">
       <SidebarMenu>
+        <SidebarMenuItem>
+          <SidebarMenuButton
+            render={<Link href={ABOUT_PATH} />}
+            isActive={isCurrent(pathname, ABOUT_PATH)}
+            tooltip="About"
+            className={NAV_BUTTON_CLASS}
+          >
+            <Info />
+            <span>About</span>
+          </SidebarMenuButton>
+        </SidebarMenuItem>
         <SidebarMenuItem>
           <SidebarMenuButton
             render={<Link href={SETTINGS_HREF} />}
