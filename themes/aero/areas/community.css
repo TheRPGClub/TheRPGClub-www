@@ -1677,6 +1677,80 @@
                 padding: 0 0 0.7rem;
             }
         }
+        /* The service status chip after the Site, API and Bot titles: a gel
+           badge in the controls' recipe (primitives.css, a bright upper
+           half stopping on a hard line, a deeper body, a glow pooling at
+           the foot). Online is the lagoon-teal "ok" gel, its body the deep
+           ok ink so the white etched type clears 4.5:1; Offline the red
+           gel, also white etched type; Unknown the pale pearl gel with
+           deep-lake type. The dot is a white glossy bead, hollow for
+           Unknown. */
+        [data-slot="service-status"] {
+            --gel-top: #ffffff;
+            --gel-base: #e2eff9;
+            --gel-bottom: #f6fbff;
+            --gel-glow: rgb(255 255 255 / 0.95);
+            --gel-edge: rgb(24 84 150 / 0.34);
+            --gel-shade: rgb(16 64 120 / 0.22);
+            --glare-hi: rgb(255 255 255 / 0.85);
+            --glare-lo: rgb(255 255 255 / 0.3);
+            border: 1px solid var(--gel-edge);
+            border-radius: 9999px;
+            padding: 0.2rem 0.75rem 0.22rem 0.5rem;
+            background:
+                linear-gradient(180deg, var(--glare-hi) 0%, var(--glare-lo) 26%, var(--glare-lo) 48%, rgb(255 255 255 / 0) 49%),
+                radial-gradient(80% var(--gel-glow-h, 50%) at 50% 100%, var(--gel-glow) 0%, rgb(255 255 255 / 0) 100%),
+                linear-gradient(180deg, var(--gel-top) 0%, var(--gel-base) 52%, var(--gel-bottom) 100%);
+            box-shadow:
+                inset 0 1px 0 rgb(255 255 255 / 0.85),
+                inset 0 -1px 1px rgb(255 255 255 / 0.3),
+                0 1px 1px var(--gel-shade),
+                0 3px 8px -3px var(--gel-shade);
+            color: var(--foreground);
+            font-weight: 800;
+            letter-spacing: 0.01em;
+            text-transform: none;
+            &[data-state="online"] {
+                --gel-top: #0b7d8c;
+                --gel-base: var(--aero-ok-ink);
+                --gel-bottom: #0a7b8b;
+                --gel-glow: rgb(140 240 235 / 0.6);
+                --gel-glow-h: 22%;
+                --gel-edge: #055562;
+                --gel-shade: rgb(4 70 80 / 0.4);
+                --glare-hi: rgb(255 255 255 / 0.5);
+                --glare-lo: rgb(255 255 255 / 0.05);
+                color: #ffffff;
+                text-shadow: 0 -1px 0 rgb(0 40 50 / 0.45);
+            }
+            &[data-state="offline"] {
+                --gel-top: #c8382c;
+                --gel-base: #a8190f;
+                --gel-bottom: #c4301f;
+                --gel-glow: rgb(255 160 140 / 0.7);
+                --gel-glow-h: 22%;
+                --gel-edge: #82120a;
+                --gel-shade: rgb(110 20 10 / 0.38);
+                --glare-hi: rgb(255 255 255 / 0.5);
+                --glare-lo: rgb(255 255 255 / 0.05);
+                color: #ffffff;
+                text-shadow: 0 -1px 0 rgb(60 0 0 / 0.45);
+            }
+            &:focus-visible {
+                outline: 2px solid var(--ring);
+                outline-offset: 2px;
+            }
+        }
+        [data-slot="service-status-dot"] {
+            background:
+                radial-gradient(circle at 35% 30%, #ffffff 0 22%, rgb(255 255 255 / 0) 48%),
+                rgb(255 255 255 / 0.78);
+            box-shadow: inset 0 -1px 1px rgb(0 0 0 / 0.2), 0 0 0 1px rgb(255 255 255 / 0.35);
+        }
+        [data-slot="service-status"][data-state="unknown"] [data-slot="service-status-dot"] {
+            background: transparent;
+            box-shadow: inset 0 0 0 2px var(--faint-foreground);
+        }
         /* The brand marks sit on the white glass in their light-ground
            colours (app/globals.css). A mark lifts on hover as Aero's
            controls do, brighter with a soft daylight shadow, never a tilt;

@@ -22,6 +22,9 @@ const PUBLIC_PATHS = new Set([
   "/patch-notes",
   // About (spec api#535): a plain public page, never a Feature.
   "/about",
+  // Its service status, refreshed by the page once a minute (a Visitor's
+  // too).
+  "/api/about/status",
   // The Share Card (spec api#518): the link-preview image, and the API's
   // revalidate call, which checks its own shared secret.
   "/share-card",
