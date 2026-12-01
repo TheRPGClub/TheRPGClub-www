@@ -9,7 +9,8 @@ const StatusesContext = createContext<Statuses | null>(null);
 
 // Holds the About page's service status: the server's render, refreshed
 // once a minute while the tab is visible (hooks/use-service-statuses). The
-// bands under it stay server-rendered; only their chips read it.
+// bands under it stay server-rendered; only their chips read it. The page
+// keys it on the server's check time, so a fresher render replaces it.
 export function ServiceStatusesProvider({ initial, children }: { initial: Statuses; children: ReactNode }) {
   const statuses = useServiceStatuses(initial);
   return <StatusesContext value={statuses}>{children}</StatusesContext>;
