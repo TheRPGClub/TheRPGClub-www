@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
-import { developerLinks } from "@/lib/about";
+import { TOOL_GROUPS, developerLinks } from "@/lib/about";
 import type { UserSummary } from "@/lib/api/types";
 import { AboutPage } from "./about-page";
 
@@ -19,7 +19,7 @@ const member = (user_id: string, discord_avatar: string): UserSummary => ({
 });
 
 const render = (props: Partial<Parameters<typeof AboutPage>[0]> = {}) =>
-  renderToStaticMarkup(<AboutPage latestPatch={null} developers={developerLinks(false)} {...props} />);
+  renderToStaticMarkup(<AboutPage latestPatch={null} versions={null} developers={developerLinks(false)} {...props} />);
 
 describe("AboutPage", () => {
   it("names the newest Patch in the header and runs the intro full width", () => {
@@ -47,6 +47,49 @@ describe("AboutPage", () => {
       expect(html.replace(/&#x27;/g, "'")).toContain(`aria-label="${slug}: ${role}"`);
     }
     expect(html.match(/MIT License/g)).toHaveLength(1);
+  });
+
+  it("runs the Site, API, Bot, Hosting and Original Data from bands between the repos and Developers", () => {
+    const html = render();
+    const titles = [...html.matchAll(/data-slot="section-heading-title"[^>]*>([^<]+)</g)].map((m) => m[1]);
+    expect(titles).toEqual(["Open source repositories", "Site", "API", "Bot", "Hosting", "Original Data from", "Developers"]);
+  });
+
+  it("links every mark to its tool's site, named with what it does for the club", () => {
+    const html = render().replace(/&#x27;/g, "'");
+    const marks = TOOL_GROUPS.flatMap((g) => g.tools);
+    expect(html.match(/data-slot="brand-mark"/g)).toHaveLength(marks.length);
+    for (const tool of marks) {
+      expect(html).toContain(`href="${tool.url}"`);
+      expect(html).toContain(`aria-label="${tool.name}: ${tool.purpose}"`);
+    }
+    expect(html).toContain('aria-label="Next.js: The framework the website runs on"');
+    expect(html).toContain('aria-label="IGDB: Game details, covers and release dates"');
+  });
+
+  it("carries each mark's colours for a dark and a light ground, a black mark leaving dark to the type colour", () => {
+    const html = render();
+    const mark = (name: string) => html.match(new RegExp(`<a[^>]*aria-label="${name}:[^>]*>`))?.[0] ?? "";
+    expect(mark("React")).toContain("--mark-dark:#61DAFB");
+    expect(mark("React")).toMatch(/--mark-light:#[0-9a-f]{6}/);
+    expect(mark("Next.js")).not.toContain("--mark-dark");
+    expect(mark("Next.js")).toContain("--mark-light:#000000");
+  });
+
+  it("puts each band's version at its heading's right, linking to that GitHub Release", () => {
+    const html = render({ versions: { www: "1.4.2", api: "1.12.0", bot: "2.5.1" } });
+    for (const [slug, version] of [["www", "1.4.2"], ["api", "1.12.0"], ["bot", "2.5.1"]]) {
+      expect(html).toContain(`href="https://github.com/TheRPGClub/TheRPGClub-${slug}/releases/tag/v${version}"`);
+      expect(text(html)).toContain(`ver. ${version}`);
+    }
+    expect(html.match(/data-slot="about-version"/g)).toHaveLength(3);
+  });
+
+  it("shows no version for a repo without one", () => {
+    const html = render({ versions: { www: "1.4.2", api: null, bot: null } });
+    expect(html.match(/data-slot="about-version"/g)).toHaveLength(1);
+    expect(html).not.toContain("TheRPGClub-api/releases");
+    expect(render().match(/ver\./g)).toBeNull();
   });
 
   it("credits merph518 then Xer, linking a Visitor to GitHub with GitHub avatars", () => {

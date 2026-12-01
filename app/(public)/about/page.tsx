@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ABOUT_PATH, DEVELOPERS, developerLinks } from "@/lib/about";
 import { fetchMembersByDiscordId } from "@/lib/api/members";
 import { fetchPatches } from "@/lib/api/patches";
+import { fetchVersions } from "@/lib/api/versions";
 import { featureView } from "@/lib/features";
 import { patchPath } from "@/lib/patch-notes/paths";
 import { getSession } from "@/lib/session";
@@ -18,8 +19,9 @@ export const metadata: Metadata = { title: "About · The RPG Club" };
 export default async function About() {
   const session = await getSession();
   const canReadPatches = !session || featureView(session.features).canOpen("patch_notes");
-  const [patches, members] = await Promise.all([
+  const [patches, versions, members] = await Promise.all([
     canReadPatches ? fetchPatches() : null,
+    fetchVersions(),
     session ? fetchMembersByDiscordId(DEVELOPERS.map((d) => d.discordId)) : null,
   ]);
   const newest = Array.isArray(patches) ? patches[0] : undefined;
@@ -28,6 +30,7 @@ export default async function About() {
     <PatchNotesFrame session={session} path={ABOUT_PATH}>
       <AboutPage
         latestPatch={newest ? { number: newest.number, href: patchPath(newest.number) } : null}
+        versions={versions}
         developers={developerLinks(!!session, members)}
       />
     </PatchNotesFrame>
