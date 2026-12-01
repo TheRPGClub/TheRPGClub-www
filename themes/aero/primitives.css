@@ -2418,6 +2418,18 @@
             color: var(--dim-foreground);
             font-weight: 800;
         }
+        /* Add (an image, a link, a row): a recessed glass well with a soft
+           blue glow inside, not a dashed outline. */
+        [data-slot="button"][data-variant="add"] {
+            border: 1px solid transparent;
+            background: linear-gradient(180deg, #e8f2f8 0, #ffffff 1.25rem);
+            box-shadow: var(--aero-well), inset 0 0 22px rgb(23 105 189 / 0.08);
+            &:hover {
+                border-color: transparent;
+                background: linear-gradient(180deg, #e3f0f9 0, #ffffff 1.25rem);
+                box-shadow: inset 0 1px 2px rgb(16 64 96 / 0.16), inset 0 0 0 1.5px var(--gotm), inset 0 0 26px rgb(23 105 189 / 0.16);
+            }
+        }
         [data-slot="button"][data-variant="offer"] {
             border-radius: var(--radius-md);
             font-weight: 700;
@@ -2473,6 +2485,28 @@
         }
         [data-slot="button"]:is([data-variant="frame"], [data-variant="pool-tile"]) {
             border-radius: var(--radius-md);
+        }
+        /* A reel's cover: rounded glass-edged art with a gloss; the picked
+           one rings in GOTM blue, its pointer blue too. */
+        [data-slot="button"][data-variant="frame"][aria-pressed] {
+            & > div {
+                border-radius: 10px;
+                box-shadow: 0 0 0 1.5px #ffffff, 0 4px 12px -6px rgb(16 64 96 / 0.5);
+                &::after {
+                    content: "";
+                    position: absolute;
+                    inset: 0;
+                    border-radius: inherit;
+                    background: var(--aero-gloss);
+                    pointer-events: none;
+                }
+            }
+            & > span[aria-hidden] {
+                border-top-color: var(--gotm);
+            }
+        }
+        [data-slot="button"][data-variant="frame"][aria-pressed="true"] > div {
+            box-shadow: 0 0 0 2px #ffffff, 0 0 0 4.5px var(--gotm), 0 6px 16px -6px rgb(8 50 120 / 0.55);
         }
         [data-slot="button"][data-variant="insert"] {
             border-radius: 9999px;
