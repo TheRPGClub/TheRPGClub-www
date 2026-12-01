@@ -38,6 +38,7 @@ describe("proxy", () => {
       "/patch-notes",
       "/patch-notes/4",
       "/about",
+      "/api/about/status",
       "/share-card",
       "/share-card?round=42&v=abc123",
       "/api/revalidate",

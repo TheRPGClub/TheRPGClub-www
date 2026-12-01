@@ -5,7 +5,9 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { AboutDevelopers } from "@/components/about/about-developers";
 import { AboutRepos } from "@/components/about/about-repos";
 import { AboutTools } from "@/components/about/about-tools";
+import { ServiceStatusesProvider } from "@/components/about/live-service-status";
 import type { Versions } from "@/lib/patch-notes/versions";
+import type { Statuses } from "@/lib/service-status";
 
 export interface AboutPageProps {
   // The newest published Patch, when the reader can open Patch Notes.
@@ -13,6 +15,9 @@ export interface AboutPageProps {
   // The running versions (null until versioning starts or when the read
   // fails): each of the Site, API and Bot bands shows its own.
   versions: Versions | null;
+  // The Site, API and Bot service status as the server saw it; the page
+  // refreshes it once a minute while visible.
+  statuses: Statuses;
   developers: readonly DeveloperLink[];
 }
 
@@ -20,7 +25,7 @@ export interface AboutPageProps {
 // lives and who makes them. From the top: the header, the open source
 // repositories, the tool bands, and the developers. Its own tooltip
 // provider gives a Visitor's public frame the app shell's instant tooltips.
-export function AboutPage({ latestPatch, versions, developers }: AboutPageProps) {
+export function AboutPage({ latestPatch, versions, statuses, developers }: AboutPageProps) {
   return (
     <TooltipProvider>
       <div className="space-y-14 pb-16">
@@ -37,7 +42,9 @@ export function AboutPage({ latestPatch, versions, developers }: AboutPageProps)
           }
         />
         <AboutRepos />
-        <AboutTools versions={versions} />
+        <ServiceStatusesProvider initial={statuses}>
+          <AboutTools versions={versions} />
+        </ServiceStatusesProvider>
         <AboutDevelopers developers={developers} />
       </div>
     </TooltipProvider>

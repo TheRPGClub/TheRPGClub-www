@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ABOUT_PATH, DEVELOPERS, developerLinks } from "@/lib/about";
 import { fetchMembersByDiscordId } from "@/lib/api/members";
 import { fetchPatches } from "@/lib/api/patches";
+import { fetchStatuses } from "@/lib/api/service-status";
 import { fetchVersions } from "@/lib/api/versions";
 import { featureView } from "@/lib/features";
 import { patchPath } from "@/lib/patch-notes/paths";
@@ -13,15 +14,17 @@ import { PatchNotesFrame } from "@/components/patch-notes/patch-notes-frame";
 // About (spec api#535): a plain public page, not a Feature. A Visitor gets
 // the public frame, a Member the app shell, as Patch Notes does. "Latest:
 // Patch N" shows when the reader can open Patch Notes (a Visitor's read is
-// not found unless that Feature is Live).
+// not found unless that Feature is Live). The service status is drawn
+// here, then refreshed by the page through /api/about/status.
 export const metadata: Metadata = { title: "About · The RPG Club" };
 
 export default async function About() {
   const session = await getSession();
   const canReadPatches = !session || featureView(session.features).canOpen("patch_notes");
-  const [patches, versions, members] = await Promise.all([
+  const [patches, versions, statuses, members] = await Promise.all([
     canReadPatches ? fetchPatches() : null,
     fetchVersions(),
+    fetchStatuses(),
     session ? fetchMembersByDiscordId(DEVELOPERS.map((d) => d.discordId)) : null,
   ]);
   const newest = Array.isArray(patches) ? patches[0] : undefined;
@@ -31,6 +34,7 @@ export default async function About() {
       <AboutPage
         latestPatch={newest ? { number: newest.number, href: patchPath(newest.number) } : null}
         versions={versions}
+        statuses={statuses}
         developers={developerLinks(!!session, members)}
       />
     </PatchNotesFrame>

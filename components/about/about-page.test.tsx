@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import { TOOL_GROUPS, developerLinks } from "@/lib/about";
 import type { UserSummary } from "@/lib/api/types";
+import type { Statuses } from "@/lib/service-status";
 import { AboutPage } from "./about-page";
 
 const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ");
@@ -18,8 +19,19 @@ const member = (user_id: string, discord_avatar: string): UserSummary => ({
   role_regular: false,
 });
 
+const STATUSES: Statuses = {
+  www: { state: "online", detail: "Serving this page right now" },
+  api: { state: "online", detail: "Answered in 40 ms" },
+  bot: { state: "online", detail: "Last checked 12s ago" },
+};
+
 const render = (props: Partial<Parameters<typeof AboutPage>[0]> = {}) =>
-  renderToStaticMarkup(<AboutPage latestPatch={null} versions={null} developers={developerLinks(false)} {...props} />);
+  renderToStaticMarkup(
+    <AboutPage latestPatch={null} versions={null} statuses={STATUSES} developers={developerLinks(false)} {...props} />,
+  );
+
+// Each status chip's opening tag, in page order.
+const chips = (html: string) => html.match(/<span[^>]*data-slot="service-status"[^>]*>/g) ?? [];
 
 describe("AboutPage", () => {
   it("names the newest Patch in the header and runs the intro full width", () => {
@@ -90,6 +102,35 @@ describe("AboutPage", () => {
     expect(html.match(/data-slot="about-version"/g)).toHaveLength(1);
     expect(html).not.toContain("TheRPGClub-api/releases");
     expect(render().match(/ver\./g)).toBeNull();
+  });
+
+  it("puts a status chip after the Site, API and Bot titles only", () => {
+    const html = render();
+    expect(chips(html)).toHaveLength(3);
+    const withChip = html
+      .split('data-slot="about-band"')
+      .filter((band) => band.includes('data-slot="service-status"'))
+      .map((band) => band.match(/data-slot="section-heading-title"[^>]*>([^<]+)</)?.[1]);
+    expect(withChip).toEqual(["Site", "API", "Bot"]);
+  });
+
+  it("names each chip with its state's word and detail: Online, Offline and Unknown", () => {
+    const html = render({
+      statuses: {
+        www: { state: "online", detail: "Serving this page right now" },
+        api: { state: "offline", detail: "Didn't answer its health check" },
+        bot: { state: "unknown", detail: "Can't tell while the API is down" },
+      },
+    }).replace(/&#x27;/g, "'");
+    const [www, api, bot] = chips(html);
+    expect(www).toContain('data-state="online"');
+    expect(www).toContain('aria-label="Online: Serving this page right now"');
+    expect(api).toContain('data-state="offline"');
+    expect(api).toContain('aria-label="Offline: Didn\'t answer its health check"');
+    expect(bot).toContain('data-state="unknown"');
+    expect(bot).toContain('aria-label="Unknown: Can\'t tell while the API is down"');
+    for (const chip of [www, api, bot]) expect(chip).toContain('tabindex="0"');
+    expect(text(html)).toMatch(/Site Online .*API Offline .*Bot Unknown/);
   });
 
   it("credits merph518 then Xer, linking a Visitor to GitHub with GitHub avatars", () => {
