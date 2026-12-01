@@ -1581,10 +1581,7 @@
             color: var(--foreground);
         }
         [data-slot="button"][data-variant="heading-action"] {
-            border: 0;
-            background: transparent;
             font-size: 0.9rem;
-            color: var(--foreground);
         }
         [data-slot="button"][data-variant="heading-action"] svg {
             color: var(--gotm);
@@ -1806,6 +1803,16 @@
         }
         /* An unsure date ("Month TBA"): a clear glass pill, the word
            dotted-underlined rather than the pill dashed. */
+        /* A roadmap area chip: a pale pearl gel, its type in the area's
+           ink. */
+        [data-slot="badge"][data-tone^="area-"] {
+            border: 1px solid rgb(16 64 96 / 0.2);
+            border-radius: 9999px;
+            background:
+                linear-gradient(180deg, rgb(255 255 255 / 0.95) 0%, rgb(255 255 255 / 0.4) 48%, rgb(255 255 255 / 0) 49%),
+                linear-gradient(180deg, #ffffff, #e4eff7 55%, #f3f8fb);
+            box-shadow: 0 1px 2px rgb(16 64 96 / 0.18);
+        }
         [data-slot="badge"][data-tone="precision"] {
             background: var(--aero-clear);
             box-shadow: inset 0 0 0 1px var(--border-strong);
@@ -2383,12 +2390,22 @@
         [data-slot="button"][data-variant="pencil"]:hover {
             text-decoration: underline 1.5px color-mix(in oklab, var(--aero-amber-ink) 60%, transparent);
         }
-        [data-slot="button"]:is([data-variant="quiet-link"]) {
+        /* Quiet links that act ("Final tally", "1 Feedback") and a
+           heading's action ("Edit dashboard"): clear gel mini pills. */
+        [data-slot="button"]:is([data-variant="quiet-link"], [data-variant="heading-action"]) {
             border: 0;
-            background: transparent;
-            color: var(--faint-foreground);
+            border-radius: 9999px;
+            padding-inline: 0.75rem;
+            background: var(--aero-clear);
+            box-shadow: var(--aero-clear-ring);
+            color: var(--foreground);
         }
-        [data-slot="button"][data-variant="quiet-link"]:hover {
+        [data-slot="button"]:is([data-variant="quiet-link"], [data-variant="heading-action"]):hover {
+            background: var(--aero-clear-hover);
+            box-shadow: var(--aero-clear-ring-hover);
+            color: var(--foreground);
+        }
+        [data-slot="button"][data-variant="quiet-link"] svg {
             color: var(--gotm);
         }
         [data-slot="button"][data-variant="sidebar-back"] {
@@ -2762,16 +2779,19 @@
         [data-slot="button"][data-variant="inverse-ghost"]:hover {
             background: rgb(255 255 255 / 0.4);
         }
+        /* Edit / Delete on a coloured card: small clear gel pills. */
         :is([data-slot="button"], [data-slot="alert-dialog-trigger"])[data-variant="inverse-link"] {
             border: 0;
-            background: transparent;
-            color: var(--highlight-muted-foreground);
+            border-radius: 9999px;
+            padding-inline: 0.6rem;
+            background: var(--aero-gloss), rgb(255 255 255 / 0.7);
+            box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.95), 0 1px 3px rgb(16 64 96 / 0.18);
+            color: var(--foreground);
             font-weight: 800;
         }
         :is([data-slot="button"], [data-slot="alert-dialog-trigger"])[data-variant="inverse-link"]:hover {
+            background: var(--aero-gloss), #ffffff;
             color: var(--foreground);
-            text-decoration: underline 1.5px;
-            text-underline-offset: 3px;
         }
         [data-slot="button"][data-variant="inverse-outline"]:active {
             background: rgb(15 48 71 / 0.12);
@@ -3942,11 +3962,16 @@
             border-radius: 10px;
             color: var(--faint-foreground);
         }
+        /* A pressed editor key is a pale blue gel key. */
         [data-slot="toggle"][data-variant="toolbar"][aria-pressed="true"] {
-            color: var(--aero-amber-ink);
-            background: rgb(255 201 58 / 0.22);
+            color: #0b4691;
+            background:
+                linear-gradient(180deg, rgb(255 255 255 / 0.9) 0%, rgb(255 255 255 / 0.35) 48%, rgb(255 255 255 / 0) 49%),
+                linear-gradient(180deg, #e9f4fd, #bcdcf6 55%, #d6eafb);
+            box-shadow: inset 0 0 0 1px rgb(23 105 189 / 0.45), 0 1px 2px rgb(8 50 120 / 0.25);
         }
         [data-slot="toggle"][data-variant="toolbar"]::after {
+            display: none;
             content: "";
             position: absolute;
             inset: 1px 0;
@@ -3983,7 +4008,7 @@
             box-shadow: 0 2px 5px -1px color-mix(in oklab, var(--tag-ink) 60%, transparent);
         }
         [data-slot="toggle"][data-variant="ink"] {
-            background: rgb(255 255 255 / 0.7);
+            background: var(--aero-clear);
             box-shadow: inset 0 0 0 1px var(--border-strong);
             color: var(--faint-foreground);
             text-decoration: line-through 1.5px;
@@ -3991,11 +4016,17 @@
         [data-slot="toggle"][data-variant="ink"]:hover:not([aria-pressed="true"]) {
             color: var(--dim-foreground);
         }
+        /* A news category: off, a clear glass pill struck through; on,
+           the amber gel. */
         [data-slot="toggle"][data-variant="ink"][aria-pressed="true"] {
-            background: linear-gradient(180deg, #fffaf0, #ffffff);
-            box-shadow: inset 0 0 0 2px var(--aero-amber-edge);
-            color: var(--foreground);
+            background: var(--aero-gel-amber);
+            box-shadow: var(--aero-gel-amber-shadow);
+            color: var(--highlight-foreground);
+            text-shadow: 0 1px 0 rgb(255 240 200 / 0.6);
             text-decoration: none;
+            & > span:first-child {
+                box-shadow: 0 0 0 1.5px #ffffff;
+            }
         }
         [data-slot="toggle"][data-variant="ink"][aria-busy="true"] {
             opacity: 0.6;
@@ -4014,18 +4045,28 @@
             color: var(--faint-foreground);
             font-weight: 700;
         }
+        /* A Feature's state: the picked one a gel in its tone (Live
+           teal, Preview amber, Off a pearl gel with red type). */
         [data-slot="toggle-group-item"][data-variant="state"][aria-pressed="true"] {
-            background: var(--aero-gloss), #ffffff;
-            box-shadow: inset 0 0 0 2px currentColor, 0 1px 3px rgb(16 64 96 / 0.2);
+            background:
+                linear-gradient(180deg, rgb(255 255 255 / 0.9) 0%, rgb(255 255 255 / 0.35) 48%, rgb(255 255 255 / 0) 49%),
+                linear-gradient(180deg, #ffffff, #dfe8ee 55%, #eef3f6);
+            box-shadow: inset 0 0 0 1px rgb(60 80 95 / 0.35), 0 1px 1px rgb(16 64 96 / 0.2), 0 3px 8px -3px rgb(16 64 96 / 0.3);
             font-weight: 900;
         }
         [data-slot="toggle-group-item"][data-variant="state"][data-tone="live"][aria-pressed="true"] {
-            color: var(--aero-ok-ink);
+            background:
+                linear-gradient(180deg, rgb(255 255 255 / 0.55) 0%, rgb(255 255 255 / 0.05) 48%, rgb(255 255 255 / 0) 49%),
+                radial-gradient(80% 24% at 50% 100%, rgb(140 235 245 / 0.8) 0%, rgb(255 255 255 / 0) 100%),
+                linear-gradient(180deg, #0c8fa6, #07707f 55%, #0b8396);
+            box-shadow: inset 0 0 0 1px #055562, 0 1px 1px rgb(0 60 70 / 0.35), 0 3px 8px -3px rgb(0 60 70 / 0.45);
+            color: #ffffff;
+            text-shadow: 0 -1px 0 rgb(0 30 40 / 0.45);
         }
         [data-slot="toggle-group-item"][data-variant="state"][data-tone="preview"][aria-pressed="true"] {
-            color: var(--aero-amber-ink);
-            box-shadow: inset 0 0 0 2px var(--aero-amber-edge), 0 1px 3px rgb(16 64 96 / 0.2);
-            background: var(--aero-gloss), #fff6dc;
+            background: var(--aero-gel-amber);
+            box-shadow: var(--aero-gel-amber-shadow);
+            color: var(--highlight-foreground);
         }
         [data-slot="toggle-group-item"][data-variant="state"][data-tone="off"][aria-pressed="true"] {
             color: var(--destructive);
@@ -4034,6 +4075,26 @@
             color: var(--destructive);
             outline: 1.5px dashed var(--destructive);
             outline-offset: -4px;
+        }
+        /* The donate page's platforms: clear gel pills, the picked one the
+           blue gel (its swatch kept). */
+        [data-slot="toggle-group"] [data-slot="toggle-group-item"][data-variant="paper"] {
+            border-radius: 9999px;
+            background: var(--aero-clear);
+            box-shadow: var(--aero-clear-ring);
+            color: #0f3047;
+            &:hover:not([aria-pressed="true"]) {
+                background: var(--aero-clear-hover);
+                box-shadow: var(--aero-clear-ring-hover);
+                color: #0f3047;
+            }
+            &[aria-pressed="true"] {
+                border: 1px solid var(--aero-gel-blue-edge);
+                background: var(--aero-gel-blue);
+                box-shadow: var(--aero-gel-blue-shadow);
+                color: #ffffff;
+                text-shadow: 0 -1px 0 rgb(0 20 60 / 0.45);
+            }
         }
         [data-slot="toggle-group"][data-variant="track"] {
             border-radius: 9999px;
