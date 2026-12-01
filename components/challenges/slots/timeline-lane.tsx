@@ -44,12 +44,16 @@ export function TimelineLaneRow({ lane, href, selected }: { lane: TimelineLane; 
       </span>
       <span
         aria-hidden
+        data-slot="lane-meter"
         className="grid gap-px sm:gap-[3px]"
         style={{ gridTemplateColumns: `repeat(${lane.cells.length}, minmax(0, 1fr))` }}
       >
         {lane.cells.map((cell, i) => (
           <i
             key={i}
+            data-slot="lane-cell"
+            data-state={cell}
+            data-first={i === lane.firstIndex || undefined}
             className={cn(
               "h-5 rounded-[1.5px] sm:h-6",
               CELL[cell],

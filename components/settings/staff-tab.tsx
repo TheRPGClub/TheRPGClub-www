@@ -29,14 +29,14 @@ export function StaffTab({ prefs, desk }: { prefs: FeaturePreferences | null; de
         <ul className="mt-5 flex flex-col gap-3.5">
           {desk.map((s) => (
             <li key={s.key}>
-              <Link href={s.href} className={headingLinkClass}>
+              <Link href={s.href} data-slot="heading-link" className={headingLinkClass}>
                 {s.key === "features" ? "Feature Flags" : s.label}
                 <ArrowRight aria-hidden />
               </Link>
             </li>
           ))}
           <li>
-            <Link href="/admin" className={headingLinkClass}>
+            <Link href="/admin" data-slot="heading-link" className={headingLinkClass}>
               The whole desk
               <ArrowRight aria-hidden />
             </Link>

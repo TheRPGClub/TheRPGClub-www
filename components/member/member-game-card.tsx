@@ -33,7 +33,7 @@ export function MemberGameCard({
   const cover = (
     <span className="relative block">
       {numeral != null && (
-        <span className="font-headline absolute -top-3.5 left-1 z-10 text-[3.25rem] leading-none text-foreground [-webkit-text-stroke:6px_var(--color-background)] [paint-order:stroke_fill]">
+        <span data-slot="member-game-card-numeral" className="font-headline absolute -top-3.5 left-1 z-10 text-[3.25rem] leading-none text-foreground [-webkit-text-stroke:6px_var(--color-background)] [paint-order:stroke_fill]">
           {numeral}
         </span>
       )}

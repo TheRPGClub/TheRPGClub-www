@@ -28,6 +28,7 @@ export function BoardKindTabs({
                 href={boardHref(k.value)}
                 aria-current={on ? "page" : undefined}
                 data-slot="feedback-kind-tab"
+                data-kind={k.value}
                 style={{ "--k": k.ink } as CSSProperties}
                 className={cn(
                   "relative flex items-baseline gap-3 px-1 pt-2.5 pb-3 transition-opacity hover:opacity-80",

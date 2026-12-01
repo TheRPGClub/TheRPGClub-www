@@ -53,6 +53,29 @@
             background-image: var(--aero-pane);
             box-shadow: var(--aero-pane-shadow);
         }
+        /* A shelf slip's foot: Cancel is a clear gel pill and the slip's
+           action the blue gel, as anywhere else on the glass. */
+        [data-slot="shelf-slip"] [data-slot="button"][data-variant="inverse-outline"] {
+            background: var(--aero-gloss), rgb(255 255 255 / 0.8);
+            box-shadow: inset 0 0 0 1px var(--border-strong), 0 1px 3px rgb(16 64 96 / 0.14);
+            color: var(--foreground);
+            &:hover {
+                background: var(--aero-gloss), #ffffff;
+                box-shadow: inset 0 0 0 1px var(--gotm), 0 2px 6px rgb(16 64 96 / 0.2);
+            }
+        }
+        [data-slot="shelf-slip"] [data-slot="button"][data-variant="inverse"] {
+            --gel-top: #1c62b6;
+            --gel-base: #1158b0;
+            --gel-bottom: #1f6cc0;
+            --gel-glow: rgb(120 205 255 / 0.8);
+            --gel-glow-h: 22%;
+            --gel-edge: #0b4691;
+            --gel-shade: rgb(8 50 120 / 0.4);
+            --glare-hi: rgb(255 255 255 / 0.6);
+            --glare-lo: rgb(255 255 255 / 0.05);
+            text-shadow: 0 -1px 0 rgb(0 20 60 / 0.45);
+        }
 
         /* ---------------------------------------------------------------
            Game Cover: box art with a white pebble edge; no art is a
@@ -225,14 +248,74 @@
             background: var(--aero-amber-gel);
             box-shadow: 0 0 0 1px var(--aero-amber-edge);
         }
-        /* Conquered: a teal gel seal, upright. */
+        /* Conquered: a green gel pill, done's colour on the Franchise meters
+           (owner call 2026-12-01). On a dial it sits under the label, never
+           over the beads. */
         [data-slot="conquered-stamp"] {
+            border: 0;
             border-radius: 9999px;
-            border-color: var(--aero-ok-ink);
             outline: 0;
-            background: var(--aero-gloss), rgb(255 255 255 / 0.95);
-            color: var(--aero-ok-ink);
             padding-inline: 1rem;
+            background:
+                linear-gradient(180deg, rgb(255 255 255 / 0.55) 0%, rgb(255 255 255 / 0.08) 45%, rgb(255 255 255 / 0) 46%),
+                radial-gradient(80% 40% at 50% 100%, rgb(180 245 120 / 0.6) 0%, rgb(255 255 255 / 0) 100%),
+                linear-gradient(180deg, #3aa832 0%, #22801b 55%, #2f9a2a 100%);
+            box-shadow: inset 0 0 0 1px #165210, inset 0 1px 0 rgb(255 255 255 / 0.5), 0 3px 8px -2px rgb(16 70 10 / 0.45);
+            filter: none;
+            color: #ffffff;
+            text-shadow: 0 -1px 0 rgb(0 30 10 / 0.4);
+            &[data-size="sm"] {
+                padding-inline: 0.7rem;
+            }
+        }
+        /* The Conquered pill sits under the Mainline dial, so the dials line
+           up by their tops. */
+        [data-slot="progress-dials"]:has([data-slot="conquered-pin"]) {
+            align-items: start;
+        }
+        [data-slot="conquered-pin"] {
+            position: static;
+            margin-top: 0.6rem;
+            scale: 1;
+            transform: none;
+            [data-slot="conquered-stamp"] {
+                flex-direction: row;
+                align-items: baseline;
+                gap: 0.45rem;
+                padding-block: 0.35rem;
+            }
+            [data-slot="conquered-stamp"] b {
+                font-size: 1.05rem;
+            }
+            /* A phone's dial column is narrow: the pill stacks its date
+               under the word. */
+            @media (width < 40rem) {
+                margin-top: 0.4rem;
+                [data-slot="conquered-stamp"] {
+                    flex-direction: column;
+                    align-items: center;
+                    gap: 0.1rem;
+                    padding: 0.25rem 0.7rem;
+                    border-radius: 0.9rem;
+                }
+                [data-slot="conquered-stamp"] b {
+                    font-size: 0.82rem;
+                }
+                [data-slot="conquered-stamp"] small {
+                    font-size: 0.56rem;
+                }
+            }
+        }
+        /* A finished cover's check: a green gel bubble in the corner. */
+        [data-slot="progress-cover-check"] {
+            top: 0.3rem;
+            right: 0.3rem;
+            border-radius: 9999px;
+            background:
+                linear-gradient(180deg, rgb(255 255 255 / 0.6) 0%, rgb(255 255 255 / 0.1) 45%, rgb(255 255 255 / 0) 46%),
+                linear-gradient(180deg, #3aa832 0%, #22801b 55%, #2f9a2a 100%);
+            box-shadow: inset 0 0 0 1px #165210, 0 0 0 2px rgb(255 255 255 / 0.85), 0 2px 5px rgb(16 70 10 / 0.45);
+            color: #ffffff;
         }
 
         /* ---------------------------------------------------------------
@@ -241,6 +324,42 @@
         [data-slot="list-mosaic-covers"] {
             border-radius: var(--radius);
             box-shadow: 0 0 0 3px #ffffff, var(--aero-day);
+        }
+        /* A member list's rank (Favorites): the GOTM History's aqua gel
+           bubble at card scale, over the cover's corner. */
+        [data-slot="member-game-card-numeral"] {
+            display: grid;
+            place-items: center;
+            top: -0.6rem;
+            left: -0.5rem;
+            width: 3rem;
+            height: 3rem;
+            border-radius: 9999px;
+            isolation: isolate;
+            background:
+                radial-gradient(circle at 50% 110%, rgb(255 255 255 / 0.6) 0 16%, rgb(255 255 255 / 0) 40%),
+                radial-gradient(circle at 36% 28%, #d9f6ff 0%, #6fcdec 34%, #1a9cc6 72%, #0d6f96 100%);
+            box-shadow:
+                inset 0 0 0 1.5px rgb(255 255 255 / 0.6),
+                inset 0 -6px 12px rgb(255 255 255 / 0.3),
+                0 8px 16px -6px rgb(5 50 80 / 0.55),
+                0 0 0 3px rgb(255 255 255 / 0.45);
+            color: #ffffff;
+            font-size: 1.6rem;
+            line-height: 1;
+            text-shadow: 0 1px 4px rgb(5 50 80 / 0.45);
+            -webkit-text-stroke: 0;
+            &::before {
+                content: "";
+                position: absolute;
+                z-index: -1;
+                top: 6%;
+                left: 24%;
+                width: 52%;
+                height: 24%;
+                border-radius: 50%;
+                background: linear-gradient(180deg, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0));
+            }
         }
         [data-slot="wall-tile-rank"] {
             display: grid;
@@ -747,10 +866,47 @@
             overflow: clip;
             box-shadow: 0 0 0 1px rgb(16 64 96 / 0.08), var(--aero-day);
         }
+        /* The desk's foot strip: a frosted dock like Game Edit's save
+           bar, not paper with a printer's colour bar; its words in mixed
+           case. */
+        [data-slot="desk-strip"] {
+            overflow: clip;
+            border: 0;
+            border-radius: var(--radius-lg);
+            background: rgb(255 255 255 / 0.9);
+            backdrop-filter: blur(14px) saturate(1.3);
+            box-shadow: var(--aero-edge), 0 -14px 30px -12px rgb(16 64 96 / 0.4), 0 0 0 1px rgb(16 64 96 / 0.1);
+            &[data-alarm] {
+                box-shadow: var(--aero-edge), 0 -14px 30px -12px rgb(16 64 96 / 0.4), 0 0 0 1.5px var(--destructive);
+            }
+            & .uppercase {
+                text-transform: none;
+                letter-spacing: 0.01em;
+            }
+            /* The register square is a round gel dot. */
+            & .uppercase > span[aria-hidden]:first-child {
+                border-radius: 9999px;
+                background-image: radial-gradient(60% 45% at 50% 25%, rgb(255 255 255 / 0.8), rgb(255 255 255 / 0) 100%);
+                box-shadow: 0 1px 2px rgb(16 64 96 / 0.4);
+            }
+        }
+        [data-slot="desk-strip-bar"] {
+            display: none;
+        }
         [data-slot="crop-mark"],
         [data-slot="dog-ear"],
         [data-slot="pencil-ring"] {
             display: none;
+        }
+        /* The review sheet's title over its art keeps its rule. */
+        [data-slot="sheet-banner"] [data-slot="textarea"][data-variant="headline"] {
+            border-radius: 0;
+            padding-inline: 0;
+            background: transparent;
+            box-shadow: inset 0 -3px 0 var(--foreground);
+            &:focus-visible {
+                box-shadow: inset 0 -3px 0 var(--aero-amber-edge);
+            }
         }
         [data-slot="sheet-banner"] > div {
             text-shadow: none;
@@ -1062,15 +1218,85 @@
             backdrop-filter: blur(14px) saturate(1.3);
             padding: 0.55rem 1rem;
         }
+        /* A franchise's views (Games, Progress, History) and the
+           giveaways' platforms: bubble tabs on the strip, the open one the
+           blue gel; on a phone the row scrolls sideways. */
         [data-slot="franchise-switch"] {
+            align-items: center;
             border-bottom: 0;
-            padding-bottom: 0.9rem;
-            /* All three views keep their row on a phone. */
-            @media (max-width: 39.99rem) {
-                padding-inline: 0.6rem;
-                & nav {
-                    column-gap: 0.7rem;
+            padding: 0.375rem;
+            & > nav {
+                gap: 0.25rem;
+                max-width: 100%;
+                overflow-x: auto;
+                scrollbar-width: none;
+            }
+            & > div {
+                padding-right: 0.5rem;
+            }
+        }
+        [data-slot="platform-tabs"] {
+            gap: 0.25rem;
+            padding: 0.375rem;
+            @media (max-width: 639px) {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                scrollbar-width: none;
+                & > a {
+                    flex-shrink: 0;
                 }
+            }
+        }
+        :is([data-slot="franchise-switch"] > nav, [data-slot="platform-tabs"]) > a {
+            align-items: center;
+            border: 1px solid transparent;
+            border-radius: 9999px;
+            padding: 0.45rem 0.95rem 0.5rem;
+            line-height: 1;
+            color: var(--dim-foreground);
+            &::after {
+                display: none;
+            }
+            & > :is(span, b) {
+                letter-spacing: 0.02em;
+            }
+            &:not([aria-current]):hover {
+                background: rgb(255 255 255 / 0.85);
+                box-shadow: inset 0 0 0 1px var(--border);
+                color: var(--foreground);
+            }
+            &[aria-current="page"] {
+                border-color: var(--aero-gel-blue-edge);
+                background: var(--aero-gel-blue);
+                box-shadow: var(--aero-gel-blue-shadow);
+                color: #ffffff;
+                text-shadow: 0 -1px 0 rgb(0 20 60 / 0.45);
+                & > :is(span, b) {
+                    color: rgb(255 255 255 / 0.88);
+                }
+            }
+            &:focus-visible {
+                outline: 2px solid var(--ring);
+                outline-offset: 2px;
+            }
+        }
+        [data-slot="franchise-switch"] > nav > a {
+            align-items: baseline;
+            padding-inline: 0.7rem;
+            font-size: 1.05rem;
+            @media (min-width: 640px) {
+                padding-inline: 0.95rem;
+                font-size: 1.3rem;
+            }
+        }
+        [data-slot="platform-tabs"] > a {
+            height: auto;
+            border-bottom-width: 1px;
+            padding-inline: 0.8rem;
+            /* The swatch keeps a white rim, so it reads on the gel. */
+            & > i {
+                border-radius: 9999px;
+                box-shadow: 0 0 0 1.5px #ffffff;
             }
         }
         [data-slot="review-feed-day"] {
@@ -1111,6 +1337,197 @@
         }
         [data-slot="member-tier"] a:hover [data-slot="avatar"] {
             box-shadow: 0 0 0 3px var(--highlight), 0 6px 14px -2px rgb(16 64 96 / 0.45);
+        }
+    }
+
+    /* Completion beads (www#264), shared with the
+       Years Alive lanes (community.css): a meter with a step per game or year is a
+       row of little glass bubbles, a done step a gel bead in the meter's
+       ink (--bead-ink), a step to go clear glass. Too many steps for beads
+       read as the glass rail and gel band of the progress bar. */
+    [data-theme="aero"] {
+        :is([data-slot="lane-cell"], [data-slot="lane-key"], [data-slot="member-segment"], [data-slot="progress-bead"]) {
+            --bead-ink: var(--foreground);
+            border-radius: 9999px;
+            background:
+                linear-gradient(180deg, rgb(255 255 255 / 0.95) 0%, rgb(255 255 255 / 0.5) 38%, rgb(255 255 255 / 0) 40%),
+                linear-gradient(180deg, #f4f9fc 0%, #dbe8f0 100%);
+            box-shadow: inset 0 0 0 1px var(--border-strong), 0 1px 2px rgb(16 64 96 / 0.14);
+            &:is([data-on], [data-state="cleared"]) {
+                background:
+                    linear-gradient(180deg, rgb(255 255 255 / 0.55) 0%, rgb(255 255 255 / 0.08) 38%, rgb(255 255 255 / 0) 40%),
+                    radial-gradient(80% 35% at 50% 100%, rgb(160 220 255 / 0.55) 0%, rgb(255 255 255 / 0) 100%),
+                    linear-gradient(180deg, color-mix(in oklab, var(--bead-ink) 78%, white) 0%, var(--bead-ink) 55%, color-mix(in oklab, var(--bead-ink) 85%, white) 100%);
+                box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--bead-ink) 78%, black), 0 1px 2px rgb(16 64 96 / 0.3);
+            }
+        }
+        /* A Franchise's completion beads (owner call 2026-12-01): green
+           gel when done, blue gel when played but not finished (the
+           dials), faded white glass when not played yet. */
+        :is([data-slot="member-segment"], [data-slot="progress-bead"]) {
+            --bead-ink: #2f9a2a;
+            background: rgb(255 255 255 / 0.55);
+            box-shadow: inset 0 0 0 1px rgb(16 64 96 / 0.2), inset 0 1px 0 #ffffff, 0 1px 2px rgb(16 64 96 / 0.1);
+            &[data-on] {
+                box-shadow: inset 0 0 0 1px #1d6513, 0 1px 2px rgb(16 70 10 / 0.3);
+            }
+        }
+        /* The cover wall's tags ("Not played", "95 h"): glass pills. */
+        [data-slot="progress-cover-tag"] {
+            border-radius: 9999px;
+            padding-inline: 0.5rem;
+            background: var(--aero-gloss), rgb(255 255 255 / 0.86);
+            box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.95), 0 1px 3px rgb(16 64 96 / 0.3);
+            backdrop-filter: blur(4px);
+        }
+        /* The legend keys match the beads. */
+        [data-slot="progress-legend-swatch"] {
+            width: 0.9rem;
+            height: 0.9rem;
+            border-radius: 9999px;
+            &[data-state="done"] {
+                background: linear-gradient(180deg, rgb(255 255 255 / 0.55) 0 38%, rgb(255 255 255 / 0) 40%), linear-gradient(180deg, #8fdc78, #2f9a2a 60%, #5cc44a);
+                box-shadow: inset 0 0 0 1px #1d6513;
+            }
+            &[data-state="played"] {
+                background: linear-gradient(180deg, rgb(255 255 255 / 0.5) 0 38%, rgb(255 255 255 / 0) 40%), linear-gradient(180deg, #7cb9ee, #1769bd 60%, #4f9ce0);
+                box-shadow: inset 0 0 0 1px #0b4691;
+            }
+            &[data-state="unplayed"] {
+                background: rgb(255 255 255 / 0.55);
+                box-shadow: inset 0 0 0 1px var(--border-strong);
+            }
+        }
+        /* A member's row on a Franchise's Progress tab: beads up to their
+           own size, shrinking as the games grow. */
+        [data-slot="member-segments"] {
+            height: auto;
+            align-items: center;
+            gap: 3px;
+        }
+        [data-slot="member-segment"] {
+            flex: 0 1 0.95rem;
+            min-width: 0;
+            aspect-ratio: 1;
+        }
+        [data-slot="member-rail"] {
+            height: 0.8rem;
+            border-radius: 9999px;
+            background: linear-gradient(180deg, #d6e4ec, #eef5f9);
+            box-shadow: inset 0 1px 2px rgb(16 64 96 / 0.3), 0 1px 0 #ffffff;
+        }
+        [data-slot="member-rail-band"] {
+            border-radius: 9999px;
+            background:
+                linear-gradient(180deg, rgb(255 255 255 / 0.6) 0%, rgb(255 255 255 / 0.12) 48%, rgb(255 255 255 / 0) 49%),
+                linear-gradient(180deg, #7ed36a, #2f9a2a 55%, #49b53a);
+            box-shadow: inset 0 0 0 1px #1d6513;
+        }
+        /* A box set's tile: the beads take the bar's place (the bar stays
+           for screen readers). */
+        [data-slot="progress"]:has(+ [data-slot="progress-beads"]) {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+        }
+        [data-slot="progress-beads"] {
+            display: flex;
+            flex: 1;
+            min-width: 0;
+            align-items: center;
+            gap: 3px;
+        }
+        [data-slot="progress-bead"] {
+            flex: 0 1 0.8rem;
+            min-width: 0;
+            aspect-ratio: 1;
+            --bead-ink: #2f9a2a;
+        }
+        [data-slot="box-set-tag"] [data-slot="progress-bead"]:not([data-on]) {
+            background: rgb(16 64 96 / 0.08);
+            box-shadow: inset 0 0 0 1px rgb(16 64 96 / 0.18);
+        }
+        /* A Franchise's dials: the glass drawing in place of the arc
+           segments, beads or the rail and band. */
+        [data-slot="dial-glass"] {
+            display: inline;
+        }
+        svg:has([data-slot="dial-glass"]) [data-slot="dial-arc"] {
+            display: none;
+        }
+        [data-slot="dial-stop"] {
+            &[data-at="on-top"] {
+                stop-color: #8fdc78;
+            }
+            &[data-at="on-mid"] {
+                stop-color: #2f9a2a;
+            }
+            &[data-at="on-foot"] {
+                stop-color: #5cc44a;
+            }
+            &[data-at="played-top"] {
+                stop-color: #7cb9ee;
+            }
+            &[data-at="played-mid"] {
+                stop-color: #1769bd;
+            }
+            &[data-at="played-foot"] {
+                stop-color: #4f9ce0;
+            }
+            &[data-at="off-top"] {
+                stop-color: #ffffff;
+                stop-opacity: 0.75;
+            }
+            &[data-at="off-foot"] {
+                stop-color: #eaf3f8;
+                stop-opacity: 0.45;
+            }
+        }
+        [data-slot="dial-bead"] {
+            & circle {
+                stroke: var(--border-strong);
+                stroke-width: 1;
+                filter: drop-shadow(0 1px 1px rgb(16 64 96 / 0.25));
+            }
+            &:not([data-state="done"], [data-state="played"]) circle {
+                stroke: rgb(255 255 255 / 0.95);
+            }
+            &[data-state="done"] circle {
+                stroke: #1d6513;
+            }
+            &[data-state="played"] circle {
+                stroke: #0b4691;
+            }
+        }
+        [data-slot="dial-bead-shine"] {
+            fill: rgb(255 255 255 / 0.9);
+        }
+        [data-slot="dial-bead"]:is([data-state="done"], [data-state="played"]) [data-slot="dial-bead-shine"] {
+            fill: rgb(255 255 255 / 0.42);
+        }
+        [data-slot="dial-rail"] {
+            stroke: #dde9f0;
+            stroke-width: 21px;
+            stroke-linecap: round;
+            filter: drop-shadow(0 0 0.5px var(--border-strong));
+            @media (min-width: 1024px) {
+                stroke-width: 17px;
+            }
+        }
+        [data-slot="dial-band"] {
+            stroke: #2f9a2a;
+            stroke-width: 19px;
+            stroke-linecap: round;
+            @media (min-width: 1024px) {
+                stroke-width: 15px;
+            }
+        }
+        [data-slot="dial-band-gloss"] {
+            stroke: rgb(255 255 255 / 0.4);
+            stroke-width: 4px;
+            stroke-linecap: round;
         }
     }
 }

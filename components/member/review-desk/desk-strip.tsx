@@ -29,12 +29,14 @@ export function DeskStrip({
   ];
   return (
     <div
+      data-slot="desk-strip"
+      data-alarm={alarm || undefined}
       className={cn(
         "sticky bottom-[calc(6.5rem+env(safe-area-inset-bottom))] z-20 rounded-sm border bg-background shadow-[0_-10px_30px_rgb(0_0_0/0.45)] md:bottom-4",
         alarm ? "border-destructive" : "border-border-strong",
       )}
     >
-      <div aria-hidden className="flex h-1.5">
+      <div aria-hidden data-slot="desk-strip-bar" className="flex h-1.5">
         {bar.map((c, i) => (
           <i key={i} className={cn("flex-1", c)} />
         ))}

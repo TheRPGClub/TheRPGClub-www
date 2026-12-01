@@ -81,12 +81,14 @@ export function hltbBars(hltb: Hltb): HltbBar[] {
   }));
 }
 
+// A single time ("62½ Hours") or a range ("46½ - 130 Hours", which HLTB
+// gives some live-service games), read as "62½" or "46½–130" and its unit.
 function splitFigure(raw: string): { figure: string; unit: string } {
-  const match = /^([\d½.]+)\s*(hours?|mins?)$/i.exec(raw);
+  const match = /^([\d½.]+)(?:\s*[-–]\s*([\d½.]+))?\s*(hours?|mins?)$/i.exec(raw);
   if (!match) return { figure: raw, unit: "" };
   return {
-    figure: match[1],
-    unit: match[2].toLowerCase().startsWith("min") ? "m" : "h",
+    figure: match[2] ? `${match[1]}–${match[2]}` : match[1],
+    unit: match[3].toLowerCase().startsWith("min") ? "m" : "h",
   };
 }
 
