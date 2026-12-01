@@ -1104,6 +1104,59 @@
             box-shadow: var(--aero-edge), var(--aero-day);
             padding: 0.5rem 0.875rem;
         }
+        /* A Challenge's views (Runs, The Pool, Proposals): bubble tabs on
+           the strip, the open one the blue gel, as the news tabs. */
+        [data-slot="challenge-view-switch"]:has(> nav) {
+            align-items: center;
+            padding: 0.375rem;
+            & > nav {
+                gap: 0.25rem;
+                max-width: 100%;
+                overflow-x: auto;
+                scrollbar-width: none;
+            }
+            & > div {
+                padding-inline: 0.5rem;
+            }
+        }
+        [data-slot="challenge-view-switch"] > nav > a {
+            align-items: baseline;
+            border: 1px solid transparent;
+            border-radius: 9999px;
+            padding: 0.45rem 0.75rem 0.5rem;
+            font-size: 1.05rem;
+            line-height: 1;
+            color: var(--dim-foreground);
+            @media (min-width: 640px) {
+                padding-inline: 1rem;
+                font-size: 1.3rem;
+            }
+            &::after {
+                display: none;
+            }
+            & > span {
+                letter-spacing: 0.02em;
+            }
+            &:not([aria-current]):hover {
+                background: rgb(255 255 255 / 0.85);
+                box-shadow: inset 0 0 0 1px var(--border);
+                color: var(--foreground);
+            }
+            &[aria-current="page"] {
+                border-color: var(--aero-gel-blue-edge);
+                background: var(--aero-gel-blue);
+                box-shadow: var(--aero-gel-blue-shadow);
+                color: #ffffff;
+                text-shadow: 0 -1px 0 rgb(0 20 60 / 0.45);
+                & > span {
+                    color: rgb(255 255 255 / 0.88);
+                }
+            }
+            &:focus-visible {
+                outline: 2px solid var(--ring);
+                outline-offset: 2px;
+            }
+        }
         /* A note or a strip that says one short thing is as wide as it. */
         :is([data-slot="news-utc-note"], [data-slot="pick-reel-note"], [data-slot="history-intro"]) {
             width: fit-content;
@@ -1214,28 +1267,13 @@
             }
         }
 
-        /* Challenges: the views' underline rides the strip's foot; the
-           Other Runs window keeps its heading in mixed case. */
+        /* Challenges: the Other Runs window keeps its heading in mixed
+           case (the views' bubble tabs are above). */
         [data-slot="challenge-rules"] {
             margin-top: 1.25rem;
         }
         [data-slot="challenge-view-switch"] {
-            padding: 0.75rem 1rem;
             border-bottom: 0;
-            & nav a::after {
-                bottom: -0.75rem;
-                border-radius: 9999px 9999px 0 0;
-            }
-            /* Three views fit a phone's strip. */
-            @media (width < 30rem) {
-                padding-inline: 0.75rem;
-                & nav {
-                    column-gap: 0.85rem;
-                }
-                & nav a {
-                    font-size: 1.3rem;
-                }
-            }
         }
         [data-slot="runs-timeline"] {
             margin-top: 2.5rem;

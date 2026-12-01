@@ -1121,15 +1121,85 @@
             backdrop-filter: blur(14px) saturate(1.3);
             padding: 0.55rem 1rem;
         }
+        /* A franchise's views (Games, Progress, History) and the
+           giveaways' platforms: bubble tabs on the strip, the open one the
+           blue gel; on a phone the row scrolls sideways. */
         [data-slot="franchise-switch"] {
+            align-items: center;
             border-bottom: 0;
-            padding-bottom: 0.9rem;
-            /* All three views keep their row on a phone. */
-            @media (max-width: 39.99rem) {
-                padding-inline: 0.6rem;
-                & nav {
-                    column-gap: 0.7rem;
+            padding: 0.375rem;
+            & > nav {
+                gap: 0.25rem;
+                max-width: 100%;
+                overflow-x: auto;
+                scrollbar-width: none;
+            }
+            & > div {
+                padding-right: 0.5rem;
+            }
+        }
+        [data-slot="platform-tabs"] {
+            gap: 0.25rem;
+            padding: 0.375rem;
+            @media (max-width: 639px) {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                scrollbar-width: none;
+                & > a {
+                    flex-shrink: 0;
                 }
+            }
+        }
+        :is([data-slot="franchise-switch"] > nav, [data-slot="platform-tabs"]) > a {
+            align-items: center;
+            border: 1px solid transparent;
+            border-radius: 9999px;
+            padding: 0.45rem 0.95rem 0.5rem;
+            line-height: 1;
+            color: var(--dim-foreground);
+            &::after {
+                display: none;
+            }
+            & > :is(span, b) {
+                letter-spacing: 0.02em;
+            }
+            &:not([aria-current]):hover {
+                background: rgb(255 255 255 / 0.85);
+                box-shadow: inset 0 0 0 1px var(--border);
+                color: var(--foreground);
+            }
+            &[aria-current="page"] {
+                border-color: var(--aero-gel-blue-edge);
+                background: var(--aero-gel-blue);
+                box-shadow: var(--aero-gel-blue-shadow);
+                color: #ffffff;
+                text-shadow: 0 -1px 0 rgb(0 20 60 / 0.45);
+                & > :is(span, b) {
+                    color: rgb(255 255 255 / 0.88);
+                }
+            }
+            &:focus-visible {
+                outline: 2px solid var(--ring);
+                outline-offset: 2px;
+            }
+        }
+        [data-slot="franchise-switch"] > nav > a {
+            align-items: baseline;
+            padding-inline: 0.7rem;
+            font-size: 1.05rem;
+            @media (min-width: 640px) {
+                padding-inline: 0.95rem;
+                font-size: 1.3rem;
+            }
+        }
+        [data-slot="platform-tabs"] > a {
+            height: auto;
+            border-bottom-width: 1px;
+            padding-inline: 0.8rem;
+            /* The swatch keeps a white rim, so it reads on the gel. */
+            & > i {
+                border-radius: 9999px;
+                box-shadow: 0 0 0 1.5px #ffffff;
             }
         }
         [data-slot="review-feed-day"] {
