@@ -65,6 +65,7 @@ export function RunsTimeline({
           </div>
           <div className="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.84rem] text-faint-foreground">
             <Key state="cleared" className="bg-foreground">Cleared</Key>
+            <Key state="fits" className="shadow-[inset_0_0_0_1.5px_var(--challenge-tint-hi)] bg-[repeating-linear-gradient(135deg,var(--challenge-tint-hi)_0_2px,transparent_2px_5px)]">In progress</Key>
             <Key state="open" className="shadow-[inset_0_0_0_1.5px_var(--color-border-strong)]">Open year</Key>
             <Key state="first" className="outline-2 outline-(--challenge-tint-hi) outline-solid">{birthYear ? "Birth year" : "First year"}</Key>
             {lanes.length > SHOWN && (
