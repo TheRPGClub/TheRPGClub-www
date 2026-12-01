@@ -20,7 +20,7 @@ export function PanelControls({
   onHide: () => void;
 }) {
   return (
-    <div className="my-2.5 flex h-11 items-center gap-0.5 rounded-xs bg-muted pr-2.5 pl-3 pointer-coarse:h-13 pointer-coarse:gap-1.5">
+    <div data-slot="panel-controls" className="my-2.5 flex h-11 items-center gap-0.5 rounded-xs bg-muted pr-2.5 pl-3 pointer-coarse:h-13 pointer-coarse:gap-1.5">
       <span className="font-headline mr-1.5 min-w-6 text-center text-xl leading-none text-dim-foreground">
         {place}
         <small className="font-label ml-0.5 text-[0.72rem] font-bold tracking-[0.08em] text-faint-foreground">

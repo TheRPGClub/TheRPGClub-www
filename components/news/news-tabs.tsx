@@ -23,6 +23,7 @@ export function NewsTabs({ active, mark }: { active: NewsTab; mark: string | nul
         return (
           <Link
             key={tab}
+            data-slot="news-tab"
             href={href}
             aria-current={on ? "page" : undefined}
             className={cn(

@@ -15,6 +15,7 @@ const OPTIONS: { value: Winner; label: string; dot?: string }[] = [
 export function WinnerFilter({ current, q, facets }: { current: Winner; q: string; facets: Facets }) {
   return (
     <nav
+      data-slot="winner-filter"
       aria-label="Filter by winners"
       className="flex w-full overflow-hidden rounded-sm border border-border-strong sm:w-auto"
     >
@@ -23,6 +24,7 @@ export function WinnerFilter({ current, q, facets }: { current: Winner; q: strin
         return (
           <Link
             key={option.value ?? "all"}
+            data-slot="winner-filter-option"
             href={gamesIndexHref({ q, winner: option.value, facets })}
             aria-current={active ? "page" : undefined}
             className={cn(

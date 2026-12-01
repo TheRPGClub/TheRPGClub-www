@@ -17,7 +17,7 @@ export async function NewestShelf() {
         title={<span id="games-newest">Newest in GameDB</span>}
         count="Latest additions"
         action={
-          <a href="#games-grid" className={headingLinkClass}>
+          <a href="#games-grid" data-slot="heading-link" className={headingLinkClass}>
             Browse all <ArrowRight aria-hidden />
           </a>
         }

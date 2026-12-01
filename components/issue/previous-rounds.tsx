@@ -21,7 +21,7 @@ export function PreviousRounds({ rounds }: { rounds: GotmRound[] }) {
       <SectionHeading
         title={<span id="previous-rounds">Previous rounds</span>}
         action={
-          <Link href="/gotm" className={headingLinkClass}>
+          <Link href="/gotm" data-slot="heading-link" className={headingLinkClass}>
             Full history
             <ArrowRight aria-hidden />
           </Link>

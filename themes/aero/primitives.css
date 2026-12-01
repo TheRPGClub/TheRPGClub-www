@@ -1581,10 +1581,7 @@
             color: var(--foreground);
         }
         [data-slot="button"][data-variant="heading-action"] {
-            border: 0;
-            background: transparent;
             font-size: 0.9rem;
-            color: var(--foreground);
         }
         [data-slot="button"][data-variant="heading-action"] svg {
             color: var(--gotm);
@@ -1665,7 +1662,13 @@
         }
     }
     [data-theme="aero"] {
-        [data-slot="button"]:is([data-variant="default"], [data-variant="nr"], [data-variant="highlight"], [data-variant="split"], [data-variant="split-caret"], [data-variant="inverse"]), [data-slot="badge"]:is([data-tone="neutral"], [data-tone="gotm"], [data-tone="nr"], [data-tone="highlight"], [data-tone="inverse"], [data-tone="region-na"], [data-tone="region-eu"], [data-tone="destructive"], [data-tone="foil"], [data-tone^="rarity-"]), [data-slot="tabs-list"][data-variant="chip"] [data-slot="tabs-trigger"], [data-slot="tabs-list"][data-variant="provider-chip"] [data-slot="tabs-trigger"][data-active], [data-slot="sidebar-menu-button"][data-active], [data-slot="platform-pill"], [data-slot="tabs-list"][data-variant="line"] [data-slot="tabs-trigger"][data-active] {
+        [data-slot="button"]:is([data-variant="default"], [data-variant="nr"], [data-variant="highlight"], [data-variant="split"], [data-variant="split-caret"], [data-variant="inverse"]), [data-slot="badge"]:is([data-tone="neutral"], [data-tone="gotm"], [data-tone="nr"], [data-tone="highlight"], [data-tone="inverse"], [data-tone="region-na"], [data-tone="region-eu"], [data-tone="destructive"], [data-tone="foil"], [data-tone^="rarity-"]), [data-slot="tabs-list"][data-variant="chip"] [data-slot="tabs-trigger"], [data-slot="tabs-list"][data-variant="provider-chip"] [data-slot="tabs-trigger"][data-active], [data-slot="sidebar-menu-button"][data-active], [data-slot="platform-pill"], [data-slot="tabs-list"][data-variant="line"] [data-slot="tabs-trigger"][data-active], [data-slot="pagination-link"][data-active="true"],
+        [data-slot="toggle"]:is([data-variant="default"], [data-variant="outline"], [data-variant="switcher"])[aria-pressed="true"],
+        [data-slot="toggle-group-item"]:is([data-variant="default"], [data-variant="outline"], [data-variant="track"], [data-variant="switcher"])[aria-pressed="true"],
+        [data-slot="button"]:is([data-variant="selected"], [data-variant="dog-ear"], [data-variant="destructive-solid"], [data-variant="claim"]),
+        [data-slot="button"][data-variant="cover-token"][aria-pressed="true"],
+        [data-slot="alert-dialog-action"][data-variant="destructive-solid"],
+        [data-slot="tooltip-content"] {
             --gel-top: #ffffff;
             --gel-base: #e2eff9;
             --gel-bottom: #f6fbff;
@@ -1798,12 +1801,24 @@
             box-shadow: inset 0 0 0 1.5px var(--border-strong);
             color: var(--faint-foreground);
         }
+        /* An unsure date ("Month TBA"): a clear glass pill, the word
+           dotted-underlined rather than the pill dashed. */
+        /* A roadmap area chip: a pale pearl gel, its type in the area's
+           ink. */
+        [data-slot="badge"][data-tone^="area-"] {
+            border: 1px solid rgb(16 64 96 / 0.2);
+            border-radius: 9999px;
+            background:
+                linear-gradient(180deg, rgb(255 255 255 / 0.95) 0%, rgb(255 255 255 / 0.4) 48%, rgb(255 255 255 / 0) 49%),
+                linear-gradient(180deg, #ffffff, #e4eff7 55%, #f3f8fb);
+            box-shadow: 0 1px 2px rgb(16 64 96 / 0.18);
+        }
         [data-slot="badge"][data-tone="precision"] {
-            background: rgb(255 255 255 / 0.6);
-            box-shadow: none;
+            background: var(--aero-clear);
+            box-shadow: inset 0 0 0 1px var(--border-strong);
             color: var(--dim-foreground);
-            outline: 1.5px dashed var(--border-strong);
-            outline-offset: -1.5px;
+            text-decoration: underline 1.5px dotted var(--faint-foreground);
+            text-underline-offset: 3px;
         }
         [data-slot="badge"][data-tone="outline"] {
             background: transparent;
@@ -1822,6 +1837,38 @@
         [data-slot="badge"][data-tone="shelf"] [data-part="figure"] {
             font-family: var(--typeface-display);
             font-weight: 900;
+        }
+        /* The game page's list chips (owner call 2026-12-01): glass pills,
+           Completed a green gel and Playing a blue gel, as the Franchise
+           meters colour done and ongoing. */
+        [data-slot="badge"][data-tone="shelf"] {
+            border: 0;
+            border-radius: 9999px;
+            padding-inline: 0.75rem;
+            background: var(--aero-gloss), rgb(255 255 255 / 0.82);
+            box-shadow: inset 0 0 0 1px var(--border-strong), 0 1px 3px rgb(16 64 96 / 0.14);
+            backdrop-filter: blur(6px);
+            &:is([data-list="completed"], [data-list="now_playing"]) {
+                color: #ffffff;
+                text-shadow: 0 -1px 0 rgb(0 30 10 / 0.4);
+                svg {
+                    color: #ffffff;
+                }
+            }
+            &[data-list="completed"] {
+                background:
+                    linear-gradient(180deg, rgb(255 255 255 / 0.55) 0%, rgb(255 255 255 / 0.08) 45%, rgb(255 255 255 / 0) 46%),
+                    radial-gradient(80% 40% at 50% 100%, rgb(180 245 120 / 0.6) 0%, rgb(255 255 255 / 0) 100%),
+                    linear-gradient(180deg, #3aa832 0%, #22801b 55%, #2f9a2a 100%);
+                box-shadow: inset 0 0 0 1px #165210, inset 0 1px 0 rgb(255 255 255 / 0.5), 0 2px 5px -1px rgb(16 70 10 / 0.4);
+            }
+            &[data-list="now_playing"] {
+                background:
+                    linear-gradient(180deg, rgb(255 255 255 / 0.5) 0%, rgb(255 255 255 / 0.06) 45%, rgb(255 255 255 / 0) 46%),
+                    radial-gradient(80% 40% at 50% 100%, rgb(120 205 255 / 0.7) 0%, rgb(255 255 255 / 0) 100%),
+                    linear-gradient(180deg, #1c62b6 0%, #1158b0 55%, #1f6cc0 100%);
+                box-shadow: inset 0 0 0 1px #0b4691, inset 0 1px 0 rgb(255 255 255 / 0.5), 0 2px 5px -1px rgb(8 50 120 / 0.4);
+            }
         }
     }
     [data-theme="aero"] {
@@ -2016,7 +2063,9 @@
        and switches, glass panes for dialogs, sheets and menus, bubble
        calendar days, gel pagination, sidebar extras. */
     [data-theme="aero"] {
-        :is([data-slot="toggle"]:is([data-variant="default"], [data-variant="outline"])[aria-pressed="true"], [data-slot="toggle-group-item"]:is([data-variant="default"], [data-variant="outline"])[aria-pressed="true"], [data-slot="toggle-group-item"][data-variant="track"][data-tone="gotm"][aria-pressed="true"], [data-slot="pagination-link"][data-active="true"], [data-slot="tabs-list"][data-variant="line"] [data-slot="tabs-trigger"][data-active]) {
+        :is([data-slot="toggle"]:is([data-variant="default"], [data-variant="outline"])[aria-pressed="true"], [data-slot="toggle-group-item"]:is([data-variant="default"], [data-variant="outline"])[aria-pressed="true"], [data-slot="toggle-group-item"][data-variant="track"][data-tone="gotm"][aria-pressed="true"], [data-slot="pagination-link"][data-active="true"], [data-slot="tabs-list"][data-variant="line"] [data-slot="tabs-trigger"][data-active],
+            [data-slot="button"][data-variant="selected"], [data-slot="button"][data-variant="cover-token"][aria-pressed="true"],
+            :is([data-slot="toggle"], [data-slot="toggle-group-item"])[data-variant="switcher"][aria-pressed="true"]) {
             --gel-top: #1c62b6;
             --gel-base: #1158b0;
             --gel-bottom: #1f6cc0;
@@ -2043,11 +2092,8 @@
             text-shadow: 0 -1px 0 rgb(0 40 0 / 0.45);
         }
         :is(
-            [data-slot="button"][data-variant="selected"],
             [data-slot="button"][data-variant="poster"],
             [data-slot="button"][data-variant="insert"],
-            [data-slot="button"][data-variant="cover-token"][aria-pressed="true"],
-            [data-slot="toggle"][data-variant="switcher"][aria-pressed="true"],
             [data-slot="tooltip-content"]
         ) {
             --gel-top: #3f6a92;
@@ -2075,7 +2121,7 @@
             text-shadow: 0 -1px 0 rgb(60 0 0 / 0.45);
         }
         :is(
-            [data-slot="button"][data-variant="dog-ear"],
+            [data-slot="button"]:is([data-variant="dog-ear"], [data-variant="claim"]),
             [data-slot="checkbox"]:is([data-checked], [data-indeterminate]):not([data-variant="slip"]),
             [data-slot="radio-group-item"][data-checked]:is([data-variant="default"])
         ) {
@@ -2324,14 +2370,26 @@
         [data-slot="button"][data-variant="destructive"]:hover {
             background: var(--aero-gloss), rgb(198 47 31 / 0.16);
         }
+        /* A clear gel pill with a red rim and red type; hovered or pressed
+           it fills with the red gel. */
         [data-slot="button"][data-variant="destructive-outline"] {
             border: 0;
-            background: var(--aero-gloss), rgb(255 255 255 / 0.8);
-            box-shadow: inset 0 0 0 1.5px var(--destructive);
+            background:
+                linear-gradient(180deg, rgb(255 255 255 / 0.9) 0%, rgb(255 255 255 / 0.35) 48%, rgb(255 255 255 / 0) 49%),
+                radial-gradient(80% 45% at 50% 100%, rgb(255 150 130 / 0.3) 0%, rgb(255 255 255 / 0) 100%),
+                linear-gradient(180deg, #ffffff 0%, #fbeeec 52%, #fff6f4 100%);
+            box-shadow: inset 0 0 0 1.5px var(--destructive), inset 0 2px 0 rgb(255 255 255 / 0.9), 0 1px 3px rgb(120 20 10 / 0.18), 0 3px 8px -4px rgb(120 20 10 / 0.3);
             color: var(--destructive);
         }
-        [data-slot="button"][data-variant="destructive-outline"]:hover {
-            background: var(--aero-gloss), rgb(198 47 31 / 0.08);
+        [data-slot="button"][data-variant="destructive-outline"]:is(:hover, [aria-expanded="true"]):not(:disabled),
+        [data-slot="button"][data-variant="destructive-outline"]:active:not(:disabled) {
+            background: var(--aero-gel-red);
+            box-shadow: var(--aero-gel-red-shadow);
+            color: #ffffff;
+            text-shadow: 0 -1px 0 rgb(80 10 0 / 0.4);
+        }
+        [data-slot="button"][data-variant="destructive-outline"]:active:not(:disabled) {
+            filter: brightness(0.94);
         }
         :is([data-slot="button"], [data-slot="alert-dialog-trigger"]):is([data-variant="quiet-delete"], [data-variant="card-action-destructive"]) {
             border: 0;
@@ -2376,18 +2434,32 @@
         [data-slot="button"][data-variant="pencil"]:hover {
             text-decoration: underline 1.5px color-mix(in oklab, var(--aero-amber-ink) 60%, transparent);
         }
-        [data-slot="button"]:is([data-variant="quiet-link"]) {
+        /* Quiet links that act ("Final tally", "1 Feedback") and a
+           heading's action ("Edit dashboard"): clear gel mini pills. */
+        [data-slot="button"]:is([data-variant="quiet-link"], [data-variant="heading-action"]) {
             border: 0;
-            background: transparent;
-            color: var(--faint-foreground);
+            border-radius: 9999px;
+            padding-inline: 0.75rem;
+            background: var(--aero-clear);
+            box-shadow: var(--aero-clear-ring);
+            color: var(--foreground);
         }
-        [data-slot="button"][data-variant="quiet-link"]:hover {
+        [data-slot="button"]:is([data-variant="quiet-link"], [data-variant="heading-action"]):hover {
+            background: var(--aero-clear-hover);
+            box-shadow: var(--aero-clear-ring-hover);
+            color: var(--foreground);
+        }
+        [data-slot="button"][data-variant="quiet-link"] svg {
             color: var(--gotm);
         }
         [data-slot="button"][data-variant="sidebar-back"] {
+            margin: 0.25rem 0 0.75rem 0.25rem;
+            padding: 0.45rem 0.95rem 0.45rem 0.75rem;
             border: 0;
-            background: transparent;
-            color: var(--dim-foreground);
+            border-radius: 9999px;
+            background: var(--aero-gloss), rgb(255 255 255 / 0.8);
+            box-shadow: inset 0 0 0 1px var(--border-strong), 0 1px 3px rgb(16 64 96 / 0.14);
+            color: var(--foreground);
             font-size: 0.78rem;
             text-transform: uppercase;
             letter-spacing: 0.08em;
@@ -2397,7 +2469,8 @@
         }
         [data-slot="button"][data-variant="sidebar-back"]:hover {
             color: var(--foreground);
-            background: var(--sidebar-accent);
+            background: var(--aero-gloss), #ffffff;
+            box-shadow: inset 0 0 0 1px var(--gotm), 0 2px 6px rgb(16 64 96 / 0.2);
         }
         [data-slot="button"][data-variant="back"] {
             color: var(--dim-foreground);
@@ -2408,10 +2481,32 @@
             color: var(--dim-foreground);
             font-weight: 800;
         }
+        /* Add (an image, a link, a row): a recessed glass well with a soft
+           blue glow inside, not a dashed outline. */
+        [data-slot="button"][data-variant="add"] {
+            border: 1px solid transparent;
+            background: linear-gradient(180deg, #e8f2f8 0, #ffffff 1.25rem);
+            box-shadow: var(--aero-well), inset 0 0 22px rgb(23 105 189 / 0.08);
+            &:hover {
+                border-color: transparent;
+                background: linear-gradient(180deg, #e3f0f9 0, #ffffff 1.25rem);
+                box-shadow: inset 0 1px 2px rgb(16 64 96 / 0.16), inset 0 0 0 1.5px var(--gotm), inset 0 0 26px rgb(23 105 189 / 0.16);
+            }
+        }
+        /* A picker's "Pick": a clear gel pill. */
         [data-slot="button"][data-variant="offer"] {
-            border-radius: var(--radius-md);
-            font-weight: 700;
-            background: var(--muted);
+            border: 0;
+            border-radius: 9999px;
+            font-weight: 800;
+            background: var(--aero-clear);
+            box-shadow: var(--aero-clear-ring);
+            color: var(--foreground);
+        }
+        [data-slot="button"][data-variant="offer"]:hover,
+        [data-highlighted] [data-slot="button"][data-variant="offer"] {
+            background: var(--aero-clear-hover);
+            box-shadow: var(--aero-clear-ring-hover);
+            color: var(--foreground);
         }
         [data-slot="button"]:is([data-variant="add"], [data-variant="offer"]):hover {
             border-color: var(--gotm);
@@ -2464,6 +2559,28 @@
         [data-slot="button"]:is([data-variant="frame"], [data-variant="pool-tile"]) {
             border-radius: var(--radius-md);
         }
+        /* A reel's cover: rounded glass-edged art with a gloss; the picked
+           one rings in GOTM blue, its pointer blue too. */
+        [data-slot="button"][data-variant="frame"][aria-pressed] {
+            & > div {
+                border-radius: 10px;
+                box-shadow: 0 0 0 1.5px #ffffff, 0 4px 12px -6px rgb(16 64 96 / 0.5);
+                &::after {
+                    content: "";
+                    position: absolute;
+                    inset: 0;
+                    border-radius: inherit;
+                    background: var(--aero-gloss);
+                    pointer-events: none;
+                }
+            }
+            & > span[aria-hidden] {
+                border-top-color: var(--gotm);
+            }
+        }
+        [data-slot="button"][data-variant="frame"][aria-pressed="true"] > div {
+            box-shadow: 0 0 0 2px #ffffff, 0 0 0 4.5px var(--gotm), 0 6px 16px -6px rgb(8 50 120 / 0.55);
+        }
         [data-slot="button"][data-variant="insert"] {
             border-radius: 9999px;
             font-size: 0.7rem;
@@ -2500,30 +2617,34 @@
             background: linear-gradient(180deg, rgb(255 255 255 / 0.9), rgb(220 238 250 / 0.9));
             box-shadow: inset 0 0 0 2px var(--gotm), 0 2px 6px rgb(23 105 189 / 0.18);
         }
+        /* A rule's word in a sentence: a soft glass lozenge, open in a
+           blue rim with a glow; an added word is a clear gel pill. */
         [data-slot="button"]:is([data-variant="rule-word"], [data-variant="rule-add"]) {
             border: 0;
-            border-bottom: 3px solid var(--border-strong);
-            border-radius: 0;
+            border-radius: 0.65em;
+            padding-inline: 0.4em;
+            background: var(--aero-gloss), rgb(255 255 255 / 0.85);
+            box-shadow: inset 0 0 0 1px var(--border-strong), 0 1px 3px rgb(16 64 96 / 0.14);
             font-weight: 700;
             color: var(--foreground);
         }
         [data-slot="button"][data-variant="rule-add"] {
-            border-bottom-style: dashed;
-            color: var(--faint-foreground);
-            font-weight: 600;
+            border-radius: 9999px;
+            color: var(--dim-foreground);
+            font-weight: 700;
         }
         [data-slot="button"]:is([data-variant="rule-word"], [data-variant="rule-add"]):hover {
-            border-bottom-color: var(--gotm);
+            background: var(--aero-gloss), #ffffff;
+            box-shadow: inset 0 0 0 1px var(--gotm), 0 2px 6px rgb(16 64 96 / 0.2);
             color: var(--foreground);
         }
         [data-slot="button"][data-variant="rule-word"][aria-expanded="true"] {
-            border-bottom-color: var(--aero-amber-edge);
-            border-radius: 8px 8px 0 0;
-            background: rgb(255 201 58 / 0.28);
+            background: var(--aero-gloss), linear-gradient(180deg, #ffffff, #e6f2fc);
+            box-shadow: inset 0 0 0 1.5px var(--gotm), 0 0 0 3px rgb(23 105 189 / 0.16);
         }
         [data-slot="button"][data-variant="rule-word"][aria-invalid="true"] {
             outline: 0;
-            border-bottom-color: var(--destructive);
+            box-shadow: inset 0 0 0 1.5px var(--destructive);
             color: var(--destructive);
         }
         [data-slot="button"]:is([data-variant="pool-switch"], [data-variant="pool-switch-core"]) {
@@ -2561,8 +2682,24 @@
         [data-slot="button"][data-variant="stamp-more"]:hover {
             --gel-base: #d3e8f7;
         }
+        /* Aero has no paper props: the drafts' dog-ear is a plain amber
+           gel pill, its folded corner gone. */
         [data-slot="button"][data-variant="dog-ear"] {
             border-radius: 9999px;
+            clip-path: none;
+            padding-inline: 0.95rem;
+        }
+        [data-slot="button"][data-variant="claim"] {
+            border-radius: 9999px;
+            padding-inline: 1rem;
+        }
+        /* A tooltip is the deep-lake gel; two lines make it a rounded
+           window, not a stretched pill. */
+        [data-slot="tooltip-content"] {
+            padding: 0.3rem 0.75rem 0.35rem;
+        }
+        [data-slot="tooltip-arrow"] {
+            background: #23557c;
         }
         [data-slot="button"][data-variant="paper"] {
             color: var(--foreground);
@@ -2579,10 +2716,23 @@
         [data-slot="button"][data-variant="kind-chip"]:hover {
             background: color-mix(in oklab, var(--ink) 12%, white);
         }
-        [data-slot="button"][data-variant="kind-chip"][aria-pressed="true"] {
-            background: var(--aero-gloss), var(--ink);
+        /* The picked kind is a gel in its ink; "All" (inked in the
+           page's type) picks in the blue gel. */
+        [data-slot="button"][data-variant="kind-chip"]:is([aria-pressed="true"], [aria-current="true"]) {
+            background:
+                linear-gradient(180deg, rgb(255 255 255 / 0.55) 0%, rgb(255 255 255 / 0.05) 26%, rgb(255 255 255 / 0.05) 48%, rgb(255 255 255 / 0) 49%),
+                radial-gradient(80% 24% at 50% 100%, color-mix(in oklab, var(--ink) 40%, white) 0%, rgb(255 255 255 / 0) 100%),
+                linear-gradient(180deg, color-mix(in oklab, var(--ink) 90%, white) 0%, var(--ink) 52%, color-mix(in oklab, var(--ink) 92%, white) 100%);
+            box-shadow:
+                inset 0 0 0 1px color-mix(in oklab, var(--ink) 72%, black),
+                inset 0 1px 0 rgb(255 255 255 / 0.55),
+                0 3px 8px -3px color-mix(in oklab, var(--ink) 70%, transparent);
             color: #ffffff;
-            box-shadow: 0 2px 6px -1px color-mix(in oklab, var(--ink) 60%, transparent);
+            text-shadow: 0 -1px 0 rgb(0 0 0 / 0.3);
+        }
+        [data-slot="button"][data-variant="kind-chip"][style*="--color-foreground"]:is([aria-pressed="true"], [aria-current="true"]) {
+            background: var(--aero-gel-blue);
+            box-shadow: inset 0 0 0 1px var(--aero-gel-blue-edge), var(--aero-gel-blue-shadow);
         }
         [data-slot="button"]:is([data-variant="mark"], [data-variant="mark-completion"]) {
             border: 0;
@@ -2673,16 +2823,19 @@
         [data-slot="button"][data-variant="inverse-ghost"]:hover {
             background: rgb(255 255 255 / 0.4);
         }
+        /* Edit / Delete on a coloured card: small clear gel pills. */
         :is([data-slot="button"], [data-slot="alert-dialog-trigger"])[data-variant="inverse-link"] {
             border: 0;
-            background: transparent;
-            color: var(--highlight-muted-foreground);
+            border-radius: 9999px;
+            padding-inline: 0.6rem;
+            background: var(--aero-gloss), rgb(255 255 255 / 0.7);
+            box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.95), 0 1px 3px rgb(16 64 96 / 0.18);
+            color: var(--foreground);
             font-weight: 800;
         }
         :is([data-slot="button"], [data-slot="alert-dialog-trigger"])[data-variant="inverse-link"]:hover {
+            background: var(--aero-gloss), #ffffff;
             color: var(--foreground);
-            text-decoration: underline 1.5px;
-            text-underline-offset: 3px;
         }
         [data-slot="button"][data-variant="inverse-outline"]:active {
             background: rgb(15 48 71 / 0.12);
@@ -2755,19 +2908,31 @@
             color: var(--foreground);
             font-weight: 800;
         }
+        /* A filter chip: a clear gel pill; the picked one the amber gel,
+           as Monthly Issue rings it in highlight. */
         [data-slot="badge"][data-tone="option"] {
-            background: rgb(15 48 71 / 0.06);
-            color: var(--dim-foreground);
+            background: var(--aero-gloss), rgb(255 255 255 / 0.8);
+            box-shadow: inset 0 0 0 1px var(--border-strong), 0 1px 3px rgb(16 64 96 / 0.14);
+            color: var(--foreground);
             font-weight: 800;
         }
         [data-slot="badge"][data-tone="option"]:hover {
             color: var(--foreground);
-            background: var(--aero-sky-wash);
+            background: var(--aero-gloss), #ffffff;
+            box-shadow: inset 0 0 0 1px var(--gotm), 0 2px 6px rgb(16 64 96 / 0.2);
         }
         [data-slot="badge"][data-tone="option"][aria-current="page"] {
-            background: #ffffff;
-            box-shadow: inset 0 0 0 2px var(--aero-amber-edge);
-            color: var(--foreground);
+            background:
+                linear-gradient(180deg, rgb(255 255 255 / 0.85) 0%, rgb(255 255 255 / 0.3) 26%, rgb(255 255 255 / 0.3) 48%, rgb(255 255 255 / 0) 49%),
+                radial-gradient(80% 50% at 50% 100%, rgb(255 244 180 / 0.95) 0%, rgb(255 255 255 / 0) 100%),
+                linear-gradient(180deg, #ffd96e 0%, #ffa915 52%, #ffcb4f 100%);
+            box-shadow:
+                inset 0 0 0 1px #c77800,
+                inset 0 1px 0 rgb(255 255 255 / 0.85),
+                0 1px 1px rgb(150 90 0 / 0.35),
+                0 3px 8px -3px rgb(150 90 0 / 0.35);
+            color: var(--highlight-foreground);
+            text-shadow: 0 1px 0 rgb(255 240 200 / 0.6);
         }
         [data-slot="badge"][data-tone="picked"] {
             background: #ffffff;
@@ -2905,11 +3070,12 @@
             box-shadow: inset 0 1px 2px rgb(16 64 96 / 0.14), inset 0 0 0 1px var(--border-strong);
             border-radius: 9999px;
         }
+        /* A file field: a recessed glass well (no dashed outline), its
+           button a clear gel pill. */
         [data-slot="input"][data-variant="upload"] {
-            background: rgb(255 255 255 / 0.6);
-            box-shadow: none;
-            outline: 1.5px dashed var(--border-strong);
-            outline-offset: -1.5px;
+            border-radius: 9999px;
+            background: linear-gradient(180deg, #eaf4fa 0, #ffffff 12px);
+            box-shadow: var(--aero-well);
             color: var(--dim-foreground);
             font-size: 0.85rem;
         }
@@ -2919,10 +3085,15 @@
             border: 0;
             border-radius: 9999px;
             padding: 0 12px;
-            background: linear-gradient(180deg, #ffffff 0, #eef5fa 49%, #e2eef6 50%, #f1f7fb 100%);
-            box-shadow: inset 0 0 0 1px var(--border-strong);
+            background: var(--aero-gloss), rgb(255 255 255 / 0.9);
+            box-shadow: inset 0 0 0 1px var(--border-strong), 0 1px 3px rgb(16 64 96 / 0.14);
             color: var(--foreground);
             font: 800 0.8rem var(--typeface-label);
+            cursor: pointer;
+        }
+        [data-slot="input"][data-variant="upload"]::file-selector-button:hover {
+            background: var(--aero-gloss), #ffffff;
+            box-shadow: inset 0 0 0 1px var(--gotm), 0 2px 6px rgb(16 64 96 / 0.2);
         }
         :is([data-slot="input"], [data-slot="textarea"]):is([data-variant="compose"], [data-variant="entry"]) {
             box-shadow: inset 0 1px 2px rgb(16 64 96 / 0.16), inset 0 0 0 1px var(--border-strong);
@@ -2943,38 +3114,61 @@
             background: var(--muted);
             box-shadow: inset 0 0 0 1px var(--border);
         }
+        /* A headline field (a list's or an entry's title, a search in a
+           dialog): a large recessed glass well; focused, a blue ring. */
         :is([data-slot="input"], [data-slot="textarea"])[data-variant="headline"] {
-            border-radius: 0;
-            background: transparent;
-            box-shadow: inset 0 -2px 0 var(--border-strong);
+            border-radius: var(--radius-md);
+            padding-inline: 0.75rem;
+            background: linear-gradient(180deg, #eaf4fa 0, #ffffff 14px);
+            box-shadow: var(--aero-well);
             font-family: var(--typeface-display);
             font-weight: 900;
             font-size: 1.6rem;
         }
         [data-slot="textarea"][data-variant="headline"] {
-            box-shadow: inset 0 -3px 0 var(--foreground);
+            padding-block: 0.4rem;
             resize: none;
         }
         :is([data-slot="input"], [data-slot="textarea"])[data-variant="headline"]:focus-visible {
-            box-shadow: inset 0 -3px 0 var(--aero-amber-edge);
+            box-shadow: inset 0 1px 2px rgb(16 64 96 / 0.16), inset 0 0 0 1.5px var(--gotm), 0 0 0 3px rgb(23 105 189 / 0.16);
+        }
+        /* A headline search with its glass (the member picker): the
+           icon sits inside the well. */
+        div:has(> svg + [data-variant="headline"]) {
+            & > svg {
+                left: 0.75rem;
+                z-index: 1;
+            }
+            & > [data-variant="headline"] {
+                padding-left: 2.6rem;
+            }
         }
         :is([data-slot="input"], [data-slot="textarea"])[data-variant="staged"] {
             background: linear-gradient(180deg, #fff9e6 0, #ffffff 9px);
             box-shadow: inset 0 1px 2px rgb(120 70 0 / 0.12), inset 0 0 0 1.5px var(--aero-amber-edge), 0 0 0 4px rgb(255 201 58 / 0.3);
         }
+        /* A slip's fields: recessed glass wells, rounded like its cards. */
         :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"])[data-variant="slip"] {
-            background: #ffffff;
-            box-shadow: inset 0 1px 2px rgb(16 64 96 / 0.14), inset 0 0 0 1.5px rgb(15 48 71 / 0.45);
+            border-radius: var(--radius-md);
+            background: linear-gradient(180deg, #f1f8fc 0, #ffffff 10px);
+            box-shadow: inset 0 1px 2px rgb(16 64 96 / 0.16), inset 0 0 0 1px var(--border-strong);
             color: var(--foreground);
         }
         :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"])[data-variant="slip"]:hover {
-            box-shadow: inset 0 0 0 1.5px rgb(15 48 71 / 0.7);
+            box-shadow: inset 0 1px 2px rgb(16 64 96 / 0.16), inset 0 0 0 1px var(--gotm);
         }
         :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"])[data-variant="slip"]:focus-visible {
-            box-shadow: inset 0 0 0 2px var(--foreground), 0 0 0 4px rgb(15 48 71 / 0.15);
+            box-shadow: inset 0 0 0 2px var(--gotm), 0 0 0 3px rgb(23 105 189 / 0.14);
         }
         :is([data-slot="input"], [data-slot="textarea"])[data-variant="slip"][aria-invalid="true"] {
             box-shadow: inset 0 0 0 2px var(--destructive);
+        }
+        :is([data-slot="input"], [data-slot="textarea"])[data-variant="slip"]::placeholder {
+            color: var(--faint-foreground);
+            opacity: 1;
+        }
+        [data-slot="select-trigger"][data-variant="slip"][data-placeholder] {
+            color: var(--faint-foreground);
         }
         [data-slot="input-group"][data-variant="search"] {
             border-radius: 9999px;
@@ -3054,17 +3248,20 @@
             color: var(--foreground);
             font-weight: 700;
         }
+        /* A sentence's blank: a soft amber glass lozenge round the word,
+           its caret amber; open or hovered, a blue rim. */
         [data-slot="select-trigger"][data-variant="blank"] {
             border: 0;
-            border-radius: 0;
-            background: transparent;
-            box-shadow: inset 0 -4px 0 var(--aero-amber-edge);
+            border-radius: 0.6em;
+            padding-inline: 0.3em;
+            background: var(--aero-gloss), linear-gradient(180deg, #fffaf0, #fff1c9);
+            box-shadow: inset 0 0 0 1px var(--aero-amber-edge), 0 1px 3px rgb(150 90 0 / 0.2);
             color: var(--aero-amber-ink);
             font: inherit;
         }
-        [data-slot="select-trigger"][data-variant="blank"]:hover {
+        [data-slot="select-trigger"][data-variant="blank"]:is(:hover, [aria-expanded="true"]) {
             color: var(--foreground);
-            box-shadow: inset 0 -4px 0 var(--foreground);
+            box-shadow: inset 0 0 0 1.5px var(--gotm), 0 0 0 3px rgb(23 105 189 / 0.14);
         }
         [data-slot="select-trigger"][data-variant="blank"] [data-slot="select-trigger-icon"] {
             stroke-width: 3;
@@ -3284,9 +3481,17 @@
         [data-slot="label"][data-variant="choice"]:hover {
             background: #ffffff;
         }
+        /* A picked choice card glows amber inside an amber gel rim. */
         [data-slot="label"]:is([data-variant="choice"], [data-variant="choice-tile"]):has([data-checked]) {
-            background: linear-gradient(180deg, #fffaf0, #ffffff);
-            box-shadow: inset 0 0 0 2px var(--aero-amber-edge), 0 2px 8px rgb(150 90 0 / 0.15);
+            background:
+                var(--aero-gloss),
+                radial-gradient(90% 70% at 50% 100%, rgb(255 210 90 / 0.35) 0%, rgb(255 210 90 / 0) 100%),
+                linear-gradient(180deg, #ffffff, #fff6dc);
+            box-shadow:
+                inset 0 0 0 2px var(--aero-amber-edge),
+                inset 0 1px 0 #ffffff,
+                0 0 0 3px rgb(255 201 58 / 0.3),
+                0 3px 8px -3px rgb(150 90 0 / 0.35);
         }
         [data-slot="label"][data-variant="choice"] small {
             color: var(--faint-foreground);
@@ -3321,43 +3526,81 @@
         [data-slot="label"][data-variant="file"]:focus-within {
             box-shadow: inset 0 0 0 1.5px var(--gotm), 0 0 0 4px rgb(23 105 189 / 0.18);
         }
+        /* The History Event desk's Kind tiles: glass pebbles with their
+           kind's ink as a tint at the top, the names whole (the tiles wrap
+           to a second row rather than break a word); the chosen kind is a
+           gel in its ink. */
+        [data-slot="radio-group"]:has(> [data-slot="label"][data-variant="kind-tile"]) {
+            grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
+            gap: 0.4rem;
+        }
         [data-slot="label"][data-variant="kind-tile"] {
-            border-radius: var(--radius-md);
-            background: rgb(255 255 255 / 0.96);
-            box-shadow: inset 0 0 0 1.5px var(--ink);
+            height: 2.5rem;
+            justify-content: center;
+            align-items: center;
+            border-radius: 9999px;
+            padding: 0 0.75rem;
+            background:
+                linear-gradient(180deg, color-mix(in oklab, var(--ink) 14%, transparent) 0%, rgb(255 255 255 / 0) 55%),
+                var(--aero-gloss),
+                rgb(255 255 255 / 0.94);
+            box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 55%, white), 0 1px 3px rgb(16 64 96 / 0.12);
             color: var(--ink-text, var(--ink));
-            font: 900 0.68rem var(--typeface-label);
+            font: 800 0.8rem var(--typeface-label);
             letter-spacing: 0;
             text-transform: none;
-            overflow-wrap: anywhere;
+            overflow-wrap: normal;
+            white-space: nowrap;
             cursor: pointer;
         }
-        [data-slot="label"][data-variant="kind-tile"]:has(:checked) {
-            background: linear-gradient(180deg, rgb(255 255 255 / 0.22) 0%, rgb(255 255 255 / 0) 40%), var(--ink);
+        [data-slot="label"][data-variant="kind-tile"]:hover {
+            box-shadow: inset 0 0 0 1.5px var(--ink), 0 2px 6px rgb(16 64 96 / 0.18);
+        }
+        [data-slot="label"][data-variant="kind-tile"]:has(:checked, [data-checked]) {
+            translate: none;
+            background:
+                linear-gradient(180deg, rgb(255 255 255 / 0.55) 0%, rgb(255 255 255 / 0.05) 26%, rgb(255 255 255 / 0.05) 48%, rgb(255 255 255 / 0) 49%),
+                radial-gradient(80% 24% at 50% 100%, color-mix(in oklab, var(--ink) 40%, white) 0%, rgb(255 255 255 / 0) 100%),
+                linear-gradient(180deg, color-mix(in oklab, var(--ink) 90%, white) 0%, var(--ink) 52%, color-mix(in oklab, var(--ink) 92%, white) 100%);
+            box-shadow:
+                inset 0 0 0 1px color-mix(in oklab, var(--ink) 72%, black),
+                inset 0 1px 0 rgb(255 255 255 / 0.55),
+                0 3px 8px -3px color-mix(in oklab, var(--ink) 70%, transparent);
             color: #ffffff;
-            translate: 0 -4px;
-            box-shadow: 0 6px 14px -4px color-mix(in oklab, var(--ink) 60%, transparent);
+            text-shadow: 0 -1px 0 rgb(0 0 0 / 0.3);
         }
         @media (prefers-reduced-motion: no-preference) {
             [data-slot="label"][data-variant="kind-tile"] {
                 transition: translate 200ms, background-color 200ms;
             }
         }
+        /* A slip's choice (how far, how owned): a rounded glass card, its
+           two lines left-aligned; the picked one glows sky blue inside a
+           blue gel ring, its radio a filled blue gel dot. */
         [data-slot="label"][data-variant="slip-choice"] {
-            border-radius: 9999px;
-            background: #ffffff;
-            box-shadow: inset 0 0 0 1.5px rgb(15 48 71 / 0.35);
+            border-radius: var(--radius-lg);
+            background: var(--aero-gloss), rgb(255 255 255 / 0.85);
+            box-shadow: inset 0 0 0 1px var(--border-strong), 0 1px 3px rgb(16 64 96 / 0.12);
             font-weight: 800;
             color: var(--foreground);
             cursor: pointer;
+            transition: box-shadow 150ms, background-color 150ms;
         }
         [data-slot="label"][data-variant="slip-choice"]:hover {
-            box-shadow: inset 0 0 0 1.5px rgb(15 48 71 / 0.7);
+            background: var(--aero-gloss), #ffffff;
+            box-shadow: inset 0 0 0 1px var(--gotm), 0 2px 6px rgb(16 64 96 / 0.18);
         }
         [data-slot="label"][data-variant="slip-choice"]:has([data-checked]) {
-            background: linear-gradient(180deg, #3f6a92, #0f3047 52%, #23557c);
-            color: #ffffff;
-            box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35);
+            background:
+                var(--aero-gloss),
+                radial-gradient(90% 70% at 50% 100%, rgb(120 205 255 / 0.28) 0%, rgb(120 205 255 / 0) 100%),
+                linear-gradient(180deg, #ffffff 0%, #e6f2fc 100%);
+            color: var(--foreground);
+            box-shadow:
+                inset 0 0 0 2px var(--gotm),
+                inset 0 1px 0 #ffffff,
+                0 0 0 3px rgb(23 105 189 / 0.14),
+                0 3px 8px -3px rgb(8 50 120 / 0.35);
         }
     }
     [data-theme="aero"] {
@@ -3426,7 +3669,11 @@
             box-shadow: inset 0 0 0 1.5px var(--foreground);
         }
         [data-slot="radio-group-item"][data-variant="slip"][data-checked] {
-            box-shadow: inset 0 0 0 1.5px #ffffff, inset 0 0 0 5px var(--foreground);
+            background:
+                radial-gradient(circle at 50% 30%, rgb(255 255 255 / 0.75) 0 22%, rgb(255 255 255 / 0) 46%),
+                radial-gradient(circle at 50% 100%, rgb(120 205 255 / 0.9) 0%, rgb(120 205 255 / 0) 60%),
+                linear-gradient(180deg, #1c62b6, #1158b0 52%, #1f6cc0);
+            box-shadow: inset 0 0 0 1px #0b4691, 0 1px 2px rgb(8 50 120 / 0.4);
         }
         [data-slot="label"][data-variant="slip-choice"]:has([data-checked]) [data-slot="checkbox"][data-variant="slip"] {
             background: #ffffff;
@@ -3558,63 +3805,96 @@
             opacity: 0.5;
             filter: saturate(0.3);
         }
+        /* The ruler (a review's score and facets): faint ticks over a
+           recessed glass rail; the range a gel band in the ruler's ink
+           (GOTM blue unless toned), the thumb a pearl gel pebble on it. */
         [data-slot="slider"][data-variant="ruler"] {
-            --ruler-ink: var(--foreground);
-            --ruler-tick: 10px;
-            --ruler-band: 6px;
-        }
-        [data-slot="slider"][data-variant="ruler"][data-tone="gotm"] {
             --ruler-ink: var(--gotm);
+            --ruler-edge: #0b4691;
+            --ruler-tick: 9px;
+            --ruler-band: 8px;
         }
         [data-slot="slider"][data-variant="ruler"][data-tone="nr"] {
             --ruler-ink: var(--nr);
+            --ruler-edge: #165210;
         }
         [data-slot="slider"][data-variant="ruler"][data-size="sm"] {
-            --ruler-tick: 8px;
-            --ruler-band: 5px;
+            --ruler-tick: 7px;
+            --ruler-band: 7px;
         }
         [data-slot="slider"][data-variant="ruler"] [data-slot="slider-track"] {
-            border-radius: 0;
             box-shadow: none;
             background:
-                linear-gradient(var(--border-strong), var(--border-strong)) bottom / 100% var(--ruler-band) no-repeat,
-                repeating-linear-gradient(90deg, var(--faint-foreground) 0 1px, transparent 1px 10%) 0 calc(100% - var(--ruler-band) - 2px) / 100% var(--ruler-tick) no-repeat,
-                repeating-linear-gradient(90deg, var(--border-strong) 0 1px, transparent 1px 2%) 0 calc(100% - var(--ruler-band) - 2px) / 100% calc(var(--ruler-tick) / 2) no-repeat;
+                linear-gradient(180deg, rgb(16 64 96 / 0.22) 0, rgb(16 64 96 / 0.08) 2px, rgb(255 255 255 / 0) 3px) bottom / 100% var(--ruler-band) no-repeat,
+                linear-gradient(180deg, #d4e3ec, #eef6fa) bottom / 100% var(--ruler-band) no-repeat,
+                repeating-linear-gradient(90deg, var(--faint-foreground) 0 1px, transparent 1px 10%) 0 calc(100% - var(--ruler-band) - 3px) / 100% var(--ruler-tick) no-repeat,
+                repeating-linear-gradient(90deg, var(--border-strong) 0 1px, transparent 1px 2%) 0 calc(100% - var(--ruler-band) - 3px) / 100% calc(var(--ruler-tick) / 2) no-repeat;
+            border-radius: 0 0 4px 4px;
         }
         [data-slot="slider"][data-variant="ruler"] [data-slot="slider-range"] {
-            border-radius: 9999px;
+            border-radius: 0;
             box-shadow: none;
-            background: linear-gradient(180deg, rgb(255 255 255 / 0.55) 0 45%, rgb(255 255 255 / 0) 50%), var(--ruler-ink);
+            background: none;
+            &::after {
+                content: "";
+                position: absolute;
+                inset: auto 0 0;
+                height: var(--ruler-band);
+                border-radius: 9999px;
+                background:
+                    linear-gradient(180deg, rgb(255 255 255 / 0.6) 0 42%, rgb(255 255 255 / 0) 48%),
+                    linear-gradient(180deg, color-mix(in oklab, var(--ruler-ink) 82%, white), var(--ruler-ink) 55%, color-mix(in oklab, var(--ruler-ink) 88%, white));
+                box-shadow: inset 0 0 0 1px var(--ruler-edge), 0 1px 3px -1px var(--ruler-edge);
+            }
         }
         [data-slot="slider"][data-variant="ruler"] [data-slot="slider-thumb"] {
             translate: -50% 0;
             border-radius: 0;
-            background: linear-gradient(var(--ruler-ink), var(--ruler-ink)) center / 2px 100% no-repeat;
+            background: none;
             box-shadow: none;
             color: var(--ruler-ink);
         }
         [data-slot="slider"][data-variant="ruler"] [data-slot="slider-thumb"]::before {
             content: "";
             position: absolute;
-            inset: -4px 0 auto;
-            height: 12px;
-            border-radius: 9999px 9999px 9999px 9999px / 80% 80% 100% 100%;
-            background: radial-gradient(55% 45% at 50% 28%, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0) 100%), var(--ruler-ink);
-            clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%);
-            box-shadow: 0 1px 2px rgb(16 64 96 / 0.4);
+            inset: auto auto calc(var(--ruler-band) / 2) 50%;
+            width: 16px;
+            height: 16px;
+            translate: -50% 50%;
+            border-radius: 9999px;
+            clip-path: none;
+            background:
+                radial-gradient(55% 40% at 50% 26%, #ffffff, rgb(255 255 255 / 0) 100%),
+                linear-gradient(180deg, #ffffff, #d6e5ef);
+            box-shadow: 0 0 0 1px rgb(16 64 96 / 0.32), 0 2px 5px rgb(16 64 96 / 0.4);
+        }
+        [data-slot="slider"][data-variant="ruler"][data-size="sm"] [data-slot="slider-thumb"]::before {
+            width: 13px;
+            height: 13px;
+        }
+        [data-slot="slider"][data-variant="ruler"] [data-slot="slider-thumb"]:is(:hover, [data-dragging])::before {
+            box-shadow: 0 0 0 1px rgb(16 64 96 / 0.32), 0 2px 5px rgb(16 64 96 / 0.4), 0 0 0 5px rgb(23 105 189 / 0.18);
         }
         [data-slot="slider"][data-tone="year-ruler"] [data-slot="slider-track"] {
             background: transparent;
             box-shadow: none;
         }
+        /* The year ruler's span: a pale blue gel window over the years,
+           its ends blue gel pebbles. */
         [data-slot="slider"][data-tone="year-ruler"] [data-slot="slider-range"] {
-            background: rgb(23 105 189 / 0.12);
-            box-shadow: inset 0 0 0 1.5px var(--gotm);
+            border-radius: 9999px;
+            background:
+                linear-gradient(180deg, rgb(255 255 255 / 0.7) 0 42%, rgb(255 255 255 / 0) 50%),
+                linear-gradient(180deg, rgb(160 210 250 / 0.4), rgb(23 105 189 / 0.22));
+            box-shadow: inset 0 0 0 1.5px rgb(23 105 189 / 0.7), 0 2px 6px -2px rgb(8 50 120 / 0.35);
         }
         [data-slot="slider"][data-tone="year-ruler"] [data-slot="slider-thumb"] {
             border-radius: 9999px;
-            background: linear-gradient(180deg, #2474c8, #1158b0);
-            box-shadow: 0 0 0 3px #ffffff, 0 2px 4px rgb(16 64 96 / 0.4);
+            background:
+                radial-gradient(55% 35% at 50% 22%, rgb(255 255 255 / 0.75), rgb(255 255 255 / 0) 100%),
+                linear-gradient(180deg, #2474c8, #1158b0 55%, #2272c6);
+            box-shadow: 0 0 0 1px #0b4691, 0 0 0 3px #ffffff, 0 2px 5px rgb(16 64 96 / 0.4);
+            width: 14px;
         }
     }
     [data-theme="aero"] {
@@ -3652,16 +3932,59 @@
             box-shadow: none;
             background: transparent;
         }
+        /* Menus, popovers, sheets and the sidebar's group view: Aero's
+           labels are never in caps (Monthly Issue's uppercase headings and
+           names set in mixed case), the hard ink rule under a heading is
+           a soft etched line, and a menu row's icon square is a glass
+           pebble. */
+        :is([data-slot="dropdown-menu-content"], [data-slot="popover-content"], [data-slot="sheet-content"], [data-slot="sidebar-content"]) .uppercase {
+            text-transform: none;
+            letter-spacing: 0.01em;
+        }
+        :is([data-slot="dropdown-menu-content"], [data-slot="popover-content"], [data-slot="sheet-content"], [data-slot="sidebar-content"]) :is(.border-b-2, .border-b).border-foreground {
+            border-bottom-width: 1px;
+            border-color: var(--border);
+            box-shadow: 0 1px 0 #ffffff;
+        }
+        [data-slot="dropdown-menu-item"] > span[aria-hidden]:first-child:not(:empty) {
+            border-radius: 9999px;
+            background: var(--aero-gloss), rgb(255 255 255 / 0.9);
+            box-shadow: inset 0 0 0 1px var(--border), 0 1px 2px rgb(16 64 96 / 0.12);
+        }
+        /* A switcher (the Codex's order, a date's precision, a release's
+           kind): its options on a glass capsule, the picked one the blue
+           gel. */
+        [data-slot="toggle-group"][data-variant="switcher"] {
+            gap: 3px;
+            border-radius: 9999px;
+            padding: 3px;
+            background: var(--aero-glass);
+            box-shadow: var(--aero-capsule-ring);
+        }
+        [data-slot="toggle-group-item"][data-variant="switcher"] {
+            border-radius: 9999px;
+            color: var(--dim-foreground);
+        }
+        [data-slot="toggle-group-item"][data-variant="switcher"]:not([aria-pressed="true"]):hover {
+            background: rgb(255 255 255 / 0.85);
+            box-shadow: inset 0 0 0 1px var(--border);
+            color: var(--foreground);
+        }
         [data-slot="toggle"][data-variant="toolbar"] {
             position: relative;
             border-radius: 10px;
             color: var(--faint-foreground);
         }
+        /* A pressed editor key is a pale blue gel key. */
         [data-slot="toggle"][data-variant="toolbar"][aria-pressed="true"] {
-            color: var(--aero-amber-ink);
-            background: rgb(255 201 58 / 0.22);
+            color: #0b4691;
+            background:
+                linear-gradient(180deg, rgb(255 255 255 / 0.9) 0%, rgb(255 255 255 / 0.35) 48%, rgb(255 255 255 / 0) 49%),
+                linear-gradient(180deg, #e9f4fd, #bcdcf6 55%, #d6eafb);
+            box-shadow: inset 0 0 0 1px rgb(23 105 189 / 0.45), 0 1px 2px rgb(8 50 120 / 0.25);
         }
         [data-slot="toggle"][data-variant="toolbar"]::after {
+            display: none;
             content: "";
             position: absolute;
             inset: 1px 0;
@@ -3698,7 +4021,7 @@
             box-shadow: 0 2px 5px -1px color-mix(in oklab, var(--tag-ink) 60%, transparent);
         }
         [data-slot="toggle"][data-variant="ink"] {
-            background: rgb(255 255 255 / 0.7);
+            background: var(--aero-clear);
             box-shadow: inset 0 0 0 1px var(--border-strong);
             color: var(--faint-foreground);
             text-decoration: line-through 1.5px;
@@ -3706,11 +4029,17 @@
         [data-slot="toggle"][data-variant="ink"]:hover:not([aria-pressed="true"]) {
             color: var(--dim-foreground);
         }
+        /* A news category: off, a clear glass pill struck through; on,
+           the amber gel. */
         [data-slot="toggle"][data-variant="ink"][aria-pressed="true"] {
-            background: linear-gradient(180deg, #fffaf0, #ffffff);
-            box-shadow: inset 0 0 0 2px var(--aero-amber-edge);
-            color: var(--foreground);
+            background: var(--aero-gel-amber);
+            box-shadow: var(--aero-gel-amber-shadow);
+            color: var(--highlight-foreground);
+            text-shadow: 0 1px 0 rgb(255 240 200 / 0.6);
             text-decoration: none;
+            & > span:first-child {
+                box-shadow: 0 0 0 1.5px #ffffff;
+            }
         }
         [data-slot="toggle"][data-variant="ink"][aria-busy="true"] {
             opacity: 0.6;
@@ -3729,18 +4058,28 @@
             color: var(--faint-foreground);
             font-weight: 700;
         }
+        /* A Feature's state: the picked one a gel in its tone (Live
+           teal, Preview amber, Off a pearl gel with red type). */
         [data-slot="toggle-group-item"][data-variant="state"][aria-pressed="true"] {
-            background: var(--aero-gloss), #ffffff;
-            box-shadow: inset 0 0 0 2px currentColor, 0 1px 3px rgb(16 64 96 / 0.2);
+            background:
+                linear-gradient(180deg, rgb(255 255 255 / 0.9) 0%, rgb(255 255 255 / 0.35) 48%, rgb(255 255 255 / 0) 49%),
+                linear-gradient(180deg, #ffffff, #dfe8ee 55%, #eef3f6);
+            box-shadow: inset 0 0 0 1px rgb(60 80 95 / 0.35), 0 1px 1px rgb(16 64 96 / 0.2), 0 3px 8px -3px rgb(16 64 96 / 0.3);
             font-weight: 900;
         }
         [data-slot="toggle-group-item"][data-variant="state"][data-tone="live"][aria-pressed="true"] {
-            color: var(--aero-ok-ink);
+            background:
+                linear-gradient(180deg, rgb(255 255 255 / 0.55) 0%, rgb(255 255 255 / 0.05) 48%, rgb(255 255 255 / 0) 49%),
+                radial-gradient(80% 24% at 50% 100%, rgb(140 235 245 / 0.8) 0%, rgb(255 255 255 / 0) 100%),
+                linear-gradient(180deg, #0c8fa6, #07707f 55%, #0b8396);
+            box-shadow: inset 0 0 0 1px #055562, 0 1px 1px rgb(0 60 70 / 0.35), 0 3px 8px -3px rgb(0 60 70 / 0.45);
+            color: #ffffff;
+            text-shadow: 0 -1px 0 rgb(0 30 40 / 0.45);
         }
         [data-slot="toggle-group-item"][data-variant="state"][data-tone="preview"][aria-pressed="true"] {
-            color: var(--aero-amber-ink);
-            box-shadow: inset 0 0 0 2px var(--aero-amber-edge), 0 1px 3px rgb(16 64 96 / 0.2);
-            background: var(--aero-gloss), #fff6dc;
+            background: var(--aero-gel-amber);
+            box-shadow: var(--aero-gel-amber-shadow);
+            color: var(--highlight-foreground);
         }
         [data-slot="toggle-group-item"][data-variant="state"][data-tone="off"][aria-pressed="true"] {
             color: var(--destructive);
@@ -3749,6 +4088,26 @@
             color: var(--destructive);
             outline: 1.5px dashed var(--destructive);
             outline-offset: -4px;
+        }
+        /* The donate page's platforms: clear gel pills, the picked one the
+           blue gel (its swatch kept). */
+        [data-slot="toggle-group"] [data-slot="toggle-group-item"][data-variant="paper"] {
+            border-radius: 9999px;
+            background: var(--aero-clear);
+            box-shadow: var(--aero-clear-ring);
+            color: #0f3047;
+            &:hover:not([aria-pressed="true"]) {
+                background: var(--aero-clear-hover);
+                box-shadow: var(--aero-clear-ring-hover);
+                color: #0f3047;
+            }
+            &[aria-pressed="true"] {
+                border: 1px solid var(--aero-gel-blue-edge);
+                background: var(--aero-gel-blue);
+                box-shadow: var(--aero-gel-blue-shadow);
+                color: #ffffff;
+                text-shadow: 0 -1px 0 rgb(0 20 60 / 0.45);
+            }
         }
         [data-slot="toggle-group"][data-variant="track"] {
             border-radius: 9999px;
@@ -3861,43 +4220,74 @@
             background: linear-gradient(180deg, #5fb3ec, var(--gotm));
             box-shadow: 0 1px 4px rgb(23 105 189 / 0.5);
         }
+        /* Page tabs (settings, the admin desk, Game Edit, patch notes): a
+           glass strip of bubble tabs, each name with its state under it;
+           the open tab is a blue gel window. */
         [data-slot="tabs-list"][data-variant="masthead"] {
-            border-bottom: 1px solid var(--border);
-            box-shadow: 0 1px 0 #ffffff;
+            gap: 0.25rem;
+            border-bottom: 0;
+            border-radius: var(--radius-lg);
+            padding: 0.375rem;
+            background: var(--aero-glass);
+            box-shadow: var(--aero-edge), 0 6px 18px -10px rgb(16 64 96 / 0.4);
         }
         [data-slot="tabs-list"][data-variant="masthead"] [data-slot="tabs-trigger"] {
-            border-radius: 0;
+            gap: 0.3rem;
+            border: 1px solid transparent;
+            border-radius: 14px;
+            padding: 0.5rem 0.95rem 0.55rem;
             background: transparent;
-            font: 900 1.35rem var(--typeface-display);
-            color: var(--faint-foreground);
+            color: var(--dim-foreground);
+            & > span:first-child {
+                font: 900 1.05rem/1 var(--typeface-display);
+                @media (min-width: 640px) {
+                    font-size: 1.2rem;
+                }
+            }
+            & > span:last-child:not(:first-child) {
+                letter-spacing: 0.01em;
+            }
         }
         [data-slot="tabs-list"][data-variant="masthead"] [data-slot="tabs-trigger"] small {
             font-size: 0.78rem;
             font-weight: 700;
             color: var(--faint-foreground);
         }
-        [data-slot="tabs-list"][data-variant="masthead"] [data-slot="tabs-trigger"]:hover {
-            color: var(--dim-foreground);
-        }
-        [data-slot="tabs-list"][data-variant="masthead"] [data-slot="tabs-trigger"][data-active] {
+        [data-slot="tabs-list"][data-variant="masthead"] [data-slot="tabs-trigger"]:hover:not([data-active]) {
+            background: rgb(255 255 255 / 0.85);
+            box-shadow: inset 0 0 0 1px var(--border);
             color: var(--foreground);
         }
-        [data-slot="tabs-list"][data-variant="masthead"] [data-slot="tabs-trigger"][data-active] small {
-            color: var(--dim-foreground);
+        [data-slot="tabs-list"][data-variant="masthead"] [data-slot="tabs-trigger"][data-active] {
+            border-color: var(--aero-gel-blue-edge);
+            background: var(--aero-gel-blue);
+            box-shadow: var(--aero-gel-blue-shadow);
+            color: #ffffff;
+            text-shadow: 0 -1px 0 rgb(0 20 60 / 0.45);
+            & > span:last-child:not(:first-child), small {
+                color: rgb(255 255 255 / 0.9);
+            }
+            & > span.text-highlight {
+                color: #ffe08a;
+            }
         }
-        [data-slot="tabs-list"][data-variant="masthead"] [data-slot="tabs-trigger"][data-active]::after {
-            content: "";
-            position: absolute;
-            inset: auto 0 -2px;
-            height: 4px;
-            border-radius: 4px;
-            background: linear-gradient(180deg, #5fb3ec, var(--gotm));
-            box-shadow: 0 1px 5px rgb(23 105 189 / 0.45);
+        [data-slot="tabs-list"][data-variant="masthead"] [data-slot="tabs-trigger"]::after {
+            display: none;
         }
+        /* A row with no state lines (Game Edit) drops their empty space. */
+        [data-slot="tabs-list"][data-variant="masthead"]:not(:has([data-slot="tabs-trigger"] > span:last-child:not(:first-child):not([aria-hidden="true"]))) [data-slot="tabs-trigger"] > span[aria-hidden="true"] {
+            display: none;
+        }
+        /* /goty's Award envelopes: glass cards with their Award's ink
+           as a tint in the top of the glass (no hard rule); the open one
+           a white glass card in a gel rim of that ink, with a glow. */
         [data-slot="tabs-list"][data-variant="envelope"] [data-slot="tabs-trigger"] {
             border-radius: var(--radius-lg);
-            background: rgb(255 255 255 / 0.55);
-            box-shadow: inset 0 4px 0 var(--tab-ink), inset 0 0 0 1px rgb(255 255 255 / 0.8);
+            background:
+                linear-gradient(180deg, color-mix(in oklab, var(--tab-ink) 22%, transparent) 0%, rgb(255 255 255 / 0) 60%),
+                var(--aero-gloss),
+                rgb(255 255 255 / 0.7);
+            box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.9), 0 1px 3px rgb(16 64 96 / 0.14);
             color: var(--dim-foreground);
         }
         [data-slot="tabs-list"][data-variant="envelope"] [data-slot="tabs-trigger"] b {
@@ -3911,8 +4301,15 @@
             background: rgb(255 255 255 / 0.8);
         }
         [data-slot="tabs-list"][data-variant="envelope"] [data-slot="tabs-trigger"][data-active] {
-            background: var(--aero-gloss), #ffffff;
-            box-shadow: inset 0 4px 0 var(--tab-ink), var(--aero-edge), var(--aero-day);
+            background:
+                linear-gradient(180deg, color-mix(in oklab, var(--tab-ink) 26%, transparent) 0%, rgb(255 255 255 / 0) 60%),
+                var(--aero-gloss),
+                #ffffff;
+            box-shadow:
+                inset 0 0 0 2px var(--tab-ink),
+                inset 0 1px 0 #ffffff,
+                0 0 0 3px color-mix(in oklab, var(--tab-ink) 18%, transparent),
+                var(--aero-day);
             color: var(--foreground);
         }
         [data-slot="tabs-list"][data-variant="envelope"] [data-slot="tabs-trigger"][data-active]::after {
@@ -4033,23 +4430,29 @@
             text-decoration: underline 1.5px color-mix(in oklab, var(--gotm) 45%, transparent);
             text-underline-offset: 3px;
         }
+        /* A slip's big date: the same rounded glass card as its choices;
+           open, the blue gel ring. */
         [data-slot="popover-trigger"][data-variant="date-block"] {
             border: 0;
-            border-radius: var(--radius-md);
-            background: #ffffff;
-            box-shadow: inset 0 0 0 1.5px rgb(15 48 71 / 0.4), 0 1px 3px rgb(16 64 96 / 0.12);
+            border-radius: var(--radius-lg);
+            background: var(--aero-gloss), rgb(255 255 255 / 0.85);
+            box-shadow: inset 0 0 0 1px var(--border-strong), 0 1px 3px rgb(16 64 96 / 0.12);
             color: var(--foreground);
             cursor: pointer;
         }
         [data-slot="popover-trigger"][data-variant="date-block"]:hover {
-            box-shadow: inset 0 0 0 1.5px rgb(15 48 71 / 0.7);
+            background: var(--aero-gloss), #ffffff;
+            box-shadow: inset 0 0 0 1px var(--gotm), 0 2px 6px rgb(16 64 96 / 0.18);
         }
         [data-slot="popover-trigger"][data-variant="date-block"][aria-expanded="true"] {
-            box-shadow: inset 0 0 0 3px var(--foreground), 0 0 0 4px rgb(23 105 189 / 0.15);
+            box-shadow: inset 0 0 0 2px var(--gotm), 0 0 0 3px rgb(23 105 189 / 0.14);
+        }
+        [data-slot="popover-trigger"][data-variant="date-block"][aria-invalid="true"] {
+            box-shadow: inset 0 0 0 2px var(--destructive);
         }
         [data-slot="tooltip-content"] {
             position: relative;
-            border-radius: 9999px;
+            border-radius: 14px;
             font: 700 0.8rem var(--typeface-label);
         }
         [data-slot="tooltip-arrow"] {
@@ -4102,8 +4505,10 @@
             color: var(--foreground);
             cursor: pointer;
         }
-        [data-slot="calendar-day"]:hover:not([data-disabled]) {
-            background: var(--aero-sky-wash-strong);
+        /* A day under the pointer is a pale glass bubble. */
+        [data-slot="calendar-day"]:hover:not([data-disabled], [data-span], [data-selected]) {
+            background: var(--aero-gloss), linear-gradient(180deg, #ffffff, #e6f2fc);
+            box-shadow: inset 0 0 0 1px rgb(23 105 189 / 0.35), 0 1px 3px rgb(16 64 96 / 0.18);
         }
         [data-slot="calendar-day"][data-span] {
             border-radius: 0;
@@ -4159,6 +4564,15 @@
             border-radius: var(--radius-md);
             box-shadow: 0 6px 14px -6px rgb(16 64 96 / 0.5);
         }
+        /* Pagination: a glass capsule of bubble keys, the current page
+           the blue gel. */
+        [data-slot="pagination-content"] {
+            gap: 3px;
+            padding: 3px;
+            border-radius: 9999px;
+            background: var(--aero-glass);
+            box-shadow: inset 0 0 0 1px var(--border-strong), inset 0 2px 4px rgb(16 64 96 / 0.1), 0 1px 3px rgb(16 64 96 / 0.12);
+        }
         [data-slot="pagination-link"] {
             border-radius: 9999px;
             font: 800 0.92rem var(--typeface-label);
@@ -4167,7 +4581,8 @@
             text-decoration: none;
         }
         [data-slot="pagination-link"]:hover:not([data-active="true"]) {
-            background: var(--aero-sky-wash);
+            background: rgb(255 255 255 / 0.85);
+            box-shadow: inset 0 0 0 1px var(--border);
             color: var(--foreground);
         }
         [data-slot="pagination-link"] svg {

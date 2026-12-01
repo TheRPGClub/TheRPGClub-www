@@ -25,6 +25,7 @@ export function GotmHistoryFilters({ filters }: { filters: Filters }) {
   return (
     <div className="flex w-full flex-wrap items-center gap-x-4 gap-y-2.5 sm:w-auto">
       <nav
+        data-slot="gotm-kind-switch"
         aria-label="Category"
         className="flex flex-1 basis-full overflow-hidden rounded-sm border border-border sm:flex-none sm:basis-auto"
       >
@@ -34,6 +35,7 @@ export function GotmHistoryFilters({ filters }: { filters: Filters }) {
           return (
             <Link
               key={option.value}
+              data-slot="gotm-kind-option"
               href={href({ kind: option.value })}
               aria-current={active ? "page" : undefined}
               className={cn(
@@ -52,6 +54,7 @@ export function GotmHistoryFilters({ filters }: { filters: Filters }) {
         })}
       </nav>
       <Link
+        data-slot="gotm-sort-link"
         href={href({ sort: oldestFirst ? "desc" : "asc" })}
         className="font-label inline-flex items-center gap-1.5 py-2 text-[0.82rem] font-semibold tracking-[0.12em] text-dim-foreground uppercase transition-colors hover:text-highlight"
       >

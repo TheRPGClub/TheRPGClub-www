@@ -54,6 +54,7 @@ function YearLink({
 }) {
   return (
     <Link
+      data-slot="gotm-year-link"
       href={href}
       aria-current={active ? "page" : undefined}
       className={cn(

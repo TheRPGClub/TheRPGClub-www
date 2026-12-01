@@ -109,6 +109,11 @@ describe("currentPage", () => {
     expect(at("/admin/presence")).toBeNull();
   });
 
+  it("treats the Themes tool as it does Feature Flags: neither is a sidebar page", () => {
+    expect(at("/admin/features")).toBeNull();
+    expect(at("/admin/themes")).toBeNull();
+  });
+
   it("is null on pages with a fixed place", () => {
     expect(at("/dashboard")).toBeNull();
     expect(at("/settings")).toBeNull();
