@@ -20,7 +20,7 @@ const done = (id: number, completedAt: string | null, extra: Partial<GameComplet
   }) as GameCompletion;
 
 describe("completionHistory", () => {
-  it("runs oldest first, undated first of all, and marks the one being edited", () => {
+  it("runs oldest first, undated last of all, and marks the one being edited", () => {
     const nodes = completionHistory(
       [
         done(3, "2024-06-01T16:00:00Z"),
@@ -33,9 +33,9 @@ describe("completionHistory", () => {
       3,
     );
     expect(nodes).toEqual([
-      { completionId: 2, when: "No date", facts: "Main Story", current: false },
       { completionId: 1, when: "14 Mar 2019", facts: "Main Story · SNES · 38 h", current: false },
       { completionId: 3, when: "1 Jun 2024", facts: "Main Story", current: true },
+      { completionId: 2, when: "No date", facts: "Main Story", current: false },
     ]);
   });
 });
@@ -55,6 +55,7 @@ describe("firstCompletionLine", () => {
         done(1, "2019-03-14T16:00:00Z", { platform: snes }),
       ]),
     ).toEqual({ when: "14 Mar 2019", rest: "Main Story on SNES" });
+    expect(firstCompletionLine([done(2, null), done(1, "2019-03-14T16:00:00Z")])?.when).toBe("14 Mar 2019");
     expect(firstCompletionLine([])).toBeNull();
   });
 });
