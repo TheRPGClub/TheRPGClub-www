@@ -1665,7 +1665,13 @@
         }
     }
     [data-theme="aero"] {
-        [data-slot="button"]:is([data-variant="default"], [data-variant="nr"], [data-variant="highlight"], [data-variant="split"], [data-variant="split-caret"], [data-variant="inverse"]), [data-slot="badge"]:is([data-tone="neutral"], [data-tone="gotm"], [data-tone="nr"], [data-tone="highlight"], [data-tone="inverse"], [data-tone="region-na"], [data-tone="region-eu"], [data-tone="destructive"], [data-tone="foil"], [data-tone^="rarity-"]), [data-slot="tabs-list"][data-variant="chip"] [data-slot="tabs-trigger"], [data-slot="tabs-list"][data-variant="provider-chip"] [data-slot="tabs-trigger"][data-active], [data-slot="sidebar-menu-button"][data-active], [data-slot="platform-pill"], [data-slot="tabs-list"][data-variant="line"] [data-slot="tabs-trigger"][data-active], [data-slot="pagination-link"][data-active="true"] {
+        [data-slot="button"]:is([data-variant="default"], [data-variant="nr"], [data-variant="highlight"], [data-variant="split"], [data-variant="split-caret"], [data-variant="inverse"]), [data-slot="badge"]:is([data-tone="neutral"], [data-tone="gotm"], [data-tone="nr"], [data-tone="highlight"], [data-tone="inverse"], [data-tone="region-na"], [data-tone="region-eu"], [data-tone="destructive"], [data-tone="foil"], [data-tone^="rarity-"]), [data-slot="tabs-list"][data-variant="chip"] [data-slot="tabs-trigger"], [data-slot="tabs-list"][data-variant="provider-chip"] [data-slot="tabs-trigger"][data-active], [data-slot="sidebar-menu-button"][data-active], [data-slot="platform-pill"], [data-slot="tabs-list"][data-variant="line"] [data-slot="tabs-trigger"][data-active], [data-slot="pagination-link"][data-active="true"],
+        [data-slot="toggle"]:is([data-variant="default"], [data-variant="outline"], [data-variant="switcher"])[aria-pressed="true"],
+        [data-slot="toggle-group-item"]:is([data-variant="default"], [data-variant="outline"], [data-variant="track"], [data-variant="switcher"])[aria-pressed="true"],
+        [data-slot="button"]:is([data-variant="selected"], [data-variant="dog-ear"], [data-variant="destructive-solid"], [data-variant="claim"]),
+        [data-slot="button"][data-variant="cover-token"][aria-pressed="true"],
+        [data-slot="alert-dialog-action"][data-variant="destructive-solid"],
+        [data-slot="tooltip-content"] {
             --gel-top: #ffffff;
             --gel-base: #e2eff9;
             --gel-bottom: #f6fbff;
@@ -2016,7 +2022,9 @@
        and switches, glass panes for dialogs, sheets and menus, bubble
        calendar days, gel pagination, sidebar extras. */
     [data-theme="aero"] {
-        :is([data-slot="toggle"]:is([data-variant="default"], [data-variant="outline"])[aria-pressed="true"], [data-slot="toggle-group-item"]:is([data-variant="default"], [data-variant="outline"])[aria-pressed="true"], [data-slot="toggle-group-item"][data-variant="track"][data-tone="gotm"][aria-pressed="true"], [data-slot="pagination-link"][data-active="true"], [data-slot="tabs-list"][data-variant="line"] [data-slot="tabs-trigger"][data-active]) {
+        :is([data-slot="toggle"]:is([data-variant="default"], [data-variant="outline"])[aria-pressed="true"], [data-slot="toggle-group-item"]:is([data-variant="default"], [data-variant="outline"])[aria-pressed="true"], [data-slot="toggle-group-item"][data-variant="track"][data-tone="gotm"][aria-pressed="true"], [data-slot="pagination-link"][data-active="true"], [data-slot="tabs-list"][data-variant="line"] [data-slot="tabs-trigger"][data-active],
+            [data-slot="button"][data-variant="selected"], [data-slot="button"][data-variant="cover-token"][aria-pressed="true"],
+            :is([data-slot="toggle"], [data-slot="toggle-group-item"])[data-variant="switcher"][aria-pressed="true"]) {
             --gel-top: #1c62b6;
             --gel-base: #1158b0;
             --gel-bottom: #1f6cc0;
@@ -2043,11 +2051,8 @@
             text-shadow: 0 -1px 0 rgb(0 40 0 / 0.45);
         }
         :is(
-            [data-slot="button"][data-variant="selected"],
             [data-slot="button"][data-variant="poster"],
             [data-slot="button"][data-variant="insert"],
-            [data-slot="button"][data-variant="cover-token"][aria-pressed="true"],
-            [data-slot="toggle"][data-variant="switcher"][aria-pressed="true"],
             [data-slot="tooltip-content"]
         ) {
             --gel-top: #3f6a92;
@@ -2075,7 +2080,7 @@
             text-shadow: 0 -1px 0 rgb(60 0 0 / 0.45);
         }
         :is(
-            [data-slot="button"][data-variant="dog-ear"],
+            [data-slot="button"]:is([data-variant="dog-ear"], [data-variant="claim"]),
             [data-slot="checkbox"]:is([data-checked], [data-indeterminate]):not([data-variant="slip"]),
             [data-slot="radio-group-item"][data-checked]:is([data-variant="default"])
         ) {
@@ -2566,8 +2571,24 @@
         [data-slot="button"][data-variant="stamp-more"]:hover {
             --gel-base: #d3e8f7;
         }
+        /* Aero has no paper props: the drafts' dog-ear is a plain amber
+           gel pill, its folded corner gone. */
         [data-slot="button"][data-variant="dog-ear"] {
             border-radius: 9999px;
+            clip-path: none;
+            padding-inline: 0.95rem;
+        }
+        [data-slot="button"][data-variant="claim"] {
+            border-radius: 9999px;
+            padding-inline: 1rem;
+        }
+        /* A tooltip is the deep-lake gel; two lines make it a rounded
+           window, not a stretched pill. */
+        [data-slot="tooltip-content"] {
+            padding: 0.3rem 0.75rem 0.35rem;
+        }
+        [data-slot="tooltip-arrow"] {
+            background: #23557c;
         }
         [data-slot="button"][data-variant="paper"] {
             color: var(--foreground);
@@ -4097,7 +4118,7 @@
         }
         [data-slot="tooltip-content"] {
             position: relative;
-            border-radius: 9999px;
+            border-radius: 14px;
             font: 700 0.8rem var(--typeface-label);
         }
         [data-slot="tooltip-arrow"] {
