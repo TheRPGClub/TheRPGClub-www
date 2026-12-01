@@ -3821,6 +3821,25 @@
             box-shadow: none;
             background: transparent;
         }
+        /* Menus, popovers, sheets and the sidebar's group view: Aero's
+           labels are never in caps (Monthly Issue's uppercase headings and
+           names set in mixed case), the hard ink rule under a heading is
+           a soft etched line, and a menu row's icon square is a glass
+           pebble. */
+        :is([data-slot="dropdown-menu-content"], [data-slot="popover-content"], [data-slot="sheet-content"], [data-slot="sidebar-content"]) .uppercase {
+            text-transform: none;
+            letter-spacing: 0.01em;
+        }
+        :is([data-slot="dropdown-menu-content"], [data-slot="popover-content"], [data-slot="sheet-content"], [data-slot="sidebar-content"]) :is(.border-b-2, .border-b).border-foreground {
+            border-bottom-width: 1px;
+            border-color: var(--border);
+            box-shadow: 0 1px 0 #ffffff;
+        }
+        [data-slot="dropdown-menu-item"] > span[aria-hidden]:first-child:not(:empty) {
+            border-radius: 9999px;
+            background: var(--aero-gloss), rgb(255 255 255 / 0.9);
+            box-shadow: inset 0 0 0 1px var(--border), 0 1px 2px rgb(16 64 96 / 0.12);
+        }
         /* A switcher (the Codex's order, a date's precision, a release's
            kind): its options on a glass capsule, the picked one the blue
            gel. */
