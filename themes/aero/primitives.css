@@ -2698,8 +2698,10 @@
         [data-slot="tooltip-content"] {
             padding: 0.3rem 0.75rem 0.35rem;
         }
+        /* No arrow: the gel's rounded window stands on its own (owner,
+           spec api#535: the rotated square read as a stray chip). */
         [data-slot="tooltip-arrow"] {
-            background: #23557c;
+            display: none;
         }
         [data-slot="button"][data-variant="paper"] {
             color: var(--foreground);
@@ -4454,10 +4456,6 @@
             position: relative;
             border-radius: 14px;
             font: 700 0.8rem var(--typeface-label);
-        }
-        [data-slot="tooltip-arrow"] {
-            background: #23557c;
-            clip-path: polygon(0 0, 100% 0, 50% 100%);
         }
     }
     [data-theme="aero"] {

@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import Link from "next/link";
-import { LogOut, Settings, User, type LucideIcon } from "lucide-react";
+import { Info, LogOut, Settings, User, type LucideIcon } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,6 +13,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { ABOUT_PATH } from "@/lib/about";
 import { discordAvatarUrl, type SessionMembership, type SessionPrincipal } from "@/lib/auth-types";
 import type { SessionFeature } from "@/lib/features";
 import { sidebarGroups } from "@/lib/sidebar";
@@ -35,7 +36,7 @@ function Entry({ href, icon: Icon, name, note }: { href: string; icon: LucideIco
 }
 
 // The member's own corner on a phone, the tab bar's last tab ("You", their
-// avatar; www#164): it opens their profile, Settings, the staff tools their
+// avatar; www#164): it opens their profile, Settings, About, the staff tools their
 // role can use, and sign-out. On wider screens the sidebar's foot holds the
 // same.
 export function AccountMenu({
@@ -79,6 +80,7 @@ export function AccountMenu({
         <DropdownMenuGroup>
           <Entry href={`/members/${principal.discord_id}`} icon={User} name="Your profile" note="Lists, reviews and imports" />
           <Entry href={SETTINGS_HREF} icon={Settings} name="Settings" note="Features, birthday, news" />
+          <Entry href={ABOUT_PATH} icon={Info} name="About" note="Versions, code and who makes it" />
         </DropdownMenuGroup>
         {staff.length > 0 && (
           <DropdownMenuGroup>
