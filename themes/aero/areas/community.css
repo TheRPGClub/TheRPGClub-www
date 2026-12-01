@@ -1677,5 +1677,21 @@
                 padding: 0 0 0.7rem;
             }
         }
+        /* The brand marks sit on the white glass in their light-ground
+           colours (app/globals.css). A mark lifts on hover as Aero's
+           controls do, brighter with a soft daylight shadow, never a tilt;
+           focus is Aero's blue outline on the white halo. */
+        [data-slot="brand-mark"] {
+            border-radius: var(--radius-lg);
+            padding: 0.4rem;
+            &:hover {
+                filter: brightness(1.08) drop-shadow(0 6px 10px rgb(16 64 96 / 0.22));
+            }
+            &:focus-visible {
+                outline: 2px solid var(--ring);
+                outline-offset: 2px;
+                box-shadow: var(--aero-halo);
+            }
+        }
     }
 }

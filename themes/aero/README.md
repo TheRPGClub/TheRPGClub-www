@@ -50,6 +50,7 @@ The private custom properties in `theme.css` (`--aero-*`) are the materials; `pr
 ## About (`areas/community.css`)
 
 - **Windows:** each About band (Open source repositories and the bands after it, `about-band`) and the Developers close (`about-developers`) is its own glass window, as a detail section: the heading on the bead rule inside, its far-right label (the licence, a version) on the same baseline. The repos' GitHub marks and names and the Developers line sit on the white glass in `foreground`.
+- **Brand marks are content:** the Site, API, Bot, Hosting and Original Data from bands' marks wear their makers' colours on the white glass, exempt from Aero's palette as game art is. Each mark uses its light-ground colour (`--mark-light`, picked by `data-mode="light"` in `app/globals.css`): its brand hex where it clears 3:1 on white, a pale mark (React, Neon, Tailwind) darkened until it clears, and a black mark (Next.js, Vercel, Steam) staying black. A mark lifts on hover brighter with a soft daylight drop shadow; focus is the blue outline on the white halo. The version ("ver. x.y.z") sits at the heading's right in `faint-foreground`.
 
 ## Motion
 
