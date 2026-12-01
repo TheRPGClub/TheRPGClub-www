@@ -55,6 +55,8 @@ export function ProgressCover({
         )}
         <span
           aria-hidden
+          data-slot="progress-cover-tag"
+          data-quiet={tag.quiet || undefined}
           className={cn(
             "absolute z-[2] rounded-xs bg-background/86",
             big ? "bottom-1.5 left-1.5" : "bottom-1 left-1",

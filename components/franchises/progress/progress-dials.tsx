@@ -1,4 +1,4 @@
-import { formatPlaytime, monthYear, standing } from "@/lib/franchises/progress";
+import { formatPlaytime, monthYear, playedCount, standing } from "@/lib/franchises/progress";
 import type { FranchiseProgress } from "@/lib/franchises/types";
 import { MemberMark } from "@/components/challenges/host-badge";
 import { ConqueredStamp } from "@/components/franchises/progress/conquered-stamp";
@@ -20,7 +20,8 @@ export function ProgressDials({
   // Their avatar, when the members table has them; else the initials.
   markSrc?: string | null;
 }) {
-  const { meters, conquered_at } = progress;
+  const { meters, conquered_at, games } = progress;
+  const played = { mainline: playedCount(games.mainline), spin_offs: playedCount(games.spin_offs) };
   const line = standing(meters, conquered_at) ?? "Nobody can Conquer it yet";
   const dial = "border-r border-border";
   return (
@@ -28,6 +29,7 @@ export function ProgressDials({
       <div className={dial}>
         <ProgressDial
           meter={meters.mainline}
+          played={played.mainline}
           label="Mainline"
           empty={{ text: "No Mainline games yet", note: "A Regular marks them with Edit Franchise" }}
           stamp={
@@ -42,13 +44,14 @@ export function ProgressDials({
       <div className={dial}>
         <ProgressDial
           meter={meters.all}
+          played={played.mainline + played.spin_offs}
           label="Mainline + spin-offs"
           shortLabel="Everything"
           empty={{ text: "No games yet", note: "None linked" }}
         />
       </div>
       <div className="lg:border-r lg:border-border">
-        <ProgressDial meter={meters.spin_offs} label="Spin-offs" empty={{ text: "No spin-offs yet", note: "None linked" }} />
+        <ProgressDial meter={meters.spin_offs} played={played.spin_offs} label="Spin-offs" empty={{ text: "No spin-offs yet", note: "None linked" }} />
       </div>
       <div className="col-span-full flex items-center justify-between gap-4 pt-3.5 lg:col-span-1 lg:flex-col lg:items-start lg:justify-end lg:gap-2.5 lg:self-stretch lg:pt-0 lg:pl-[22px]">
         <div className="flex min-w-0 items-center gap-2.5">

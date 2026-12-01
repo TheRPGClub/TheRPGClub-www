@@ -53,26 +53,42 @@ export function dialArcs(done: number, total: number, geo: { width: number; stro
 // rail (the whole arc) with a band to the share done and a thin gloss line
 // just inside the band's outer edge. Null for an empty meter.
 export interface DialGlass {
-  beads: { cx: number; cy: number; r: number; on: boolean }[] | null;
+  // Each bead: done (a Completion), played (Playtime but not done) or not
+  // played yet. Done ones come first, then played, then the rest.
+  beads: { cx: number; cy: number; r: number; on: boolean; state: BeadState }[] | null;
   rail: { track: string; band: string | null; gloss: string | null } | null;
 }
 
 export const DIAL_MAX_BEADS = 24;
 
-export function dialGlass(done: number, total: number, geo: { width: number; stroke: number }): DialGlass | null {
+export type BeadState = "done" | "played" | "unplayed";
+
+// Games played but not finished: Playtime logged, no Completion.
+export function playedCount(games: Pick<FranchiseProgressGame, "done" | "playtime_minutes">[]): number {
+  return games.filter((g) => coverState(g) === "played").length;
+}
+
+export function dialGlass(
+  done: number,
+  total: number,
+  geo: { width: number; stroke: number },
+  played = 0,
+): DialGlass | null {
   if (!(total > 0)) return null;
   const { width, stroke } = geo;
   const r = (width - stroke) / 2 - 2;
   const cx = width / 2;
   const cy = r + stroke / 2 + 2;
   const lit = clampDone(done, total);
+  const playing = Math.min(Math.max(played, 0), total - lit);
   const step = Math.PI / total;
   if (total <= DIAL_MAX_BEADS) {
     const chord = 2 * r * Math.sin(step / 2);
     const br = Math.min(stroke / 2 - 1, chord / 2 - 1.2);
     const beads = Array.from({ length: total }, (_, i) => {
       const a = Math.PI - (i + 0.5) * step;
-      return { cx: round(cx + r * Math.cos(a)), cy: round(cy - r * Math.sin(a)), r: round(br), on: i < lit };
+      const state: BeadState = i < lit ? "done" : i < lit + playing ? "played" : "unplayed";
+      return { cx: round(cx + r * Math.cos(a)), cy: round(cy - r * Math.sin(a)), r: round(br), on: i < lit, state };
     });
     return { beads, rail: null };
   }

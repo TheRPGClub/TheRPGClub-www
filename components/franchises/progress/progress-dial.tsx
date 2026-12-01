@@ -15,12 +15,15 @@ const GEO = { width: 200, stroke: 21 };
 
 export function ProgressDial({
   meter,
+  played = 0,
   label,
   shortLabel,
   empty,
   stamp,
 }: {
   meter: FranchiseProgressMeter;
+  // Games in this meter played but not finished (the glass dial shows them).
+  played?: number;
   label: string;
   // The phone's label ("Everything" for "Mainline + spin-offs").
   shortLabel?: string;
@@ -52,7 +55,7 @@ export function ProgressDial({
               )}
             />
           ))}
-          <DialGlass done={meter.done} total={meter.total} geo={GEO} />
+          <DialGlass done={meter.done} total={meter.total} played={played} geo={GEO} />
         </svg>
         <div className="mt-1.5 flex flex-col items-center lg:absolute lg:inset-x-0 lg:bottom-0 lg:mt-0">
           {pct === null ? (

@@ -3,6 +3,7 @@ import {
   coverState,
   dialArcs,
   dialGlass,
+  playedCount,
   clampDone,
   dialPercent,
   formatPlaytime,
@@ -208,6 +209,20 @@ describe("dialGlass", () => {
     expect(glass.beads!.map((b) => b.on)).toEqual([true, true, ...Array(9).fill(false)]);
     expect(glass.beads![0].r).toBeLessThanOrEqual(9.5);
     expect(glass.beads![0].cx).toBeLessThan(glass.beads![10].cx);
+  });
+  it("marks played games after the done ones, then the unplayed", () => {
+    const glass = dialGlass(2, 6, geo, 3)!;
+    expect(glass.beads!.map((b) => b.state)).toEqual(["done", "done", "played", "played", "played", "unplayed"]);
+    expect(dialGlass(5, 6, geo, 3)!.beads!.map((b) => b.state)).toEqual([...Array(5).fill("done"), "played"]);
+  });
+  it("counts a game played but not done", () => {
+    expect(
+      playedCount([
+        { done: true, playtime_minutes: 300 },
+        { done: false, playtime_minutes: 45 },
+        { done: false, playtime_minutes: 0 },
+      ]),
+    ).toBe(1);
   });
   it("turns into a rail and band past the bead limit", () => {
     const glass = dialGlass(30, 60, geo)!;
