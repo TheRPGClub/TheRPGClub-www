@@ -2141,6 +2141,8 @@
         [data-slot="calendar-nav"],
         [data-slot="calendar-weekday"],
         [data-slot="calendar-day"],
+        [data-slot="calendar-drill"],
+        [data-slot="calendar-cell"],
         [data-slot="popover-trigger"][data-variant="date-block"],
         [data-slot="input"][data-variant="slip"],
         [data-slot="textarea"][data-variant="slip"],
@@ -2152,7 +2154,8 @@
             color: var(--accent-foreground);
             border: 2px dashed var(--gotm);
         }
-        [data-slot="calendar-day"][data-selected] {
+        [data-slot="calendar-day"][data-selected],
+        [data-slot="calendar-cell"][data-selected] {
             background-color: var(--highlight);
         }
         [data-slot="select-trigger"][data-variant="slip"] [data-slot="select-trigger-icon"],

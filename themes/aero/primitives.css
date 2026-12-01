@@ -4145,6 +4145,78 @@
             color: var(--foreground);
             opacity: 1;
         }
+        /* The calendar's drill-down (owner pick, 2026-12-01): the month's
+           name is a white gel pill, and the year and month cells are
+           bubbles like the days, the picked one in the amber gel. */
+        [data-slot="calendar-nav"]:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+        [data-slot="calendar-drill"] {
+            height: 2.1rem;
+            padding: 0 0.55rem 0 0.8rem;
+            border: 0;
+            border-radius: 9999px;
+            background: var(--aero-gloss), rgb(255 255 255 / 0.92);
+            box-shadow: inset 0 0 0 1px var(--border-strong), 0 2px 5px rgb(16 64 96 / 0.14);
+            font: 900 1.15rem/1 var(--typeface-display);
+            color: var(--foreground);
+            cursor: pointer;
+            transition: box-shadow 160ms ease-out, background-color 160ms ease-out;
+        }
+        [data-slot="calendar-drill"]:hover {
+            background: var(--aero-gloss), #ffffff;
+            box-shadow: inset 0 0 0 1px rgb(23 105 189 / 0.45), 0 3px 8px rgb(16 64 96 / 0.2);
+        }
+        [data-slot="calendar-drill"] svg {
+            width: 0.9rem;
+            height: 0.9rem;
+            color: var(--gotm);
+        }
+        [data-slot="calendar-cell"] {
+            border: 0;
+            border-radius: 9999px;
+            background: rgb(255 255 255 / 0.5);
+            box-shadow: inset 0 0 0 1px rgb(23 105 189 / 0.14);
+            font: 800 1rem var(--typeface-body);
+            font-variant-numeric: tabular-nums;
+            color: var(--foreground);
+            cursor: pointer;
+            transition: background-color 140ms ease-out;
+        }
+        [data-slot="calendar-cell"]:hover:not([data-disabled]) {
+            background: var(--aero-sky-wash-strong);
+        }
+        [data-slot="calendar-cell"][data-current] {
+            background: var(--aero-gloss), #ffffff;
+            box-shadow: inset 0 0 0 1.5px var(--dim-foreground), 0 2px 5px rgb(16 64 96 / 0.15);
+        }
+        [data-slot="calendar-cell"][data-today]::after {
+            content: "";
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            width: 14px;
+            height: 3px;
+            translate: -50% 0;
+            border-radius: 9999px;
+            background: var(--gotm);
+        }
+        [data-slot="calendar-cell"][data-disabled] {
+            background: transparent;
+            box-shadow: none;
+            color: var(--faint-foreground);
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        [data-slot="calendar-cell"][data-selected] {
+            background:
+                radial-gradient(60% 40% at 50% 20%, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0) 100%),
+                linear-gradient(180deg, #fff1c4, #ffd76a);
+            box-shadow: inset 0 0 0 2px var(--aero-amber-edge), 0 2px 5px rgb(150 90 0 / 0.3);
+            font-weight: 900;
+            opacity: 1;
+        }
     }
     [data-theme="aero"] {
         :is([data-slot="carousel-previous"], [data-slot="carousel-next"]) {
