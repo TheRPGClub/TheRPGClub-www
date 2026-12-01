@@ -4,6 +4,7 @@ import { useTransition } from "react";
 import { Search } from "lucide-react";
 import { pastPickAction } from "@/app/actions/challenge-slots";
 import { formatFullDay } from "@/lib/challenges/dates";
+import { onePerGame } from "@/lib/challenges/year-fill";
 import { usePastPlay } from "@/hooks/use-past-play";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -30,7 +31,7 @@ export function PastPickDialog({
   const setNotice = useRunNotice();
   const list = usePastPlay(runId, open);
   const [pending, startTransition] = useTransition();
-  const shown = (list.items ?? []).filter((p) => year === null || p.open_years.includes(year));
+  const shown = onePerGame((list.items ?? []).filter((p) => year === null || p.open_years.includes(year)));
   const pick = (completionId: number, slotYear: number) =>
     startTransition(async () => {
       setNotice(null);

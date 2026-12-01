@@ -12,7 +12,7 @@ export function PanelActions({ canMove, hasOpenYear }: { canMove: boolean; hasOp
   return (
     <>
       {pastPlay && hasOpenYear && (
-        <Button type="button" variant="highlight" size="sm" onClick={() => openPick(null)}>
+        <Button type="button" variant="highlight" size="sm" onClick={openPick}>
           <History aria-hidden /> Pick a past Game Completion
         </Button>
       )}
