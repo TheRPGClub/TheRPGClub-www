@@ -1023,6 +1023,58 @@
             padding: 1px 7px;
             font-size: 0.7rem;
         }
+        /* Edit mode: roomy glass cards with real air between them. The
+           hint is a glass chip (the scene shows through bare type), each
+           panel's control strip a sunken glass well, the tray's cards
+           padded like the panels. */
+        [data-slot="panel-board"][data-editing] {
+            & > :not(:last-child) {
+                margin-block-end: 1.75rem;
+            }
+            & > div:has([data-slot="dashboard-panel"]),
+            & > div > div:has(> div > [data-slot="dashboard-panel"]) {
+                gap: 1.75rem;
+            }
+        }
+        [data-slot="dashboard-edit-hint"] {
+            width: fit-content;
+            margin-top: -0.5rem;
+            border-radius: 9999px;
+            padding: 0.45rem 1rem;
+            background: var(--community-window);
+            box-shadow: var(--aero-edge), 0 1px 3px rgb(16 64 96 / 0.16);
+            color: var(--dim-foreground);
+            letter-spacing: 0.02em;
+        }
+        [data-slot="dashboard-panel"][data-editing] {
+            padding: 1.5rem 1.75rem 1.25rem;
+            @media (max-width: 639px) {
+                padding: 1.25rem 1.25rem 1rem;
+            }
+        }
+        [data-slot="panel-controls"] {
+            height: 3.5rem;
+            margin-block: 1rem 1.1rem;
+            border-radius: 9999px;
+            padding-inline: 1.25rem 0.85rem;
+            background: rgb(23 105 189 / 0.06);
+            box-shadow: var(--community-well);
+        }
+        [data-slot="hidden-tray"] {
+            padding: 1.75rem;
+            @media (max-width: 639px) {
+                padding: 1.25rem;
+            }
+            & > ul {
+                gap: 1.25rem;
+            }
+        }
+        [data-slot="hidden-panel"] {
+            padding: 1.1rem 1.25rem 0.9rem;
+            & > div:last-child {
+                padding-top: 0.6rem;
+            }
+        }
 
         /* ---------------------------------------------------------------
            Journals

@@ -307,11 +307,23 @@
             & > ul {
                 gap: 4px;
             }
-            @media (max-width: 639px) {
-                border-radius: 1.4rem;
-            }
             & li {
                 flex: none;
+            }
+            /* On a phone the capsule fills the row and each kind fills its
+               own full-width share, its name and count centred. */
+            @media (max-width: 639px) {
+                width: 100%;
+                border-radius: 1.4rem;
+                & > ul {
+                    display: grid;
+                    grid-template-columns: minmax(0, 1fr);
+                }
+                & [data-slot="feedback-kind-tab"] {
+                    justify-content: center;
+                    flex-wrap: wrap;
+                    row-gap: 0.2rem;
+                }
             }
         }
         [data-slot="feedback-kind-tab"] {
@@ -361,19 +373,20 @@
                 color: var(--k);
             }
         }
+        /* The open tab wears its kind's gel, as the Give feedback head. */
         [data-slot="feedback-kind-tab"][aria-current] {
-            border-color: color-mix(in oklab, var(--k) 72%, black);
+            border-color: var(--kg-edge);
             background:
-                linear-gradient(180deg, rgb(255 255 255 / 0.55) 0%, rgb(255 255 255 / 0.05) 26%, rgb(255 255 255 / 0.05) 48%, rgb(255 255 255 / 0) 49%),
-                radial-gradient(80% 24% at 50% 100%, color-mix(in oklab, var(--k) 40%, white) 0%, rgb(255 255 255 / 0) 100%),
-                linear-gradient(180deg, color-mix(in oklab, var(--k) 90%, white) 0%, var(--k) 52%, color-mix(in oklab, var(--k) 92%, white) 100%);
+                linear-gradient(180deg, rgb(255 255 255 / calc(var(--kg-gloss) + 0.3)) 0%, rgb(255 255 255 / 0.05) 26%, rgb(255 255 255 / 0.05) 48%, rgb(255 255 255 / 0) 49%),
+                radial-gradient(80% 24% at 50% 100%, var(--kg-glow) 0%, rgb(255 255 255 / 0) 100%),
+                linear-gradient(180deg, var(--kg-top) 0%, var(--kg-mid) 52%, var(--kg-bottom) 100%);
             box-shadow:
                 inset 0 1px 0 rgb(255 255 255 / 0.55),
-                0 1px 1px color-mix(in oklab, var(--k) 50%, transparent),
-                0 3px 8px -3px color-mix(in oklab, var(--k) 70%, transparent);
-            text-shadow: 0 -1px 0 rgb(0 0 0 / 0.3);
+                0 1px 1px color-mix(in oklab, var(--kg-edge) 50%, transparent),
+                0 3px 8px -3px color-mix(in oklab, var(--kg-edge) 70%, transparent);
+            text-shadow: var(--kg-etch);
             & > :is(svg, [data-slot="feedback-kind-tab-name"], span) {
-                color: #ffffff;
+                color: var(--kg-on);
             }
         }
         [data-slot="feedback-status-switch"] {
@@ -469,18 +482,54 @@
         :is([data-slot="dialog-content"], [data-slot="sheet-content"]):has([data-slot="feedback-kind-head"])::before {
             background: none;
         }
-        /* The kind's head is a gel band in its ink (bright upper half,
-           glow at the foot) rather than a flat block. Its kind switch is
-           clear gel pills on the ink, the picked kind a white gel pill in
-           its ink. */
+        /* Each kind wears its own gel (bright upper half, glow at the
+           foot), derived from its ink: Feature Requests a deep sky blue
+           with a cyan glow, Suggestions the amber gel under dark amber
+           type, Bug Reports a coral red. White type keeps 4.5:1 on the
+           blue and red; the amber gel carries dark type (7:1). */
+        :is([data-slot="feedback-kind-head"], [data-slot="feedback-kind-tab"]) {
+            --kg-top: color-mix(in oklab, var(--k) 88%, black);
+            --kg-mid: color-mix(in oklab, var(--k) 76%, black);
+            --kg-bottom: color-mix(in oklab, var(--k) 86%, black);
+            --kg-glow: color-mix(in oklab, var(--k) 40%, white);
+            --kg-edge: color-mix(in oklab, var(--k) 60%, black);
+            --kg-gloss: 0.22;
+            --kg-on: #ffffff;
+            --kg-etch: 0 -1px 0 rgb(0 0 0 / 0.28);
+            &[data-kind="feature_request"] {
+                --kg-glow: rgb(120 215 255 / 0.85);
+            }
+            &[data-kind="bug_report"] {
+                --kg-top: color-mix(in oklab, var(--k) 94%, black);
+                --kg-mid: color-mix(in oklab, var(--k) 86%, black);
+                --kg-bottom: color-mix(in oklab, var(--k) 92%, black);
+                --kg-glow: rgb(255 160 130 / 0.8);
+            }
+            &[data-kind="suggestion"] {
+                --kg-top: #ffd25c;
+                --kg-mid: #ffaa1a;
+                --kg-bottom: #ffc23f;
+                --kg-glow: rgb(255 244 180 / 0.95);
+                --kg-edge: #c77800;
+                --kg-gloss: 0.6;
+                --kg-on: #4a2a00;
+                --kg-etch: 0 1px 0 rgb(255 240 200 / 0.6);
+            }
+        }
         [data-slot="feedback-kind-head"] {
             background:
-                linear-gradient(180deg, rgb(255 255 255 / 0.28) 0%, rgb(255 255 255 / 0.06) 46%, rgb(255 255 255 / 0) 47%),
-                radial-gradient(70% 60% at 50% 115%, color-mix(in oklab, var(--k) 55%, white) 0%, rgb(255 255 255 / 0) 100%),
-                linear-gradient(180deg, color-mix(in oklab, var(--k) 88%, white), var(--k) 55%, color-mix(in oklab, var(--k) 92%, black));
-            box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), inset 0 -1px 0 color-mix(in oklab, var(--k) 70%, black);
-            text-shadow: 0 -1px 0 rgb(0 0 0 / 0.25);
+                linear-gradient(180deg, rgb(255 255 255 / var(--kg-gloss)) 0%, rgb(255 255 255 / 0.04) 46%, rgb(255 255 255 / 0) 47%),
+                radial-gradient(70% 34% at 50% 112%, var(--kg-glow) 0%, rgb(255 255 255 / 0) 100%),
+                linear-gradient(180deg, var(--kg-top), var(--kg-mid) 55%, var(--kg-bottom));
+            box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), inset 0 -1px 0 var(--kg-edge);
+            color: var(--kg-on);
+            text-shadow: var(--kg-etch);
+            & [data-slot="dialog-title"] {
+                color: inherit;
+            }
         }
+        /* Its kind switch: clear gel pills on the band, the picked kind a
+           white gel pill in its ink. */
         [data-slot="label"][data-variant="kind-switch"] {
             border-radius: 9999px;
             padding-inline: 0.85rem;
@@ -502,6 +551,20 @@
                 box-shadow: inset 0 0 0 1px #ffffff, 0 1px 1px rgb(0 0 0 / 0.2), 0 3px 8px -3px rgb(0 0 0 / 0.35);
                 color: var(--k);
                 text-shadow: none;
+            }
+        }
+        /* On the amber gel the clear pills take the band's dark type and
+           an amber rim. */
+        [data-slot="feedback-kind-head"][data-kind="suggestion"] [data-slot="label"][data-variant="kind-switch"]:not(:has([data-checked])) {
+            background:
+                linear-gradient(180deg, rgb(255 255 255 / 0.6) 0%, rgb(255 255 255 / 0.25) 48%, rgb(255 255 255 / 0.1) 49%),
+                rgb(255 255 255 / 0.2);
+            box-shadow: inset 0 0 0 1px rgb(150 90 0 / 0.55), 0 1px 2px rgb(150 90 0 / 0.25);
+            color: var(--kg-on);
+            &:hover {
+                background:
+                    linear-gradient(180deg, rgb(255 255 255 / 0.75) 0%, rgb(255 255 255 / 0.4) 48%, rgb(255 255 255 / 0.2) 49%),
+                    rgb(255 255 255 / 0.3);
             }
         }
         /* The review sheet's Approve / Reject / Duplicate: bubble tabs on
