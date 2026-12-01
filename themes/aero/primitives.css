@@ -1804,12 +1804,14 @@
             box-shadow: inset 0 0 0 1.5px var(--border-strong);
             color: var(--faint-foreground);
         }
+        /* An unsure date ("Month TBA"): a clear glass pill, the word
+           dotted-underlined rather than the pill dashed. */
         [data-slot="badge"][data-tone="precision"] {
-            background: rgb(255 255 255 / 0.6);
-            box-shadow: none;
+            background: var(--aero-clear);
+            box-shadow: inset 0 0 0 1px var(--border-strong);
             color: var(--dim-foreground);
-            outline: 1.5px dashed var(--border-strong);
-            outline-offset: -1.5px;
+            text-decoration: underline 1.5px dotted var(--faint-foreground);
+            text-underline-offset: 3px;
         }
         [data-slot="badge"][data-tone="outline"] {
             background: transparent;
@@ -2554,30 +2556,34 @@
             background: linear-gradient(180deg, rgb(255 255 255 / 0.9), rgb(220 238 250 / 0.9));
             box-shadow: inset 0 0 0 2px var(--gotm), 0 2px 6px rgb(23 105 189 / 0.18);
         }
+        /* A rule's word in a sentence: a soft glass lozenge, open in a
+           blue rim with a glow; an added word is a clear gel pill. */
         [data-slot="button"]:is([data-variant="rule-word"], [data-variant="rule-add"]) {
             border: 0;
-            border-bottom: 3px solid var(--border-strong);
-            border-radius: 0;
+            border-radius: 0.65em;
+            padding-inline: 0.4em;
+            background: var(--aero-gloss), rgb(255 255 255 / 0.85);
+            box-shadow: inset 0 0 0 1px var(--border-strong), 0 1px 3px rgb(16 64 96 / 0.14);
             font-weight: 700;
             color: var(--foreground);
         }
         [data-slot="button"][data-variant="rule-add"] {
-            border-bottom-style: dashed;
-            color: var(--faint-foreground);
-            font-weight: 600;
+            border-radius: 9999px;
+            color: var(--dim-foreground);
+            font-weight: 700;
         }
         [data-slot="button"]:is([data-variant="rule-word"], [data-variant="rule-add"]):hover {
-            border-bottom-color: var(--gotm);
+            background: var(--aero-gloss), #ffffff;
+            box-shadow: inset 0 0 0 1px var(--gotm), 0 2px 6px rgb(16 64 96 / 0.2);
             color: var(--foreground);
         }
         [data-slot="button"][data-variant="rule-word"][aria-expanded="true"] {
-            border-bottom-color: var(--aero-amber-edge);
-            border-radius: 8px 8px 0 0;
-            background: rgb(255 201 58 / 0.28);
+            background: var(--aero-gloss), linear-gradient(180deg, #ffffff, #e6f2fc);
+            box-shadow: inset 0 0 0 1.5px var(--gotm), 0 0 0 3px rgb(23 105 189 / 0.16);
         }
         [data-slot="button"][data-variant="rule-word"][aria-invalid="true"] {
             outline: 0;
-            border-bottom-color: var(--destructive);
+            box-shadow: inset 0 0 0 1.5px var(--destructive);
             color: var(--destructive);
         }
         [data-slot="button"]:is([data-variant="pool-switch"], [data-variant="pool-switch-core"]) {
@@ -3000,11 +3006,12 @@
             box-shadow: inset 0 1px 2px rgb(16 64 96 / 0.14), inset 0 0 0 1px var(--border-strong);
             border-radius: 9999px;
         }
+        /* A file field: a recessed glass well (no dashed outline), its
+           button a clear gel pill. */
         [data-slot="input"][data-variant="upload"] {
-            background: rgb(255 255 255 / 0.6);
-            box-shadow: none;
-            outline: 1.5px dashed var(--border-strong);
-            outline-offset: -1.5px;
+            border-radius: 9999px;
+            background: linear-gradient(180deg, #eaf4fa 0, #ffffff 12px);
+            box-shadow: var(--aero-well);
             color: var(--dim-foreground);
             font-size: 0.85rem;
         }
@@ -3014,10 +3021,15 @@
             border: 0;
             border-radius: 9999px;
             padding: 0 12px;
-            background: linear-gradient(180deg, #ffffff 0, #eef5fa 49%, #e2eef6 50%, #f1f7fb 100%);
-            box-shadow: inset 0 0 0 1px var(--border-strong);
+            background: var(--aero-gloss), rgb(255 255 255 / 0.9);
+            box-shadow: inset 0 0 0 1px var(--border-strong), 0 1px 3px rgb(16 64 96 / 0.14);
             color: var(--foreground);
             font: 800 0.8rem var(--typeface-label);
+            cursor: pointer;
+        }
+        [data-slot="input"][data-variant="upload"]::file-selector-button:hover {
+            background: var(--aero-gloss), #ffffff;
+            box-shadow: inset 0 0 0 1px var(--gotm), 0 2px 6px rgb(16 64 96 / 0.2);
         }
         :is([data-slot="input"], [data-slot="textarea"]):is([data-variant="compose"], [data-variant="entry"]) {
             box-shadow: inset 0 1px 2px rgb(16 64 96 / 0.16), inset 0 0 0 1px var(--border-strong);
@@ -3038,20 +3050,44 @@
             background: var(--muted);
             box-shadow: inset 0 0 0 1px var(--border);
         }
+        /* A headline field (a list's or an entry's title, a search in a
+           dialog): a large recessed glass well; focused, a blue ring. */
         :is([data-slot="input"], [data-slot="textarea"])[data-variant="headline"] {
-            border-radius: 0;
-            background: transparent;
-            box-shadow: inset 0 -2px 0 var(--border-strong);
+            border-radius: var(--radius-md);
+            padding-inline: 0.75rem;
+            background: linear-gradient(180deg, #eaf4fa 0, #ffffff 14px);
+            box-shadow: var(--aero-well);
             font-family: var(--typeface-display);
             font-weight: 900;
             font-size: 1.6rem;
         }
         [data-slot="textarea"][data-variant="headline"] {
-            box-shadow: inset 0 -3px 0 var(--foreground);
+            padding-block: 0.4rem;
             resize: none;
         }
         :is([data-slot="input"], [data-slot="textarea"])[data-variant="headline"]:focus-visible {
-            box-shadow: inset 0 -3px 0 var(--aero-amber-edge);
+            box-shadow: inset 0 1px 2px rgb(16 64 96 / 0.16), inset 0 0 0 1.5px var(--gotm), 0 0 0 3px rgb(23 105 189 / 0.16);
+        }
+        /* A headline search with its glass (the member picker): the
+           icon sits inside the well. */
+        div:has(> svg + [data-variant="headline"]) {
+            & > svg {
+                left: 0.75rem;
+                z-index: 1;
+            }
+            & > [data-variant="headline"] {
+                padding-left: 2.6rem;
+            }
+        }
+        /* The review sheet's title over its art keeps its rule. */
+        [data-slot="sheet-banner"] [data-slot="textarea"][data-variant="headline"] {
+            border-radius: 0;
+            padding-inline: 0;
+            background: transparent;
+            box-shadow: inset 0 -3px 0 var(--foreground);
+            &:focus-visible {
+                box-shadow: inset 0 -3px 0 var(--aero-amber-edge);
+            }
         }
         :is([data-slot="input"], [data-slot="textarea"])[data-variant="staged"] {
             background: linear-gradient(180deg, #fff9e6 0, #ffffff 9px);
@@ -3158,17 +3194,20 @@
             color: var(--foreground);
             font-weight: 700;
         }
+        /* A sentence's blank: a soft amber glass lozenge round the word,
+           its caret amber; open or hovered, a blue rim. */
         [data-slot="select-trigger"][data-variant="blank"] {
             border: 0;
-            border-radius: 0;
-            background: transparent;
-            box-shadow: inset 0 -4px 0 var(--aero-amber-edge);
+            border-radius: 0.6em;
+            padding-inline: 0.3em;
+            background: var(--aero-gloss), linear-gradient(180deg, #fffaf0, #fff1c9);
+            box-shadow: inset 0 0 0 1px var(--aero-amber-edge), 0 1px 3px rgb(150 90 0 / 0.2);
             color: var(--aero-amber-ink);
             font: inherit;
         }
-        [data-slot="select-trigger"][data-variant="blank"]:hover {
+        [data-slot="select-trigger"][data-variant="blank"]:is(:hover, [aria-expanded="true"]) {
             color: var(--foreground);
-            box-shadow: inset 0 -4px 0 var(--foreground);
+            box-shadow: inset 0 0 0 1.5px var(--gotm), 0 0 0 3px rgb(23 105 189 / 0.14);
         }
         [data-slot="select-trigger"][data-variant="blank"] [data-slot="select-trigger-icon"] {
             stroke-width: 3;
