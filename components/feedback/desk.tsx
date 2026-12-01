@@ -8,17 +8,17 @@ import { STAFF_DESK_BACK } from "@/lib/staff";
 import { PageHeader } from "@/components/templates/page-header";
 import { DeskLane } from "./desk-lane";
 import { DeskNotice, type DeskDecision } from "./desk-notice";
-import { DeskSheet } from "./desk-sheet";
+import { DeskReviewDialog } from "./desk-review-dialog";
 
 // The review desk (the locked "desk-lanes" sketch): Pending Feedback in
 // three kind lanes, most upvoted first, so a misfiled one stands out.
-// Opening a card rings it and opens the Sheet; once decided the card leaves
+// Opening a card rings it and opens the review dialog; once decided the card leaves
 // its lane (or moves lanes when its kind changes) and the outcome shows
 // above the lanes with the bot's announcement job.
 export function FeedbackDesk({ rows: initial }: { rows: Feedback[] | null }) {
   const [rows, setRows] = useState(initial ?? []);
   const [openId, setOpenId] = useState<number | null>(null);
-  // The Sheet keeps showing its Feedback while it slides out.
+  // The review dialog keeps showing its Feedback while it closes.
   const [shown, setShown] = useState<Feedback | null>(null);
   const [decision, setDecision] = useState<DeskDecision | null>(null);
 
@@ -42,7 +42,7 @@ export function FeedbackDesk({ rows: initial }: { rows: Feedback[] | null }) {
     setOpenId(null);
   }
 
-  // Someone else decided it first: it leaves its lane, and the Sheet stays
+  // Someone else decided it first: it leaves its lane, and the review dialog stays
   // open to say so.
   function gone(id: number) {
     setRows((all) => all.filter((r) => r.feedback_id !== id));
@@ -76,7 +76,7 @@ export function FeedbackDesk({ rows: initial }: { rows: Feedback[] | null }) {
         </div>
       )}
 
-      <DeskSheet
+      <DeskReviewDialog
         feedback={shown}
         open={openId !== null}
         onClose={() => setOpenId(null)}

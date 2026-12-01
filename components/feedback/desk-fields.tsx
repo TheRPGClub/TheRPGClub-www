@@ -15,7 +15,7 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-// The Feedback under review, read-only in the Sheet: its title in Anton,
+// The Feedback under review, read-only in the review dialog: its title in Anton,
 // who filed it (and, when it has one, where), then its details and any Bug
 // Report fields and screenshot it has: a kind change keeps what it was
 // filed with, so each shows whenever it is there, whatever the kind.

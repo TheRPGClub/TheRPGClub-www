@@ -10,18 +10,18 @@ import { useDeskAction } from "@/hooks/use-desk-action";
 import { Button } from "@/components/ui/button";
 import { DeskFormFoot } from "./desk-form-foot";
 import { DeskRepoChoice } from "./desk-repo-choice";
-import type { DeskSheetActions } from "./desk-sheet";
+import type { DeskReviewActions } from "./desk-review-dialog";
 
 const LEGEND = "font-label text-[0.8rem] font-bold tracking-[0.06em] text-faint-foreground";
 
-// Approve in the review Sheet: the repo its GitHub issue opens in (a Bug
+// Approve in the review dialog: the repo its GitHub issue opens in (a Bug
 // Report's Where picks Bot or Website for you), then "Approve and open issue".
 export function DeskApprove({
   feedback,
   onClose,
   onDecided,
   onGone,
-}: { feedback: Feedback; onClose: () => void } & DeskSheetActions) {
+}: { feedback: Feedback; onClose: () => void } & DeskReviewActions) {
   const [repo, setRepo] = useState<FeedbackTargetRepo | null>(() => defaultRepoFor(feedback));
   const action = useDeskAction(() => onGone(feedback.feedback_id));
 

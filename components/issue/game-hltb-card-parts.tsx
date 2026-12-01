@@ -22,7 +22,7 @@ export function Bar({
   placeholder?: boolean;
 }) {
   return (
-    <li className="grid h-7.5 grid-cols-[6.6rem_minmax(0,1fr)_3.2rem] items-center gap-2.5">
+    <li className="grid h-7.5 grid-cols-[6.6rem_minmax(0,1fr)_minmax(3.2rem,auto)] items-center gap-2.5">
       <span className="font-label text-[0.85rem] font-bold tracking-[0.06em] text-dim-foreground uppercase">
         {label}
       </span>

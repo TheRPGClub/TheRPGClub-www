@@ -121,6 +121,26 @@ describe("completionPayload", () => {
     const cleared = completionPayload(42, { ...stored, started: null }, { original: completion, onNowPlaying: false });
     expect(cleared).toMatchObject({ started_at: null });
   });
+
+  it("logs a completion with no Finished day as an unknown day", () => {
+    const undated = completionPayload(42, { ...values, finished: null }, { original: null, onNowPlaying: false });
+    expect(undated).toHaveProperty("completed_at", null);
+  });
+
+  it("clears an edit's Finished day to unknown", () => {
+    const stored = completionStart({ entry: completion, today: TODAY }).values;
+    const cleared = completionPayload(42, { ...stored, finished: null }, { original: completion, onNowPlaying: false });
+    expect(cleared).toHaveProperty("completed_at", null);
+    expect(cleared).not.toHaveProperty("started_at");
+  });
+
+  it("opens an undated completion with Finished blank and leaves it alone on edit", () => {
+    const undated = { ...completion, completed_at: null };
+    const stored = completionStart({ entry: undated, today: TODAY }).values;
+    expect(stored.finished).toBeNull();
+    const edit = completionPayload(42, { ...stored, note: "new note" }, { original: undated, onNowPlaying: false });
+    expect(edit).not.toHaveProperty("completed_at");
+  });
 });
 
 describe("completionProblems", () => {

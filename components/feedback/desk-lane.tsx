@@ -6,7 +6,7 @@ import { KIND_ICON } from "./kind-icon";
 
 // One kind's lane on the review desk: its icon, name and Pending count in
 // Anton over a 3px rule in the kind's ink, then its cards (title, author,
-// upvote count), each opening the review Sheet.
+// upvote count), each opening the review dialog.
 export function DeskLane({
   kind,
   rows,
