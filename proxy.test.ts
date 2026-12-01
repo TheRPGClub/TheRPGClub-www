@@ -37,6 +37,8 @@ describe("proxy", () => {
       "/codex/history?kind=staff&order=newest",
       "/patch-notes",
       "/patch-notes/4",
+      "/about",
+      "/api/about/status",
       "/share-card",
       "/share-card?round=42&v=abc123",
       "/api/revalidate",

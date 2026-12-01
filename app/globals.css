@@ -250,6 +250,20 @@
     }
 }
 
+/* About's brand marks (spec api#535): each mark carries its brand colour
+   for a dark and a light ground (--mark-dark, --mark-light, from
+   lib/brand-colors.ts), and the Theme's mode picks one; a mark without one
+   (a black mark on a dark Theme) takes the Theme's type colour. Brand
+   marks are content, like game art (DESIGN.md). */
+@layer base {
+    [data-slot="brand-mark"] {
+        color: var(--mark-dark, var(--foreground));
+    }
+    [data-mode="light"] [data-slot="brand-mark"] {
+        color: var(--mark-light, var(--foreground));
+    }
+}
+
 /* The Theme floor's reduced motion (DESIGN.md): the popups' enter and exit
    (tw-animate's zoom and slide) keep their fade and drop the movement.
    Unlayered, so it wins over the utilities that set them. */

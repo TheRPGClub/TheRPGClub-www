@@ -36,6 +36,7 @@ The private custom properties in `theme.css` (`--aero-*`) are the materials; `pr
 - **Clear glass** for quiet buttons (outline, search, overlay, back links): `--aero-gloss` over translucent white with a stroke.
 - **Wells** for fields: recessed glass (`--aero-well`).
 - **Panes** for dialogs, sheets, popovers and menus (`--aero-pane`, `--aero-pane-shadow`).
+- **Tooltips** are the deep-lake gel as a rounded window, with no arrow (the rotated square read as a stray chip).
 - **Windows**: `--aero-glass` with `--aero-edge` and the daylight shadow `--aero-day`.
 - **Focus** is a 2px blue outline on a white halo (`--aero-halo`), visible on glass and on the scene.
 
@@ -45,6 +46,12 @@ The private custom properties in `theme.css` (`--aero-*`) are the materials; `pr
 - **The frosted sidebar**: the scene seen softly through glass, frost thick behind the brand, the nav and the account, thin below the nav. Its collapse control is a pearl gel key on a small glass plate; collapsed, the logo bubble is the expand key and shows the panel icon on hover or focus. **The phone tab bar** is the same frost; the current tab carries a blue gel bar on its top edge.
 - **The `glare` ornament**: a curved gloss over the key art. On the Cover Story, C's sheen band crosses it on hover or focus and once every 16 seconds; on a game hero it is a still gloss on the art side, under the title.
 - **No veil: glass windows.** The page has no glass of its own: every section, heading, strip and note sits in its own window (white glass at 92% or more, `--tpl-window` and the areas' own), so every word clears 4.5:1 over any part of the scene, and the scene shows between the windows. On the dashboard the band under the issue stays open for the waterline, the splash and the dolphin (`dashboard-issue`, `issue-spread`). A new section on the scene needs its own window.
+
+## About (`areas/community.css`)
+
+- **Windows:** each About band (Open source repositories and the bands after it, `about-band`) and the Developers close (`about-developers`) is its own glass window, as a detail section: the heading on the bead rule inside, its far-right label (the licence, a version) on the same baseline. The repos' GitHub marks and names and the Developers line sit on the white glass in `foreground`.
+- **Brand marks are content:** the Site, API, Bot, Hosting and Original Data from bands' marks wear their makers' colours on the white glass, exempt from Aero's palette as game art is. Each mark uses its light-ground colour (`--mark-light`, picked by `data-mode="light"` in `app/globals.css`): its brand hex where it clears 3:1 on white, a pale mark (React, Neon, Tailwind) darkened until it clears, and a black mark (Next.js, Vercel, Steam) staying black. A mark lifts on hover brighter with a soft daylight drop shadow; focus is the blue outline on the white halo. The version ("ver. x.y.z") sits at the heading's right in `faint-foreground`.
+- **Service status:** the chip after the Site, API and Bot titles is a gel badge in the controls' recipe (fully round, 800 weight, mixed case): Online the lagoon-teal "ok" gel, its body the deep ok ink (`--aero-ok-ink`) so the white etched type clears 4.5:1 (never the NR green gel); Offline the red gel with white etched type; Unknown the pale pearl gel with deep-lake type. The dot is a white glossy bead, hollow (a 2px `faint-foreground` ring) for Unknown. Focus is the blue outline.
 
 ## Motion
 
