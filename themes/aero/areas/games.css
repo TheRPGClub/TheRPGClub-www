@@ -838,6 +838,16 @@
         [data-slot="pencil-ring"] {
             display: none;
         }
+        /* The review sheet's title over its art keeps its rule. */
+        [data-slot="sheet-banner"] [data-slot="textarea"][data-variant="headline"] {
+            border-radius: 0;
+            padding-inline: 0;
+            background: transparent;
+            box-shadow: inset 0 -3px 0 var(--foreground);
+            &:focus-visible {
+                box-shadow: inset 0 -3px 0 var(--aero-amber-edge);
+            }
+        }
         [data-slot="sheet-banner"] > div {
             text-shadow: none;
         }
