@@ -25,7 +25,7 @@ export function ProgressDials({
   const line = standing(meters, conquered_at) ?? "Nobody can Conquer it yet";
   const dial = "border-r border-border";
   return (
-    <div className="grid grid-cols-3 items-end border-b border-border pb-5 lg:grid-cols-[repeat(3,minmax(0,1fr))_230px]">
+    <div data-slot="progress-dials" className="grid grid-cols-3 items-end border-b border-border pb-5 lg:grid-cols-[repeat(3,minmax(0,1fr))_230px]">
       <div className={dial}>
         <ProgressDial
           meter={meters.mainline}
@@ -34,7 +34,7 @@ export function ProgressDials({
           empty={{ text: "No Mainline games yet", note: "A Regular marks them with Edit Franchise" }}
           stamp={
             conquered_at && (
-              <span className="absolute -top-1.5 right-1 origin-top-right scale-[0.62] lg:scale-100">
+              <span data-slot="conquered-pin" className="absolute -top-1.5 right-1 origin-top-right scale-[0.62] lg:scale-100">
                 <ConqueredStamp date={monthYear(conquered_at)} />
               </span>
             )
