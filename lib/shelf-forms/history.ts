@@ -4,8 +4,8 @@ import { ordinal } from "@/lib/utils";
 import { dayOf, longDay, type IsoDay } from "./dates";
 
 // The member's Game Completions of one game as the completion dialog's
-// timeline shows them (spec api#451, 2B): oldest first, undated ones first
-// of all (they were logged before dates were), each with one line of facts.
+// timeline shows them (spec api#451, 2B): oldest first, undated ones last
+// (the least precise), each with one line of facts.
 
 export interface HistoryNode {
   completionId: number;
@@ -35,9 +35,16 @@ function dayText(day: IsoDay | null): string {
   return day ? longDay(day).slice(4) : "No date";
 }
 
+function byDayUndatedLast(a: IsoDay | null, b: IsoDay | null): number {
+  if (a === b) return 0;
+  if (a === null) return 1;
+  if (b === null) return -1;
+  return a.localeCompare(b);
+}
+
 export function completionHistory(entries: readonly GameCompletion[], editingId?: number | null): HistoryNode[] {
   return [...entries]
-    .sort((a, b) => (dayOf(a.completed_at) ?? "").localeCompare(dayOf(b.completed_at) ?? "") || a.completion_id - b.completion_id)
+    .sort((a, b) => byDayUndatedLast(dayOf(a.completed_at), dayOf(b.completed_at)) || a.completion_id - b.completion_id)
     .map((entry) => ({
       completionId: entry.completion_id,
       when: dayText(dayOf(entry.completed_at)),

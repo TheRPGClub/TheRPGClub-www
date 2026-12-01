@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { RETURN_TO_HEADER, SESSION_COOKIE, discordSignInUrl } from "@/lib/sign-in";
+import { THEME_PREVIEW_HEADER, THEME_PREVIEW_PARAM } from "@/lib/theme-preview";
 
 // Deny by default: every path is for Members unless it is listed here. This
 // is an optimistic check on the session cookie only and never calls the API;
@@ -35,16 +36,30 @@ function returnTo(request: NextRequest) {
   return `${pathname}${search}`;
 }
 
+// The request's headers as the route sees them. The Theme preview header
+// (lib/theme-preview.ts) comes only from the `?theme-preview=` param, never
+// from the browser: any copy it sent is dropped, on every path. The root
+// layout still checks the viewer is staff before wearing it.
+function forwardedHeaders(request: NextRequest) {
+  const headers = new Headers(request.headers);
+  headers.delete(THEME_PREVIEW_HEADER);
+  const preview = request.nextUrl.searchParams.get(THEME_PREVIEW_PARAM);
+  if (preview) headers.set(THEME_PREVIEW_HEADER, preview);
+  return headers;
+}
+
 // Lets a Member's request through, telling the protected layout which page
 // it was (the layout sends an expired session back through sign-in to it).
 function signedIn(request: NextRequest) {
-  const headers = new Headers(request.headers);
+  const headers = forwardedHeaders(request);
   headers.set(RETURN_TO_HEADER, returnTo(request));
   return NextResponse.next({ request: { headers } });
 }
 
 export function proxy(request: NextRequest) {
-  if (isPublic(request.nextUrl.pathname)) return NextResponse.next();
+  if (isPublic(request.nextUrl.pathname)) {
+    return NextResponse.next({ request: { headers: forwardedHeaders(request) } });
+  }
   if (request.cookies.get(SESSION_COOKIE)?.value) return signedIn(request);
 
   // The website's own route handlers (the pickers' searches) are fetched by

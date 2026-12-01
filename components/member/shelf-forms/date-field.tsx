@@ -66,6 +66,7 @@ export function DateField(props: DateFieldProps) {
             onSelect={(date) => date && pick(dayOfDate(date))}
             today={dateOfDay(today)}
             disabled={[...(min ? [{ before: dateOfDay(min) }] : []), ...(max ? [{ after: dateOfDay(max) }] : [])]}
+            startMonth={min ? dateOfDay(min) : undefined}
             endMonth={max ? dateOfDay(max) : undefined}
             modifiers={{ span: between ?? false, anchor: other ? dateOfDay(other) : false }}
           />

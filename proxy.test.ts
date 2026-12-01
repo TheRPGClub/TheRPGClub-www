@@ -130,6 +130,46 @@ describe("proxy", () => {
     });
   });
 
+  // The Theme preview header (lib/theme-preview.ts) comes only from the
+  // query param: a copy the browser sent is dropped, on every path.
+  describe("the Theme preview header", () => {
+    const HEADER = "x-rpgclub-theme-preview";
+    const overridden = (response: Response) =>
+      (response.headers.get("x-middleware-override-headers") ?? "").split(",");
+    const forwarded = (response: Response) => response.headers.get(`x-middleware-request-${HEADER}`);
+    const spoofed = (path: string, cookies: Record<string, string> = {}) => {
+      const req = request(path, cookies);
+      req.headers.set(HEADER, "aero");
+      return req;
+    };
+
+    it.each([
+      ["a public path", "/", {}],
+      ["the public API", "/api/revalidate", {}],
+      ["a Member's page", "/dashboard", { rpgclub_token: "a-token" }],
+    ])("drops a copy the browser sent on %s", (_name, path, cookies) => {
+      const response = proxy(spoofed(path, cookies));
+      expect(passesThrough(response)).toBe(true);
+      expect(overridden(response)).not.toContain(HEADER);
+      expect(forwarded(response)).toBeNull();
+    });
+
+    it.each([
+      ["a public path", "/?theme-preview=aero", {}],
+      ["a Member's page", "/dashboard?theme-preview=aero", { rpgclub_token: "a-token" }],
+    ])("sets it from the query param on %s", (_name, path, cookies) => {
+      const response = proxy(request(path, cookies));
+      expect(overridden(response)).toContain(HEADER);
+      expect(forwarded(response)).toBe("aero");
+    });
+
+    it("takes the query param over a copy the browser sent", () => {
+      const req = request("/gotm?theme-preview=monthly-issue", { rpgclub_token: "a-token" });
+      req.headers.set(HEADER, "aero");
+      expect(forwarded(proxy(req))).toBe("monthly-issue");
+    });
+  });
+
   describe("the matcher", () => {
     // Every file in public/ and the app's metadata files (favicon, icons,
     // manifest, robots.txt from app/robots.ts) are public and skip the

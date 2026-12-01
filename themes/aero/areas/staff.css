@@ -200,6 +200,48 @@
         [data-slot="flag-desk"] b.text-ok {
             color: var(--aero-ok-ink);
         }
+        /* ---- Themes tool: each specimen card a glass window, its strip on a
+           soft glass rule; the Feature bar a glass pane with a gel state
+           seal. ---- */
+        [data-slot="theme-sheet-card"] {
+            border: 0;
+            border-radius: var(--radius-xl);
+            background: var(--aero-glass);
+            box-shadow: var(--aero-edge), 0 0 0 1px var(--border), var(--aero-day);
+        }
+        [data-slot="theme-strip"] {
+            border-top-color: var(--border);
+        }
+        /* An unreleased Theme's specimen behind a frosted white wash (a
+           wash, not a blur: the specimen stays readable). */
+        [data-slot="theme-specimen-veil"] {
+            background: linear-gradient(180deg, rgb(255 255 255 / 0.38), rgb(255 255 255 / 0.26));
+        }
+        /* A release saved: the Released segment seals in, as the desk's
+           big stamp does. */
+        @media (prefers-reduced-motion: no-preference) {
+            [data-slot="theme-strip"][data-moment="released"] [data-slot="toggle-group-item"][data-tone="live"][aria-pressed="true"] {
+                animation: staff-seal-in 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+            }
+        }
+        [data-slot="themes-feature-bar"] {
+            border: 0;
+            border-radius: var(--radius-lg);
+            background: var(--aero-glass);
+            box-shadow: var(--aero-edge), 0 0 0 1px var(--border), var(--aero-day);
+        }
+        [data-slot="themes-feature-state"] {
+            border-radius: 9999px;
+            background: var(--staff-gloss), #ffffff;
+            padding-inline: 0.6rem;
+            letter-spacing: 0;
+        }
+        [data-slot="themes-feature-state"].text-ok {
+            color: var(--aero-ok-ink);
+        }
+        [data-slot="themes-feature-state"].text-gotm {
+            color: var(--destructive);
+        }
         [data-slot="flag-preview-chip"] {
             border-radius: 9999px;
             background: #fff8e0;

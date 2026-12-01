@@ -10,9 +10,9 @@ import { useDeskAction } from "@/hooks/use-desk-action";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { DeskFormFoot } from "./desk-form-foot";
-import type { DeskSheetActions } from "./desk-sheet";
+import type { DeskReviewActions } from "./desk-review-dialog";
 
-// Duplicate in the review Sheet: search the original by title (Pending,
+// Duplicate in the review dialog: search the original by title (Pending,
 // Approved or Done Feedback only, never itself), pick it, then "Mark
 // duplicate · N upvotes move there". The originals are read once when the
 // tab opens; the API has no title search, so the filter runs here.
@@ -21,7 +21,7 @@ export function DeskDuplicate({
   onClose,
   onDecided,
   onGone,
-}: { feedback: Feedback; onClose: () => void } & DeskSheetActions) {
+}: { feedback: Feedback; onClose: () => void } & DeskReviewActions) {
   const [originals, setOriginals] = useState<DuplicateCandidate[] | null | "error">(null);
   const [query, setQuery] = useState("");
   const [picked, setPicked] = useState<DuplicateCandidate | null>(null);
