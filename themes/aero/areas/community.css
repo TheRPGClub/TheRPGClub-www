@@ -920,16 +920,26 @@
             }
             &[data-today] {
                 position: relative;
-                box-shadow: inset 0 0 0 2px var(--gotm), inset 0 0 0 4px rgb(255 255 255 / 0.9);
-                background: var(--aero-sky-wash);
+                background: linear-gradient(180deg, rgb(23 105 189 / 0.1), rgb(23 105 189 / 0.03) 5rem);
+                box-shadow: none;
             }
         }
         [data-slot="release-calendar-date"] {
             border-radius: 9999px;
         }
+        /* Today's date floats in a blue gel bubble. */
         [data-slot="release-calendar-day"][data-today] [data-slot="release-calendar-date"] {
-            box-shadow: inset 0 -2px 0 var(--gotm);
-            border-radius: 0;
+            display: inline-grid;
+            place-items: center;
+            min-width: 2.1em;
+            height: 2.1em;
+            margin: -0.3em 0 0 -0.4em;
+            padding-inline: 0.3em;
+            border: 1px solid var(--aero-gel-blue-edge);
+            background: var(--aero-gel-blue);
+            box-shadow: var(--aero-gel-blue-shadow);
+            color: #ffffff;
+            text-shadow: 0 -1px 0 rgb(0 20 60 / 0.45);
         }
         [data-slot="release-agenda-group"] {
             border-color: rgb(16 64 96 / 0.1);
