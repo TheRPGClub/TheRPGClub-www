@@ -36,7 +36,7 @@ describe("sidebarGroups", () => {
   it("groups every page for a member who is shown everything", () => {
     expect(keys(sidebarGroups(undefined, flags()))).toEqual({
       play: ["voting", "gotm_history", "goty", "challenges"],
-      games: ["games", "franchises", "lists", "reviews", "releases", "achievements", "journals"],
+      games: ["games", "franchises", "platforms", "companies", "lists", "reviews", "releases", "achievements", "journals"],
       club: ["members", "news", "codex", "giveaways", "feedback", "roadmap", "patch_notes"],
     });
   });
@@ -51,7 +51,7 @@ describe("sidebarGroups", () => {
   it("leaves out pages for Features the viewer isn't shown, and empty groups", () => {
     const features = [feature("voting_gotm", false), feature("game_index"), feature("news_hub")];
     expect(keys(sidebarGroups(features, flags()))).toEqual({
-      games: ["games", "franchises"],
+      games: ["games", "franchises", "platforms", "companies"],
       club: ["members", "news"],
     });
   });
@@ -84,6 +84,11 @@ describe("pinnedPages", () => {
     const groups = sidebarGroups(undefined, flags());
     expect(pinnedPages(groups, ["franchises", "games"]).map((p) => p.key)).toEqual(["franchises", "games"]);
   });
+
+  it("pins the Platforms and Companies indexes", () => {
+    const groups = sidebarGroups(undefined, flags());
+    expect(pinnedPages(groups, ["companies", "platforms"]).map((p) => p.key)).toEqual(["companies", "platforms"]);
+  });
 });
 
 describe("currentPage", () => {
@@ -101,6 +106,12 @@ describe("currentPage", () => {
   it("lights Franchises on the index and on a Franchise page", () => {
     expect(at("/franchises")).toBe("franchises");
     expect(at("/franchises/7")).toBe("franchises");
+  });
+
+  it("lights Platforms and Companies on their index and their pages", () => {
+    expect(at("/platforms")).toBe("platforms");
+    expect(at("/platforms/24")).toBe("platforms");
+    expect(at("/companies/5")).toBe("companies");
   });
 
   it("matches the staff desk only on its own path", () => {

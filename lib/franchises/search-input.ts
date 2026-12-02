@@ -1,4 +1,5 @@
-// "Find a Franchise" (components/franchises/index/franchise-search.tsx)
+// An index page's search field (components/templates/index-search.tsx,
+// shared by "Find a Franchise" and the /platforms and /companies searches)
 // against the URL. The input searches as you type, so its own pushes land a
 // beat behind the typing, and can land out of order; a URL change it made
 // must never overwrite what was typed since. Anything else that changes the

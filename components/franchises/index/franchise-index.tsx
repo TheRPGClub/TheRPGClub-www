@@ -1,7 +1,7 @@
 import { Suspense } from "react";
-import { browseHref, type BrowseQuery } from "@/lib/franchises/browse";
+import { browseHref, FRANCHISES_PATH, type BrowseQuery } from "@/lib/franchises/browse";
 import { PageHeader } from "@/components/templates/page-header";
-import { FranchiseSearch } from "@/components/franchises/index/franchise-search";
+import { IndexSearch } from "@/components/templates/index-search";
 import { FranchiseSortSwitch } from "@/components/franchises/index/franchise-sort";
 import { LetterRail } from "@/components/franchises/index/letter-rail";
 import { NewFranchiseButton } from "@/components/franchises/index/new-franchise-button";
@@ -35,7 +35,14 @@ export function FranchiseIndex({
         actions={canCreate && <NewFranchiseButton />}
       />
       <div data-slot="franchise-toolbar" className="flex flex-wrap items-center gap-3.5">
-        <FranchiseSearch q={query.q} sort={query.sort} href={browseHref(query)} />
+        <IndexSearch
+          q={query.q}
+          href={browseHref(query)}
+          path={FRANCHISES_PATH}
+          kept={query.sort === "az" ? {} : { sort: query.sort }}
+          label="Find a Franchise"
+          id="franchise-search"
+        />
         <FranchiseSortSwitch query={query} />
       </div>
       <div data-slot="franchise-body" className="space-y-5 lg:grid lg:grid-cols-[minmax(0,1fr)_1.5rem] lg:gap-x-6 lg:space-y-0">

@@ -1,5 +1,6 @@
 // A Franchise as the API sends it (spec api#442, PR api#449). Client-safe.
 import type { UserSummary } from "@/lib/api/types";
+import type { ProgressGame, ProgressMeter } from "@/lib/progress/meter";
 
 export interface FranchiseColumns {
   franchise_id: number;
@@ -110,11 +111,8 @@ export interface GameFranchiseRef {
 // Feature. A meter counts games done (any Game Completion, a game once) of
 // `total`, with the member's Playtime on them; `total` 0 is an empty meter.
 // Add-ons are in no meter. Spin-offs are the API's `other` games.
-export interface FranchiseProgressMeter {
-  done: number;
-  total: number;
-  playtime_minutes: number;
-}
+// The kit's meter and game (lib/progress/meter.ts).
+export type FranchiseProgressMeter = ProgressMeter;
 
 export interface FranchiseProgressMeters {
   mainline: FranchiseProgressMeter;
@@ -123,18 +121,7 @@ export interface FranchiseProgressMeters {
   spin_offs: FranchiseProgressMeter;
 }
 
-export type CompletionType = "Completionist" | "Main Story + Side Content" | "Main Story";
-
-export interface FranchiseProgressGame {
-  game_id: number;
-  title: string;
-  cover_url: string | null;
-  release_year: number | null;
-  done: boolean;
-  // The most thorough of the member's Completions; null when not done.
-  completion_type: CompletionType | null;
-  playtime_minutes: number;
-}
+export type FranchiseProgressGame = ProgressGame;
 
 // GET /franchises/:id/progress?user_id=
 export interface FranchiseProgress {

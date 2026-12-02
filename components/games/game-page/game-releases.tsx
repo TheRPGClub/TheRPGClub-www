@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { Release } from "@/lib/api/types";
 import { nextRelease, releasesByPlatform } from "@/lib/games/releases";
@@ -10,7 +11,7 @@ import { ReleaseLine } from "@/components/games/game-page/release-line";
 // The row's Releases (design www#156, round 3): a platform list, each
 // platform's name centred against its lines of region chip and date at their
 // Date Precision, platforms in the order they first came out and TBA ones
-// last. Past dates go grey and the next one is highlighted. It belongs to the
+// last; each platform's name links to its page. Past dates go grey and the next one is highlighted. It belongs to the
 // game index, so it always shows; only "On the Release Calendar", at the
 // heading's right end, follows that Feature, while a Release is still to come.
 export function GameReleases({
@@ -54,7 +55,12 @@ export function GameReleases({
               className="grid grid-cols-[8.5rem_minmax(0,1fr)] items-center gap-x-3 border-b border-border py-1.25 first:pt-0"
             >
               <h3 className="font-label text-[0.86rem] leading-[1.15] font-extrabold tracking-[0.06em] text-foreground">
-                {row.platformName}
+                <Link
+                  href={`/platforms/${row.platformId}`}
+                  className="underline decoration-border-strong decoration-2 underline-offset-3 hover:text-highlight hover:decoration-gotm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight"
+                >
+                  {row.platformName}
+                </Link>
               </h3>
               <ul className="flex flex-col gap-0.5">
                 {row.releases.map((release) => (
