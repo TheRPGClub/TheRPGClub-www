@@ -2,15 +2,15 @@ import { downLine, libraryHref, type LibraryViewKey } from "@/lib/libraries/page
 import type { LibraryRouteProps } from "@/lib/libraries/route";
 import { FranchiseSwitch } from "@/components/franchises/franchise-switch";
 import { LibraryHeader } from "@/components/libraries/library-header";
-import { LibraryProgressSoon } from "@/components/libraries/library-progress-soon";
 import { RoleSwitch } from "@/components/libraries/role-switch";
 import { DownLine } from "@/components/libraries/down-line/down-line";
+import { LibraryProgressTab } from "@/components/libraries/progress/library-progress-tab";
 
 // /platforms/:id and /companies/:id (spec api#539, ticket www#279): the
 // Franchise page's head and Games / Progress switch over the Library. Games
 // is The Down line (design pick www#277). Progress, for everyone the
 // `library_progress` Feature is open to, also marks the line's covers; its
-// own view is filled by www#280. A Company page carries the All / Developed
+// own view is the viewer's meters and covers (www#280). A Company page carries the All / Developed
 // / Published switch at the switch's right, kept in the address (`?role=`).
 export function LibraryView({ page, view, abbreviation, progress }: LibraryRouteProps) {
   const line = downLine(page, progress?.yours ?? null);
@@ -30,7 +30,7 @@ export function LibraryView({ page, view, abbreviation, progress }: LibraryRoute
         action={page.kind === "company" && page.role && <RoleSwitch companyId={page.id} role={page.role} view={view} />}
       />
       {view === "progress" && progress ? (
-        <LibraryProgressSoon />
+        <LibraryProgressTab yours={progress.yours} preview={progress.preview} />
       ) : (
         <DownLine line={line} kind={page.kind} here={abbreviation ?? page.name} marked={progress !== null} />
       )}

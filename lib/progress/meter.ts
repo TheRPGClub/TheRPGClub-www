@@ -24,6 +24,10 @@ export interface ProgressGame {
   // The most thorough of the member's Completions; null when not done.
   completion_type: CompletionType | null;
   playtime_minutes: number;
+  // A faint chip on the cover when the page counts the game as beaten
+  // somewhere else (a Library game completed on another Platform: "PS5").
+  // It never makes the game done here.
+  elsewhere?: { label: string; names: string } | null;
 }
 
 // A member as a Progress tab names and pictures them.

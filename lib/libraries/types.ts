@@ -1,9 +1,10 @@
 import type { DatePrecision } from "@/lib/api/types";
+import type { ProgressGame } from "@/lib/progress/meter";
 
 // Platform and Company Libraries (spec api#539): the Games view's payload
 // (GET /api/v1/platforms/:id/library and /companies/:id/library?role=,
-// ticket api#541) and the parts of the viewer's Library Progress
-// (GET .../progress, api#542) the Games view marks its covers with.
+// ticket api#541) and a member's Library Progress (GET .../progress,
+// api#542): the Progress tab's meters and covers, and the Games view's marks.
 
 export type LibraryKind = "platform" | "company";
 
@@ -74,18 +75,28 @@ export interface LibraryElsewhere {
   abbreviation: string | null;
 }
 
-export interface LibraryProgressGame {
-  game_id: number;
-  done: boolean;
+// One counted game (out already, not an Add-on) with the member's standing
+// on it, in the Games view's order: the Progress kit's game plus the
+// Platforms they beat it on instead.
+export interface LibraryProgressGame extends ProgressGame {
   // Other Platforms the member completed it on, only when not completed on
   // this one; always empty on a Company.
   completed_elsewhere: LibraryElsewhere[];
 }
 
-// The viewer's Library Progress, as far as the Games view reads it. The
-// Progress tab (www#280) reads the rest of the payload.
+// One genre's or theme's meter, over the Library's counted games.
+export type LibraryTermMeter = LibraryMeter & { name: string } & ({ genre_id: number } | { theme_id: number });
+
+// A member's Library Progress (GET .../progress, api#542): the Library
+// meter, every genre and theme present (biggest by game count first), the
+// count of their Completions here with no platform (null on a Company,
+// where platform is ignored) and the counted games.
 export interface LibraryProgress {
   user_id: string;
-  meters: { library: LibraryMeter };
+  kind: LibraryKind;
+  id: number;
+  role: LibraryRole | null;
+  meters: { library: LibraryMeter; genres: LibraryTermMeter[]; themes: LibraryTermMeter[] };
+  without_platform: number | null;
   games: LibraryProgressGame[];
 }

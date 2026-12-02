@@ -9,7 +9,7 @@ import type { LibraryKind, LibraryPage, LibraryProgress } from "./types";
 // in its role (Company pages, `?role=`, Developed by default), and the
 // viewer's Library Progress for everyone the `library_progress` Feature is
 // open to: it marks the Games view's covers and opens the Progress tab
-// (`?view=progress`, filled by www#280).
+// (`?view=progress`: the viewer's meters and covers, www#280).
 
 export type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 

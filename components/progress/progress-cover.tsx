@@ -9,7 +9,8 @@ import { GameCover } from "@/components/issue/game-cover";
 // one played but unfinished is grey; one never played is darker grey. Every
 // cover carries its Playtime tag on its foot. A numbered cover (a
 // Franchise's Mainline) sits over its Roman numeral and year, the rest over
-// their title.
+// their title. A game the page counts as beaten elsewhere (a Library game
+// completed on another Platform) wears a faint chip naming it ("PS5").
 export function ProgressCover({
   game,
   numeral,
@@ -24,7 +25,10 @@ export function ProgressCover({
 }) {
   const state = coverState(game);
   const tag = playtimeTag(game);
-  const label = `${game.title}: ${state === "done" ? "finished" : state === "played" ? "not finished" : "not played"}, ${tag.text}`;
+  const elsewhere = state === "done" ? null : game.elsewhere;
+  const label = `${game.title}: ${state === "done" ? "finished" : state === "played" ? "not finished" : "not played"}${
+    elsewhere ? `, completed on ${elsewhere.names}` : ""
+  }, ${tag.text}`;
   return (
     <li className={cn("min-w-0", className)}>
       <Link
@@ -53,6 +57,16 @@ export function ProgressCover({
           >
             <Check className={cn("stroke-3", big ? "size-4" : "size-[13px]")} />
           </span>
+        )}
+        {elsewhere && (
+          <em
+            aria-hidden
+            data-slot="progress-cover-elsewhere"
+            title={`Completed on ${elsewhere.names}`}
+            className="font-label absolute top-1 left-1 z-[2] max-w-[calc(100%-0.5rem)] truncate rounded-[2px] bg-background/80 px-[3px] py-0.5 text-[0.58rem] leading-none tracking-[0.06em] text-dim-foreground not-italic ring-1 ring-dim-foreground/35 ring-inset"
+          >
+            {elsewhere.label}
+          </em>
         )}
         <span
           aria-hidden
