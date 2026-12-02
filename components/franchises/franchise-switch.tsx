@@ -10,16 +10,20 @@ export type FranchiseViewKey = "games" | "progress" | "history";
 // (Link a game, in edit mode) sits at the rule's right, and wraps under the
 // words when there's no room; the words themselves stay on one row (tighter
 // on phones, and again under 390px, so all three fit with long counts).
+// The Platform and Company pages (www#279) use it too, with their own
+// addresses (`href`).
 export function FranchiseSwitch({
   franchiseId,
   current,
   views,
   action,
+  href = (key) => (key === "games" ? `/franchises/${franchiseId}` : `/franchises/${franchiseId}?view=${key}`),
 }: {
   franchiseId: number;
   current: FranchiseViewKey;
   views: { key: FranchiseViewKey; label: string; count: number | string }[];
   action?: React.ReactNode;
+  href?: (key: FranchiseViewKey) => string;
 }) {
   return (
     <div data-slot="franchise-switch" className="mt-8 mb-5 flex flex-wrap items-baseline gap-x-6 gap-y-3 border-b-2 border-foreground pb-2">
@@ -29,7 +33,7 @@ export function FranchiseSwitch({
           return (
             <Link
               key={view.key}
-              href={view.key === "games" ? `/franchises/${franchiseId}` : `/franchises/${franchiseId}?view=${view.key}`}
+              href={href(view.key)}
               scroll={false}
               aria-current={on ? "page" : undefined}
               className={cn(

@@ -37,6 +37,7 @@ export const FEATURE_KEYS = [
   "goty_vote",
   "roadmap",
   "patch_notes",
+  "library_progress",
 ] as const;
 
 export type FeatureKey = (typeof FEATURE_KEYS)[number];
