@@ -49,6 +49,16 @@ export function libraryHref(
   return `/${kind === "platform" ? "platforms" : "companies"}/${id}${query ? `?${query}` : ""}`;
 }
 
+// The role a Company link on a game page opens in, from the roles the
+// Company holds on that game (IGDB's "Developer" and "Publisher"): Published
+// when it only published the game, All when it did both, else Developed.
+export function companyRoleFor(roles: (string | null)[]): LibraryRole {
+  const developed = roles.includes("Developer");
+  const published = roles.includes("Publisher");
+  if (developed && published) return "all";
+  return published ? "published" : DEFAULT_ROLE;
+}
+
 // The Game Index filtered to this Library, where the index has the facet:
 // a Platform. The index has no Company facet (api#541's decisions).
 export function gameIndexHref(kind: LibraryKind, id: number): string | null {
