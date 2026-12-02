@@ -17,6 +17,14 @@ export const TERM_LABEL: Record<TermKind, { one: string; many: string }> = {
   themes: { one: "theme", many: "themes" },
 };
 
+// The switch's side: the one picked, unless it has no meters and the other
+// does (a Library whose games carry themes but no genres opens on Themes).
+export function termKind(progress: Pick<LibraryProgress, "meters">, picked: TermKind | null): TermKind {
+  const want = picked ?? "genres";
+  const other: TermKind = want === "genres" ? "themes" : "genres";
+  return progress.meters[want].length === 0 && progress.meters[other].length > 0 ? other : want;
+}
+
 // IGDB's names, as short as the dial's labels need: "Role-playing (RPG)"
 // reads RPG (the club's own word), any other aside in brackets goes
 // ("Turn-based strategy (TBS)", "4X (explore, expand, ...)") and a pair

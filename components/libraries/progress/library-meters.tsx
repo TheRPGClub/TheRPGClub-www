@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useId, useState } from "react";
-import { meterPanel, TERM_LABEL, theseWord, type TermKind } from "@/lib/libraries/progress";
+import { meterPanel, TERM_LABEL, termKind, theseWord, type TermKind } from "@/lib/libraries/progress";
 import type { LibraryProgress } from "@/lib/libraries/types";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
@@ -25,7 +25,10 @@ export function LibraryMeters({
   owner?: string;
 }) {
   const listId = useId();
-  const [kind, setKind] = useState<TermKind>("genres");
+  // Genres first, or Themes when the Library's games carry no genres; a
+  // side with no meters gives way to the other when the member changes.
+  const [chosen, setKind] = useState<TermKind | null>(null);
+  const kind = termKind(progress, chosen);
   const [open, setOpen] = useState(false);
   const panel = meterPanel(progress, kind);
   const words = TERM_LABEL[kind];
