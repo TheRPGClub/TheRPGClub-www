@@ -1,4 +1,4 @@
-import { clampDone } from "@/lib/franchises/progress";
+import { clampDone } from "@/lib/progress/meter";
 
 const MAX_BEADS = 20;
 
