@@ -1,13 +1,12 @@
-import { dialArcs, dialPercent, formatPlaytime } from "@/lib/franchises/progress";
-import type { FranchiseProgressMeter } from "@/lib/franchises/types";
+import { dialArcs, dialPercent, formatPlaytime, type ProgressMeter } from "@/lib/progress/meter";
 import { cn } from "@/lib/utils";
-import { DialGlass } from "@/components/franchises/progress/dial-glass";
+import { DialGlass } from "@/components/progress/dial-glass";
 
-// One dial (pick 1E): an upward semicircle with a segment per game, the
-// done ones in paper, then N/M in Anton, the % and the dial's Playtime. On
-// wide screens the numbers sit inside the arc; on phones and tablets under
-// it, so they stay readable at small sizes. A meter with no games is a
-// dashed arc ("No Mainline games yet"), never 0/0.
+// One dial of the Progress kit (pick 1E): an upward semicircle with a
+// segment per game, the done ones in paper, then N/M in Anton, the % and the
+// dial's Playtime. On wide screens the numbers sit inside the arc; on phones
+// and tablets under it, so they stay readable at small sizes. A meter with
+// no games is a dashed arc with the page's empty text, never 0/0.
 
 // Drawn at 200 units wide; the phone's stroke is the heavier one, so the
 // arc is laid out for it.
@@ -21,11 +20,11 @@ export function ProgressDial({
   empty,
   stamp,
 }: {
-  meter: FranchiseProgressMeter;
+  meter: ProgressMeter;
   // Games in this meter played but not finished (the glass dial shows them).
   played?: number;
   label: string;
-  // The phone's label ("Everything" for "Mainline + spin-offs").
+  // The phone's label, when the full one is too long for it.
   shortLabel?: string;
   // What an empty dial says, and the line under its label.
   empty: { text: string; note: string };

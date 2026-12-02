@@ -1,23 +1,23 @@
 import Link from "next/link";
 import { Check } from "lucide-react";
-import { coverState, playtimeTag } from "@/lib/franchises/progress";
-import type { FranchiseProgressGame } from "@/lib/franchises/types";
+import { coverState, playtimeTag, type ProgressGame } from "@/lib/progress/meter";
 import { cn } from "@/lib/utils";
 import { GameCover } from "@/components/issue/game-cover";
 
 // One cover on the Progress tab's wall (pick 1E1), linking to its game. A
 // finished game is in full colour with the paper check tab in its corner;
 // one played but unfinished is grey; one never played is darker grey. Every
-// cover carries its Playtime tag on its foot. Mainline covers sit over
-// their Roman numeral and year, spin-offs over their title.
+// cover carries its Playtime tag on its foot. A numbered cover (a
+// Franchise's Mainline) sits over its Roman numeral and year, the rest over
+// their title.
 export function ProgressCover({
   game,
   numeral,
   big,
   className,
 }: {
-  game: FranchiseProgressGame;
-  // The Mainline numeral; null for a spin-off.
+  game: ProgressGame;
+  // The cover's numeral; null to caption it with its title.
   numeral: string | null;
   big: boolean;
   className?: string;

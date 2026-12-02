@@ -1,41 +1,48 @@
+import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
-import { clampDone, formatPlaytime, progressMemberAvatar, progressMemberName, rankMeter, standing, type RankedMember } from "@/lib/franchises/progress";
-import type { FranchiseProgressMeter } from "@/lib/franchises/types";
+import { clampDone, formatPlaytime, progressMemberAvatar, progressMemberName, type ProgressMeter } from "@/lib/progress/meter";
+import type { RankedRow } from "@/lib/progress/kit";
 import { cn } from "@/lib/utils";
 import { MemberMark } from "@/components/challenges/host-badge";
-import { ConqueredStamp } from "@/components/franchises/progress/conquered-stamp";
 
-// The table's columns from `lg`: rank, member, stamp, the segmented bar,
-// Everything, Spin-offs, Playtime. Below `lg`: rank, member and Playtime,
-// with the bar on a second line.
+// The table's columns from `lg` come from the page (memberGridColumns, set
+// as --member-cols): rank, member, the stamp, the segmented bar, a count per
+// column, Playtime. Below `lg`: rank, member and Playtime, with the bar on a
+// second line.
 export const MEMBER_GRID =
-  "grid grid-cols-[26px_minmax(0,1fr)_72px] items-center gap-x-2.5 gap-y-1 lg:grid-cols-[34px_minmax(0,1.3fr)_150px_minmax(0,1.4fr)_90px_90px_90px] lg:gap-x-3.5 lg:gap-y-0";
+  "grid grid-cols-[26px_minmax(0,1fr)_72px] items-center gap-x-2.5 gap-y-1 lg:grid-cols-(--member-cols) lg:gap-x-3.5 lg:gap-y-0";
 
 // One member: a link that swaps the dials and the wall to theirs (the
 // viewer's own row goes back to theirs).
 export function MemberRow({
   ranked,
-  franchiseId,
+  href,
   you,
   selected,
+  stampColumn,
+  stamp,
+  cols,
 }: {
-  ranked: RankedMember;
-  franchiseId: number;
+  ranked: RankedRow;
+  href: string;
   you: boolean;
   selected: boolean;
+  // Whether the table has a stamp column, and the stamp a stamped row shows.
+  stampColumn: boolean;
+  stamp?: ReactNode;
+  cols: CSSProperties;
 }) {
-  const { member, rank } = ranked;
-  const name = you ? "You" : progressMemberName(member.user);
-  const bar = member.meters[rankMeter(member.meters)];
-  const line = standing(member.meters, member.conquered_at);
-  const href = you ? `/franchises/${franchiseId}?view=progress` : `/franchises/${franchiseId}?view=progress&member=${encodeURIComponent(member.user.user_id)}`;
+  const { row, rank } = ranked;
+  const name = you ? "You" : progressMemberName(row.user);
+  const { bar, line } = row;
   return (
     <li>
       <Link
         href={href}
         scroll={false}
         aria-current={selected || undefined}
-        aria-label={`${name}: ${bar.done} of ${bar.total}${line ? `, ${line}` : ""}, ${formatPlaytime(member.meters.all.playtime_minutes)}`}
+        aria-label={`${name}: ${bar.done} of ${bar.total}${line ? `, ${line}` : ""}, ${formatPlaytime(row.playtime_minutes)}`}
+        style={cols}
         className={cn(
           MEMBER_GRID,
           "-mx-1.5 rounded-sm border-b border-border px-1.5 py-[9px] transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight",
@@ -47,7 +54,7 @@ export function MemberRow({
           {rank}
         </span>
         <span className="flex min-w-0 items-center gap-2.5 font-semibold">
-          <MemberMark name={progressMemberName(member.user)} src={progressMemberAvatar(member.user)} size={28} />
+          <MemberMark name={progressMemberName(row.user)} src={progressMemberAvatar(row.user)} size={28} />
           <span className="min-w-0">
             <span className="block truncate">{name}</span>
             {line && (
@@ -55,17 +62,16 @@ export function MemberRow({
             )}
           </span>
         </span>
-        <span className="hidden lg:block">
-          {member.conquered_at && <ConqueredStamp size="sm" />}
-        </span>
+        {stampColumn && <span className="hidden lg:block">{row.stamped && stamp}</span>}
         <span className="col-start-2 col-end-4 row-start-2 flex items-center gap-2.5 lg:col-auto lg:row-auto">
           <Segments meter={bar} />
           <Count meter={bar} className="text-[1.2rem]" />
         </span>
-        <Count meter={member.meters.all} className="hidden text-right text-[1.15rem] lg:block" />
-        <Count meter={member.meters.spin_offs} className="hidden text-right text-[1.15rem] lg:block" />
+        {row.counts.map((meter, i) => (
+          <Count key={i} meter={meter} className="hidden text-right text-[1.15rem] lg:block" />
+        ))}
         <span className="font-headline col-start-3 row-start-1 text-right text-[1.15rem] leading-none lg:col-auto lg:row-auto">
-          {formatPlaytime(member.meters.all.playtime_minutes)}
+          {formatPlaytime(row.playtime_minutes)}
         </span>
       </Link>
     </li>
@@ -74,7 +80,7 @@ export function MemberRow({
 
 // One block per game, the done ones in paper; past 40 games the blocks
 // would vanish, so it is one bar filled to the share done.
-function Segments({ meter }: { meter: FranchiseProgressMeter }) {
+function Segments({ meter }: { meter: ProgressMeter }) {
   const done = clampDone(meter.done, meter.total);
   if (meter.total > 40) {
     return (
@@ -92,7 +98,7 @@ function Segments({ meter }: { meter: FranchiseProgressMeter }) {
   );
 }
 
-function Count({ meter, className }: { meter: FranchiseProgressMeter; className?: string }) {
+function Count({ meter, className }: { meter: ProgressMeter; className?: string }) {
   return (
     <b className={cn("font-headline leading-none font-normal whitespace-nowrap", className)}>
       {meter.done}

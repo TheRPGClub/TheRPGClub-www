@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { dialGlass } from "@/lib/franchises/progress";
+import { dialGlass } from "@/lib/progress/meter";
 
 // The dial drawn as glass (www#264), for a Theme that shows it: a bead per
 // game along the arc (gel when done, a second gel when played but not
