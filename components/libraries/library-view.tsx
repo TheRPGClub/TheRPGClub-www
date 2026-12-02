@@ -1,0 +1,39 @@
+import { downLine, libraryHref, type LibraryViewKey } from "@/lib/libraries/page";
+import type { LibraryRouteProps } from "@/lib/libraries/route";
+import { FranchiseSwitch } from "@/components/franchises/franchise-switch";
+import { LibraryHeader } from "@/components/libraries/library-header";
+import { LibraryProgressSoon } from "@/components/libraries/library-progress-soon";
+import { RoleSwitch } from "@/components/libraries/role-switch";
+import { DownLine } from "@/components/libraries/down-line/down-line";
+
+// /platforms/:id and /companies/:id (spec api#539, ticket www#279): the
+// Franchise page's head and Games / Progress switch over the Library. Games
+// is The Down line (design pick www#277). Progress, for everyone the
+// `library_progress` Feature is open to, also marks the line's covers; its
+// own view is filled by www#280. A Company page carries the All / Developed
+// / Published switch at the switch's right, kept in the address (`?role=`).
+export function LibraryView({ page, view, abbreviation, progress }: LibraryRouteProps) {
+  const line = downLine(page, progress?.yours ?? null);
+  const href = (key: LibraryViewKey) => libraryHref(page.kind, page.id, { role: page.role, view: key });
+  const meter = progress?.yours.meters.library;
+  return (
+    <div className="pb-10">
+      <LibraryHeader page={page} />
+      <FranchiseSwitch
+        franchiseId={page.id}
+        current={view}
+        href={(key) => href(key === "progress" ? "progress" : "games")}
+        views={[
+          { key: "games", label: "Games", count: page.games_count },
+          ...(meter ? [{ key: "progress" as const, label: "Progress", count: `${meter.done}/${meter.total}` }] : []),
+        ]}
+        action={page.kind === "company" && page.role && <RoleSwitch companyId={page.id} role={page.role} view={view} />}
+      />
+      {view === "progress" && progress ? (
+        <LibraryProgressSoon />
+      ) : (
+        <DownLine line={line} kind={page.kind} here={abbreviation ?? page.name} marked={progress !== null} />
+      )}
+    </div>
+  );
+}
