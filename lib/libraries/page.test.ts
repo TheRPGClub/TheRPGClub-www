@@ -146,6 +146,13 @@ describe("addresses", () => {
     expect(libraryHref("platform", 24, { view: "progress" })).toBe("/platforms/24?view=progress");
   });
 
+  it("keeps the member being viewed on Progress only", () => {
+    expect(libraryHref("company", 5, { role: "all", view: "progress", member: "42" })).toBe("/companies/5?role=all&view=progress&member=42");
+    expect(libraryHref("platform", 24, { view: "progress", member: "42" })).toBe("/platforms/24?view=progress&member=42");
+    expect(libraryHref("platform", 24, { view: "games", member: "42" })).toBe("/platforms/24");
+    expect(libraryHref("platform", 24, { view: "progress", member: null })).toBe("/platforms/24?view=progress");
+  });
+
   it("finds a Platform in the Game Index, not a Company", () => {
     expect(gameIndexHref("platform", 24)).toBe("/games?platform=24");
     expect(gameIndexHref("company", 5)).toBeNull();

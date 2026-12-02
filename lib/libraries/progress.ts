@@ -1,4 +1,4 @@
-import { dialPercent, formatPlaytime } from "@/lib/progress/meter";
+import { dialPercent, formatPlaytime, type ProgressMark } from "@/lib/progress/meter";
 import type { ProgressWallGroup } from "@/lib/progress/kit";
 import { elsewhereLabel } from "./page";
 import { RADIAL_TERMS } from "./radial";
@@ -100,8 +100,12 @@ export function completedGamesHref(userId: string): string {
 }
 
 // The member's covers on the kit's wall: every counted game in the Games
-// view's order, with a faint chip where they beat it on another Platform.
-export function libraryWall(progress: Pick<LibraryProgress, "meters" | "games">): ProgressWallGroup[] {
+// view's order, with a faint chip where they beat it on another Platform
+// and, given the club's `marks` (wallMarks), who completed each one.
+export function libraryWall(
+  progress: Pick<LibraryProgress, "meters" | "games">,
+  marks: Map<number, ProgressMark[]> | null = null,
+): ProgressWallGroup[] {
   return [
     {
       key: "games",
@@ -113,6 +117,7 @@ export function libraryWall(progress: Pick<LibraryProgress, "meters" | "games">)
           !g.done && g.completed_elsewhere.length > 0
             ? { label: elsewhereLabel(g.completed_elsewhere[0]), names: g.completed_elsewhere.map((p) => p.name).join(", ") }
             : null,
+        ...(marks ? { completedBy: marks.get(g.game_id) ?? [] } : {}),
       })),
       size: "small",
       numbered: false,

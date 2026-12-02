@@ -127,3 +127,16 @@ describe("libraryWall", () => {
     ]);
   });
 });
+
+describe("libraryWall with the club's marks", () => {
+  it("marks every cover, an unmarked game reading no one yet", () => {
+    const you = { user_id: "7", name: "Mara", src: "/a/7", you: true };
+    const [group] = libraryWall(progress(), new Map([[progress().games[0].game_id, [you]]]));
+    expect(group.games.map((g) => g.completedBy)).toEqual([[you], [], []]);
+  });
+
+  it("leaves the marks out without the club's read", () => {
+    const [group] = libraryWall(progress());
+    expect(group.games.every((g) => !("completedBy" in g))).toBe(true);
+  });
+});

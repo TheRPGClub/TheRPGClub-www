@@ -1,6 +1,6 @@
 import { apiFetch } from "@/lib/api";
 import type { ApiSingle } from "@/lib/api/types";
-import type { LibraryKind, LibraryPage, LibraryProgress, LibraryRole } from "./types";
+import type { LibraryCommunity, LibraryKind, LibraryPage, LibraryProgress, LibraryRole } from "./types";
 
 // Server-side reads for /platforms/:id and /companies/:id. Never cached:
 // the API reads the Library fresh (it holds today's Upcoming line).
@@ -42,6 +42,19 @@ export async function fetchLibraryProgress(
     const res = await apiFetch(`${basePath(kind, id)}/progress${query}`, { cache: "no-store" });
     if (!res.ok) return null;
     return ((await res.json()) as ApiSingle<LibraryProgress>).data;
+  } catch {
+    return null;
+  }
+}
+
+// The club's side of the Progress tab (the members leaderboard, the club
+// meter and who completed each game), or null when it can't be read: the
+// tab then goes without the leaderboard and the wall's marks.
+export async function fetchLibraryCommunity(kind: LibraryKind, id: number, role: LibraryRole): Promise<LibraryCommunity | null> {
+  try {
+    const res = await apiFetch(`${basePath(kind, id)}/progress/members${roleQuery(kind, role)}`, { cache: "no-store" });
+    if (!res.ok) return null;
+    return ((await res.json()) as ApiSingle<LibraryCommunity>).data;
   } catch {
     return null;
   }

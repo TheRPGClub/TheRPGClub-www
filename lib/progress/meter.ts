@@ -28,6 +28,25 @@ export interface ProgressGame {
   // somewhere else (a Library game completed on another Platform: "PS5").
   // It never makes the game done here.
   elsewhere?: { label: string; names: string } | null;
+  // The members who completed it, marked under the cover (a Library's
+  // wall: who completed what); left out on a page that shows none. An
+  // empty list reads "No one yet".
+  completedBy?: ProgressMark[];
+}
+
+// A member's mark under a wall cover: their picture, named on hover and
+// ringed when it is the viewer's.
+export interface ProgressMark {
+  user_id: string;
+  name: string;
+  src: string;
+  you: boolean;
+}
+
+// The marks a cover shows (the first three) and how many more hide behind
+// "+N".
+export function markStack(marks: ProgressMark[], max = 3): { shown: ProgressMark[]; more: number } {
+  return { shown: marks.slice(0, max), more: Math.max(marks.length - max, 0) };
 }
 
 // A member as a Progress tab names and pictures them.

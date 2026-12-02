@@ -13,19 +13,30 @@ import { RadialDial } from "@/components/libraries/progress/radial-dial";
 // the dial at the left, at the right the Genres | Themes switch with "+N
 // more", the list, the note that a game counts in each of its genres, and
 // the no-platform nudge. Phones stack the switch, the dial, then the list.
-export function LibraryMeters({ progress, nudge }: { progress: LibraryProgress; nudge: { text: string; href: string } | null }) {
+// `owner` names whose meters they are ("your", or "Rowan's" when viewing a
+// member).
+export function LibraryMeters({
+  progress,
+  nudge,
+  owner = "your",
+}: {
+  progress: LibraryProgress;
+  nudge: { text: string; href: string } | null;
+  owner?: string;
+}) {
   const listId = useId();
   const [kind, setKind] = useState<TermKind>("genres");
   const [open, setOpen] = useState(false);
   const panel = meterPanel(progress, kind);
   const words = TERM_LABEL[kind];
+  const label = `${owner.charAt(0).toUpperCase()}${owner.slice(1)} meters`;
   const hasTerms = progress.meters.genres.length > 0 || progress.meters.themes.length > 0;
 
   if (panel.library.meter.total === 0) {
     return (
-      <section data-slot="library-meters" aria-label="Your meters">
+      <section data-slot="library-meters" aria-label={label}>
         <p data-slot="shelf-empty" className="rounded-sm border border-dashed border-border-strong px-4 py-6 text-dim-foreground">
-          No games here count toward your meters yet: Upcoming games and Add-ons stay out of them. An Upcoming game joins once it releases.
+          No games here count toward {owner} meters yet: Upcoming games and Add-ons stay out of them. An Upcoming game joins once it releases.
         </p>
       </section>
     );
@@ -34,7 +45,7 @@ export function LibraryMeters({ progress, nudge }: { progress: LibraryProgress; 
   return (
     <section
       data-slot="library-meters"
-      aria-label="Your meters"
+      aria-label={label}
       className="grid grid-cols-1 gap-y-5 lg:grid-cols-[minmax(0,540px)_minmax(0,1fr)] lg:grid-rows-[auto_auto_auto_1fr] lg:gap-x-10"
     >
       {hasTerms && (
