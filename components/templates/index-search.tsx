@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search } from "lucide-react";
-import { browseHref, type FranchiseSort } from "@/lib/franchises/browse";
 import {
   searchInput,
   searchPushed,
@@ -19,22 +18,32 @@ import { Label } from "@/components/ui/label";
 
 const DEBOUNCE_MS = 400;
 
-// "Find a Franchise": searches as you type (debounced, replacing the
-// history entry) and on Enter (a new one), from page one under the same
-// sort. A search looks through every name, so it lets go of a picked
-// letter. Its own searches landing late never overwrite what was typed
-// since; anything else that changes the URL drops a pending search
-// (lib/franchises/search-input). "/" anywhere on the page outside a field
-// jumps to it.
-export function FranchiseSearch({
+// An index's search ("Find a Franchise", "Find a Platform"): searches as
+// you type (debounced, replacing the history entry) and on Enter (a new
+// one), from page one keeping `kept` (the sort, a Company index's role). A
+// search looks through every name, so it lets go of anything else (the
+// Franchises' letter). Its own searches landing late never overwrite what
+// was typed since; anything else that changes the URL drops a pending
+// search (lib/franchises/search-input). "/" anywhere on the page outside a
+// field jumps to it.
+export function IndexSearch({
   q,
-  sort,
   href,
+  path,
+  kept,
+  label,
+  id,
 }: {
   q: string;
-  sort: FranchiseSort;
-  // The page's URL, as browseHref writes it.
+  // The page's URL, written as this field writes it: `path`, then `q`,
+  // then the kept parts in order.
   href: string;
+  path: string;
+  kept: Record<string, string>;
+  // "Find a Franchise".
+  label: string;
+  // The field's id.
+  id: string;
 }) {
   const router = useRouter();
   const input = useRef<HTMLInputElement>(null);
@@ -49,7 +58,7 @@ export function FranchiseSearch({
   const query = state.query;
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const go = (value: string, replace: boolean) => {
-    const to = browseHref({ q: value, sort });
+    const to = searchHref(path, value, kept);
     setState((s) => searchPushed(s, to, value.trim()));
     if (replace) router.replace(to, { scroll: false });
     else router.push(to, { scroll: false });
@@ -93,15 +102,15 @@ export function FranchiseSearch({
         <InputGroupAddon className="p-0">
           <Search aria-hidden className="size-4 shrink-0" />
         </InputGroupAddon>
-        <Label htmlFor="franchise-search" variant="field" className="sr-only">
-          Find a Franchise
+        <Label htmlFor={id} variant="field" className="sr-only">
+          {label}
         </Label>
         <InputGroupInput
           ref={input}
-          id="franchise-search"
+          id={id}
           type="search"
           name="q"
-          placeholder="Find a Franchise"
+          placeholder={label}
           aria-keyshortcuts="/"
           value={query}
           onChange={(e) => {
@@ -120,4 +129,11 @@ export function FranchiseSearch({
       </InputGroup>
     </form>
   );
+}
+
+function searchHref(path: string, q: string, kept: Record<string, string>): string {
+  const ps = new URLSearchParams();
+  if (q.trim()) ps.set("q", q.trim());
+  for (const [key, value] of Object.entries(kept)) ps.set(key, value);
+  return `${path}${ps.size ? `?${ps}` : ""}`;
 }
