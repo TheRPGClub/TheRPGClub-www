@@ -1,16 +1,17 @@
 import { useId } from "react";
-import { RADIAL, radialDial, type RadialRing } from "@/lib/libraries/radial";
+import { NOTCH_STATES, RADIAL, radialDial, type NotchState, type RadialRing } from "@/lib/libraries/radial";
 import type { MeterPanel } from "@/lib/libraries/progress";
 import { RadialLabels } from "@/components/libraries/progress/radial-labels";
 
 // The Radial dial (design pick www#277, "Meters"): the Library's notched
 // arc outside, the six biggest genres (or themes) nested inside on the same
 // scale, all from the zero line at 12 o'clock counterclockwise, completed
-// notches first. The labels and the centre's total sit over the drawing as
+// notches first, then those played but not finished. The labels and the centre's total sit over the drawing as
 // type. The list beside it carries the same numbers, so the dial is
 // decoration to assistive tech. Colours come from the Theme by `data-slot`
-// (Monthly Issue: highlight notches on border-strong; Aero: amber and pearl
-// gel pills round a pearl hub).
+// (Monthly Issue: highlight notches, the Franchise legend's faint grey for
+// played, on border-strong; Aero: green, blue and pearl gel pills round a
+// pearl hub, the Franchise dials' colours).
 export function RadialDial({ panel }: { panel: MeterPanel }) {
   const id = useId().replace(/:/g, "");
   const dial = radialDial(panel.library.meter, panel.shown.map((r) => r.meter));
@@ -18,16 +19,10 @@ export function RadialDial({ panel }: { panel: MeterPanel }) {
     <div data-slot="radial-dial" aria-hidden className="@container/radial relative mx-auto w-full max-w-[540px]">
       <svg viewBox={`0 0 ${RADIAL.width} ${RADIAL.height}`} className="block h-auto w-full overflow-visible">
         <defs>
-          {(["on", "off"] as const).map((state) => (
+          {NOTCH_STATES.map((state) => (
             <linearGradient key={state} id={`${id}-${state}`} x1="0" x2="1" y1="0" y2="0">
               {[0, 0.3, 0.5, 0.7, 1].map((offset, i) => (
-                <stop
-                  key={offset}
-                  offset={offset}
-                  data-slot="radial-stop"
-                  data-at={`${state}-${i}`}
-                  className={state === "on" ? "[stop-color:var(--color-highlight)]" : "[stop-color:var(--color-border-strong)]"}
-                />
+                <stop key={offset} offset={offset} data-slot="radial-stop" data-at={`${STOP[state]}-${i}`} className={STOP_COLOUR[state]} />
               ))}
             </linearGradient>
           ))}
@@ -64,6 +59,14 @@ export function RadialDial({ panel }: { panel: MeterPanel }) {
   );
 }
 
+// The gradient stops' names (a Theme's `data-at`) and Monthly's colours.
+const STOP: Record<NotchState, string> = { done: "on", played: "played", rest: "off" };
+const STOP_COLOUR: Record<NotchState, string> = {
+  done: "[stop-color:var(--color-highlight)]",
+  played: "[stop-color:var(--color-faint-foreground)]",
+  rest: "[stop-color:var(--color-border-strong)]",
+};
+
 function Ring({ ring, gradient }: { ring: RadialRing; gradient: string }) {
   const { notch } = ring;
   return (
@@ -73,10 +76,16 @@ function Ring({ ring, gradient }: { ring: RadialRing; gradient: string }) {
       style={{ "--notch-r": `${notch.width / 2}px` } as React.CSSProperties}
     >
       {ring.notches &&
-        [true, false].map((on) => (
-          <g key={String(on)} data-slot="radial-notches" data-done={on || undefined} fill={`url(#${gradient}-${on ? "on" : "off"})`}>
+        NOTCH_STATES.map((state) => (
+          <g
+            key={state}
+            data-slot="radial-notches"
+            data-state={state}
+            data-done={state === "done" || undefined}
+            fill={`url(#${gradient}-${state})`}
+          >
             {ring.notches!
-              .filter((n) => n.on === on)
+              .filter((n) => n.state === state)
               .map((n) =>
                 n.d ? (
                   <path key={n.angle} d={n.d} data-shape="sector" />
@@ -95,17 +104,18 @@ function Ring({ ring, gradient }: { ring: RadialRing; gradient: string }) {
           </g>
         ))}
       {ring.band &&
-        (["done", "rest"] as const).map(
+        NOTCH_STATES.map(
           (part) =>
             ring.band![part] && (
               <path
                 key={part}
                 d={ring.band![part]!}
                 data-slot="radial-band"
+                data-state={part}
                 data-done={part === "done" || undefined}
                 fill="none"
                 strokeWidth={ring.thickness}
-                stroke={`url(#${gradient}-${part === "done" ? "on" : "off"})`}
+                stroke={`url(#${gradient}-${part})`}
               />
             ),
         )}

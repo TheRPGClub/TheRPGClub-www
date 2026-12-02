@@ -8,12 +8,14 @@ export interface IndexStop {
   label: string;
   count: number;
   done: number | null;
+  played: number | null;
   upcoming: boolean;
 }
 
 // "The line" (from `xl`): the whole line in small at the page's right,
 // sticky. Each row jumps to its year: the year, a little bar of its games
-// with the viewer's completed part, and the count. The years in view are
+// with the viewer's completed part then their played-not-finished part,
+// and the count. The years in view are
 // marked as the page scrolls. The key closes the panel.
 export function LineIndex({ stops, widest, keyNode }: { stops: IndexStop[]; widest: number; keyNode: React.ReactNode }) {
   const inView = useInView(stops.map((s) => `line-${s.key}`));
@@ -47,12 +49,18 @@ export function LineIndex({ stops, widest, keyNode }: { stops: IndexStop[]; wide
                   aria-hidden
                   data-slot="library-index-bar"
                   data-upcoming={s.upcoming || undefined}
-                  style={{ "--n": s.count, "--d": s.done ?? 0 } as React.CSSProperties}
+                  style={{ "--n": s.count, "--d": s.done ?? 0, "--p": s.played ?? 0 } as React.CSSProperties}
                   className={cn(
                     "relative h-[9px] w-[calc(var(--n)*min(5.4px,100%_/_var(--widest)))]",
                     s.upcoming ? "outline-[1.5px] -outline-offset-[1.5px] outline-dim-foreground outline-dashed" : "bg-border-strong",
                   )}
                 >
+                  {!!s.played && (
+                    <i
+                      data-slot="library-index-played"
+                      className="absolute inset-y-0 left-[calc(100%_*_var(--d)_/_var(--n))] w-[calc(100%_*_var(--p)_/_var(--n))] bg-faint-foreground"
+                    />
+                  )}
                   {!!s.done && (
                     <i data-slot="library-index-fill" className="absolute inset-y-0 left-0 w-[calc(100%_*_var(--d)_/_var(--n))] bg-highlight" />
                   )}

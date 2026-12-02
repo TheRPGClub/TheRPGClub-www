@@ -64,6 +64,8 @@ export interface LibraryPage {
 
 export interface LibraryMeter {
   done: number;
+  // Played, not finished: Playtime counted here, no counted Completion.
+  played: number;
   total: number;
   playtime_minutes: number;
 }
@@ -122,9 +124,10 @@ export interface LibraryCommunityGame {
 // The club's side of a Library's Progress (GET .../progress/members,
 // api#543): the games at least one current member completed, every member
 // with a completion or Playtime counted here (ranked by completed, then
-// Playtime, then id), and the wall.
+// Playtime, then id), and the wall. A member's meter has no `played`: the
+// leaderboard bars show completed only, as the Franchise members table.
 export interface LibraryCommunity {
   club: { done: number; total: number };
-  members: { user: LibraryCommunityUser; meter: LibraryMeter }[];
+  members: { user: LibraryCommunityUser; meter: Omit<LibraryMeter, "played"> }[];
   games: LibraryCommunityGame[];
 }

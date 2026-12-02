@@ -27,9 +27,9 @@ export interface LibraryTile {
   // Up to eight counted games with a cover, the most members completed
   // first, then newest.
   covers: { game_id: number; title: string; cover_url: string }[];
-  // The viewer's completed counted games; only where `library_progress` is
-  // open to them.
-  progress?: { done: number; total: number };
+  // The viewer's completed counted games and those played but not finished
+  // (Playtime, no Completion); only where `library_progress` is open to them.
+  progress?: { done: number; played: number; total: number };
 }
 
 export type IndexSort = "games" | "az";
@@ -135,6 +135,8 @@ export interface TileMeter {
   width: number;
   // The viewer's completed part, 0-100% of the meter; null without Progress.
   fill: number | null;
+  // Their played-not-finished part, right after it; null without Progress.
+  played: number | null;
 }
 
 // A tile's meter, measured against the biggest Library in the index (in the
@@ -144,12 +146,14 @@ export function tileMeter(tile: Pick<LibraryTile, "games_count" | "progress">, b
   if (tile.games_count <= 0) return null;
   const most = Math.max(biggest, tile.games_count);
   const step = notchStep(most);
-  const done = tile.progress ? Math.min(tile.progress.done, tile.games_count) : null;
+  const done = tile.progress ? Math.min(Math.max(tile.progress.done, 0), tile.games_count) : null;
+  const played = tile.progress && done !== null ? Math.min(Math.max(tile.progress.played, 0), tile.games_count - done) : null;
   return {
     notches: tile.games_count / step,
     scale: most / step,
     width: (tile.games_count / most) * 100,
     fill: done === null ? null : (done / tile.games_count) * 100,
+    played: played === null ? null : (played / tile.games_count) * 100,
   };
 }
 

@@ -43,7 +43,7 @@ export function DownLine({ line, kind, here, marked }: { line: Line; kind: Libra
       </div>
       {line.stops.length > 0 && (
         <LineIndex
-          stops={line.stops.map((s) => ({ key: s.key, label: s.label, count: s.games.length, done: s.done, upcoming: s.upcoming }))}
+          stops={line.stops.map((s) => ({ key: s.key, label: s.label, count: s.games.length, done: s.done, played: s.played, upcoming: s.upcoming }))}
           widest={line.widest}
           keyNode={<LineKey {...key} stacked />}
         />

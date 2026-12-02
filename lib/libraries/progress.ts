@@ -51,7 +51,7 @@ function row(key: string, full: string, meter: LibraryMeter, short = termName(fu
     key,
     name: short,
     full: short === full ? null : full,
-    meter: { done: meter.done, total: meter.total, playtime_minutes: meter.playtime_minutes },
+    meter: { done: meter.done, played: meter.played, total: meter.total, playtime_minutes: meter.playtime_minutes },
     percent: dialPercent(meter.done, meter.total),
     hours: formatPlaytime(meter.playtime_minutes),
   };

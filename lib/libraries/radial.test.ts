@@ -20,6 +20,21 @@ describe("radialDial", () => {
     expect(small.notches!.some((n) => n.on)).toBe(false);
   });
 
+  it("runs the played notches after the completed ones, then the rest", () => {
+    const dial = radialDial({ done: 2, played: 3, total: 40 }, [{ done: 1, played: 1, total: 4 }]);
+    const [library, term] = dial.rings;
+    expect(library.notches!.slice(0, 6).map((n) => n.state)).toEqual(["done", "done", "played", "played", "played", "rest"]);
+    expect(library.notches!.filter((n) => n.state === "played")).toHaveLength(3);
+    expect(library.notches![2].on).toBe(false);
+    expect(term.notches!.map((n) => n.state)).toEqual(["done", "played", "rest", "rest"]);
+  });
+
+  it("keeps played within what is left, and reads none when absent", () => {
+    const dial = radialDial({ done: 3, played: 9, total: 4 }, [{ done: 0, total: 2 }]);
+    expect(dial.rings[0].notches!.map((n) => n.state)).toEqual(["done", "done", "done", "played"]);
+    expect(dial.rings[1].notches!.every((n) => n.state === "rest")).toBe(true);
+  });
+
   it("nests the term arcs inside the Library arc, labels at each ring", () => {
     const dial = radialDial({ done: 1, total: 10 }, Array.from({ length: 8 }, () => ({ done: 0, total: 2 })));
     // Six term arcs at most.
@@ -51,9 +66,18 @@ describe("radialDial", () => {
   it("merges notches too fine to draw apart into a band", () => {
     const dial = radialDial({ done: 0, total: 900 }, [{ done: 100, total: 800 }]);
     expect(dial.rings[0].notches).toBeNull();
-    expect(dial.rings[0].band).toEqual({ done: null, rest: expect.stringMatching(/^M /) });
+    expect(dial.rings[0].band).toEqual({ done: null, played: null, rest: expect.stringMatching(/^M /) });
     expect(dial.rings[1].band?.done).toMatch(/ 0 0 0 /);
     expect(dial.rings[1].band?.rest).toMatch(/ 0 1 0 /);
+  });
+
+  it("gives a band its played arc between the completed part and the rest", () => {
+    const dial = radialDial({ done: 100, played: 50, total: 900 }, []);
+    const band = dial.rings[0].band!;
+    const end = (d: string) => d.split(" ").slice(-2).join(" ");
+    const start = (d: string) => d.split(" ").slice(1, 3).join(" ");
+    expect(start(band.played!)).toBe(end(band.done!));
+    expect(start(band.rest!)).toBe(end(band.played!));
   });
 
   it("caps a term's count at the Library's and counts done within it", () => {

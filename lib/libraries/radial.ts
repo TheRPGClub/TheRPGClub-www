@@ -6,7 +6,7 @@ import type { LibraryMeter } from "./types";
 // of the six biggest genres (or themes) an inner arc as long as its game
 // count. Every arc starts at a zero line at 12 o'clock and runs
 // counterclockwise, the member's completed notches first from the zero
-// line; each ends at the zero line in its label (top-right quarter), scale
+// line, then those played but not finished, then the rest; each ends at the zero line in its label (top-right quarter), scale
 // numbers between the Library arc and the genre arcs. Client-safe.
 
 // The drawing's own units: the sketch's 540 x 536 desktop dial. It scales
@@ -31,10 +31,21 @@ export const RADIAL_TERMS = 6;
 // The centre's hub (a Theme may draw it) holds the total, no wider.
 const HUB_MAX = 72;
 
+// A notch's game: completed, played but not finished (Playtime, no
+// Completion), or neither.
+export type NotchState = "done" | "played" | "rest";
+
+export const NOTCH_STATES: NotchState[] = ["done", "played", "rest"];
+
+// What a ring counts: `played` is optional (none when absent).
+type RingMeter = Pick<LibraryMeter, "done" | "total"> & { played?: number };
+
 export interface RadialNotch {
   // Degrees clockwise from 12 o'clock (negative: counterclockwise).
   angle: number;
+  // Completed (the same as `state === "done"`).
   on: boolean;
+  state: NotchState;
   // The arc block's outline, for a ring of `sector` notches.
   d: string | null;
 }
@@ -48,9 +59,10 @@ export interface RadialRing {
   // The tick's rect in its unrotated place, straight up from the centre.
   notch: { x: number; y: number; width: number; height: number };
   // One per game, or null when they are too fine to draw apart: then the
-  // ring is two arcs (`band`), the completed part and the rest.
+  // ring is up to three arcs (`band`): the completed part, the played
+  // part and the rest.
   notches: RadialNotch[] | null;
-  band: { done: string | null; rest: string | null } | null;
+  band: Record<NotchState, string | null> | null;
   // The label's row: its vertical centre in drawing units.
   labelY: number;
 }
@@ -106,13 +118,15 @@ function ring(
   key: string,
   outer: number,
   thickness: number,
-  meter: Pick<LibraryMeter, "done" | "total">,
+  meter: RingMeter,
   step: number,
   shape: RadialRing["shape"],
 ): RadialRing {
   const width = Math.min(NOTCH_SHARE * outer * rad(step), thickness);
   const notch = { x: fix(RADIAL.cx - width / 2), y: RADIAL.cy - outer, width: fix(width), height: thickness };
   const done = Math.min(Math.max(meter.done, 0), meter.total);
+  const reach = done + Math.min(Math.max(meter.played ?? 0, 0), meter.total - done);
+  const stateAt = (i: number): NotchState => (i < done ? "done" : i < reach ? "played" : "rest");
   const fine = shape === "tick" && width < MIN_NOTCH;
   const mid = outer - thickness / 2;
   // The sector's gap, in degrees at the ring's middle.
@@ -128,12 +142,14 @@ function ring(
       : Array.from({ length: meter.total }, (_, i) => ({
           angle: fix(-(i + 0.5) * step),
           on: i < done,
+          state: stateAt(i),
           d: shape === "sector" ? sectorPath(outer - thickness, outer, -i * step - gap / 2, -(i + 1) * step + gap / 2) : null,
         })),
     band: fine
       ? {
           done: done > 0 ? arcPath(mid, 0, -done * step) : null,
-          rest: done < meter.total ? arcPath(mid, -done * step, -meter.total * step) : null,
+          played: reach > done ? arcPath(mid, -done * step, -reach * step) : null,
+          rest: reach < meter.total ? arcPath(mid, -reach * step, -meter.total * step) : null,
         }
       : null,
     labelY: RADIAL.cy - outer + thickness / 2,
@@ -141,19 +157,19 @@ function ring(
 }
 
 // The dial for the Library meter and up to six term meters, biggest first.
-export function radialDial(library: Pick<LibraryMeter, "done" | "total">, terms: Pick<LibraryMeter, "done" | "total">[]): RadialDial {
+export function radialDial(library: RingMeter, terms: RingMeter[]): RadialDial {
   const total = Math.max(library.total, 0);
   const step = total > 0 ? SWEEP / total : SWEEP;
   const shown = total > 0 ? terms.slice(0, RADIAL_TERMS) : [];
   const shape = NOTCH_SHARE * LIBRARY_RING.outer * rad(step) > LIBRARY_RING.thickness ? "sector" : "tick";
   const rings = [
-    ring("library", LIBRARY_RING.outer, LIBRARY_RING.thickness, { done: library.done, total }, step, shape),
+    ring("library", LIBRARY_RING.outer, LIBRARY_RING.thickness, { done: library.done, played: library.played, total }, step, shape),
     ...shown.map((t, i) =>
       ring(
         `term-${i}`,
         TERM_RING.outer - i * TERM_RING.pitch,
         TERM_RING.thickness,
-        { done: t.done, total: Math.min(t.total, total) },
+        { done: t.done, played: t.played, total: Math.min(t.total, total) },
         step,
         shape,
       ),

@@ -2,10 +2,11 @@ import { describe, expect, it } from "vitest";
 import { completedGamesHref, libraryWall, meterPanel, platformNudge, termKind, termName, theseWord } from "./progress";
 import type { LibraryProgress, LibraryTermMeter } from "./types";
 
-const genre = (id: number, name: string, done: number, total: number, minutes = 0): LibraryTermMeter => ({
+const genre = (id: number, name: string, done: number, total: number, minutes = 0, played = 0): LibraryTermMeter => ({
   genre_id: id,
   name,
   done,
+  played,
   total,
   playtime_minutes: minutes,
 });
@@ -17,9 +18,9 @@ function progress(over: Partial<LibraryProgress> = {}): LibraryProgress {
     id: 24,
     role: null,
     meters: {
-      library: { done: 31, total: 91, playtime_minutes: 412 * 60 },
+      library: { done: 31, played: 4, total: 91, playtime_minutes: 412 * 60 },
       genres: [
-        genre(23, "Role-playing (RPG)", 26, 74, 352 * 60),
+        genre(23, "Role-playing (RPG)", 26, 74, 352 * 60, 3),
         genre(22, "Adventure", 22, 67),
         genre(27, "Indie", 6, 19),
         genre(24, "Strategy", 5, 14),
@@ -28,7 +29,7 @@ function progress(over: Partial<LibraryProgress> = {}): LibraryProgress {
         genre(21, "Platform", 0, 3),
         genre(29, "Puzzle", 0, 1),
       ],
-      themes: [{ theme_id: 9, name: "Action", done: 0, total: 40, playtime_minutes: 0 }],
+      themes: [{ theme_id: 9, name: "Action", done: 0, played: 0, total: 40, playtime_minutes: 0 }],
     },
     without_platform: 2,
     games: [
@@ -77,6 +78,13 @@ describe("meterPanel", () => {
     expect(panel.places).toEqual({ count: 199, shown: 6, total: 91 });
   });
 
+  it("carries each meter's played games to the dial", () => {
+    const panel = meterPanel(progress(), "genres");
+    expect(panel.library.meter.played).toBe(4);
+    expect(panel.shown[0].meter.played).toBe(3);
+    expect(panel.shown[1].meter.played).toBe(0);
+  });
+
   it("switches to the themes", () => {
     const panel = meterPanel(progress(), "themes");
     expect(panel.shown.map((r) => r.key)).toEqual(["theme-9"]);
@@ -85,10 +93,10 @@ describe("meterPanel", () => {
   });
 
   it("reads an empty Library and a member with nothing completed", () => {
-    const empty = meterPanel(progress({ meters: { library: { done: 0, total: 0, playtime_minutes: 0 }, genres: [], themes: [] } }), "genres");
+    const empty = meterPanel(progress({ meters: { library: { done: 0, played: 0, total: 0, playtime_minutes: 0 }, genres: [], themes: [] } }), "genres");
     expect(empty.library).toMatchObject({ percent: null, hours: "0 h" });
     expect(empty.shown).toEqual([]);
-    const none = meterPanel(progress({ meters: { library: { done: 0, total: 33, playtime_minutes: 0 }, genres: [genre(1, "Adventure", 0, 22)], themes: [] } }), "genres");
+    const none = meterPanel(progress({ meters: { library: { done: 0, played: 0, total: 33, playtime_minutes: 0 }, genres: [genre(1, "Adventure", 0, 22)], themes: [] } }), "genres");
     expect(none.library.percent).toBe(0);
     expect(none.shown[0].percent).toBe(0);
   });
