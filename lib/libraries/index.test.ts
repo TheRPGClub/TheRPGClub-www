@@ -91,11 +91,16 @@ describe("tileMeter", () => {
   });
 
   it("measures against the biggest Library", () => {
-    expect(tileMeter(tile({ games_count: 156 }), 156)).toEqual({ notches: 32, scale: 32, width: 100, fill: null });
+    expect(tileMeter(tile({ games_count: 156 }), 156)).toEqual({ notches: 31.2, scale: 31.2, width: 100, fill: null });
     const ps4 = tileMeter(tile({ progress: { done: 4, total: 101 } }), 156)!;
-    expect(ps4.notches).toBe(21);
-    expect(ps4.width).toBeCloseTo((21 / 32) * 100);
-    expect(ps4.fill).toBeCloseTo((0.8 / 21) * 100);
+    expect(ps4.notches).toBeCloseTo(20.2);
+    expect(ps4.width).toBeCloseTo((101 / 156) * 100);
+    expect(ps4.fill).toBeCloseTo((4 / 101) * 100);
+  });
+
+  it("reads full when every game is completed, off a step too", () => {
+    expect(tileMeter(tile({ progress: { done: 101, total: 101 } }), 156)?.fill).toBe(100);
+    expect(tileMeter(tile({ games_count: 7, progress: { done: 7, total: 7 } }), 156)?.fill).toBe(100);
   });
 
   it("has no meter for a Library with nothing counted, and copes with a stale biggest", () => {

@@ -126,7 +126,9 @@ export function notchStep(biggest: number): number {
 }
 
 export interface TileMeter {
-  // Notches in this Library's meter, and in the biggest one's.
+  // Notches in this Library's meter and in the biggest one's, in steps of
+  // games: fractional when the last notch is partial (101 games at 5 a
+  // notch draw 20 and a fifth).
   notches: number;
   scale: number;
   // The meter's length, 0-100% of the tile.
@@ -136,18 +138,18 @@ export interface TileMeter {
 }
 
 // A tile's meter, measured against the biggest Library in the index (in the
-// role) so tiles compare; null for a Library with nothing counted yet.
+// role) so tiles compare; null for a Library with nothing counted yet. Its
+// length follows the games count exactly, so 101 of 101 reads full.
 export function tileMeter(tile: Pick<LibraryTile, "games_count" | "progress">, biggest: number): TileMeter | null {
   if (tile.games_count <= 0) return null;
-  const step = notchStep(Math.max(biggest, tile.games_count));
-  const scale = Math.ceil(Math.max(biggest, tile.games_count) / step);
-  const notches = Math.ceil(tile.games_count / step);
+  const most = Math.max(biggest, tile.games_count);
+  const step = notchStep(most);
   const done = tile.progress ? Math.min(tile.progress.done, tile.games_count) : null;
   return {
-    notches,
-    scale,
-    width: (notches / scale) * 100,
-    fill: done === null ? null : (done / step / notches) * 100,
+    notches: tile.games_count / step,
+    scale: most / step,
+    width: (tile.games_count / most) * 100,
+    fill: done === null ? null : (done / tile.games_count) * 100,
   };
 }
 
