@@ -1,4 +1,5 @@
 import { releaseDateLabel } from "@/lib/releases";
+import { coverState } from "@/lib/progress/meter";
 import type {
   LibraryAddOn,
   LibraryElsewhere,
@@ -91,8 +92,10 @@ export interface LineStop {
   games: LineGame[];
   // The Add-ons hanging under this stop's games.
   addOns: number;
-  // The viewer's completed games here; null without Library Progress.
+  // The viewer's completed games here, and those played but not finished
+  // (Playtime, no Completion); null without Library Progress.
   done: number | null;
+  played: number | null;
 }
 
 export interface OutsideGroup {
@@ -109,17 +112,20 @@ export interface DownLine {
   done: number | null;
 }
 
-type Marks = Map<number, { done: boolean; elsewhere: LibraryElsewhere[] }>;
+type Marks = Map<number, { done: boolean; played: boolean; elsewhere: LibraryElsewhere[] }>;
 
 // What The Down line reads of a member's Library Progress: their marks.
 export interface LineMarks {
   meters: { library: Pick<LibraryMeter, "done"> };
-  games: Pick<LibraryProgressGame, "game_id" | "done" | "completed_elsewhere">[];
+  games: Pick<LibraryProgressGame, "game_id" | "done" | "playtime_minutes" | "completed_elsewhere">[];
 }
 
 export function downLine(page: LibraryPage, progress: LineMarks | null): DownLine {
   const marks: Marks = new Map(
-    (progress?.games ?? []).map((g) => [g.game_id, { done: g.done, elsewhere: g.done ? [] : g.completed_elsewhere }]),
+    (progress?.games ?? []).map((g) => [
+      g.game_id,
+      { done: g.done, played: coverState(g) === "played", elsewhere: g.done ? [] : g.completed_elsewhere },
+    ]),
   );
   const mine = progress !== null;
   const stops: LineStop[] = [];
@@ -127,13 +133,13 @@ export function downLine(page: LibraryPage, progress: LineMarks | null): DownLin
     const key = entry.date ? entry.date.slice(0, 4) : "undated";
     let stop = stops.at(-1);
     if (stop?.key !== key) {
-      stop = { key, label: key, upcoming: false, games: [], addOns: 0, done: mine ? 0 : null };
+      stop = { key, label: key, upcoming: false, games: [], addOns: 0, done: mine ? 0 : null, played: mine ? 0 : null };
       stops.push(stop);
     }
     addGame(stop, entry, marks, false);
   }
   if (page.upcoming.length > 0) {
-    const stop: LineStop = { key: "upcoming", label: "Upcoming", upcoming: true, games: [], addOns: 0, done: null };
+    const stop: LineStop = { key: "upcoming", label: "Upcoming", upcoming: true, games: [], addOns: 0, done: null, played: null };
     for (const entry of page.upcoming) addGame(stop, entry, marks, true);
     stops.push(stop);
   }
@@ -158,6 +164,7 @@ function addGame(stop: LineStop, entry: LibraryEntry, marks: Marks, upcoming: bo
   });
   stop.addOns += entry.add_ons.length;
   if (stop.done !== null && mark?.done) stop.done += 1;
+  if (stop.played !== null && mark?.played) stop.played += 1;
 }
 
 // The Add-ons of games outside the Library, by parent, in the order they

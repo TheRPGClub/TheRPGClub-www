@@ -40,10 +40,15 @@ function library(over: Partial<LibraryPage> = {}): LibraryPage {
 const progress: LineMarks = {
   meters: { library: { done: 2 } },
   games: [
-    { game_id: 1, done: true, completed_elsewhere: [] },
-    { game_id: 2, done: false, completed_elsewhere: [{ platform_id: 25, name: "PlayStation 5", abbreviation: "PS5" }] },
-    { game_id: 3, done: true, completed_elsewhere: [] },
-    { game_id: 4, done: false, completed_elsewhere: [] },
+    { game_id: 1, done: true, playtime_minutes: 600, completed_elsewhere: [] },
+    {
+      game_id: 2,
+      done: false,
+      playtime_minutes: 0,
+      completed_elsewhere: [{ platform_id: 25, name: "PlayStation 5", abbreviation: "PS5" }],
+    },
+    { game_id: 3, done: true, playtime_minutes: 0, completed_elsewhere: [] },
+    { game_id: 4, done: false, playtime_minutes: 45, completed_elsewhere: [] },
   ],
 };
 
@@ -70,7 +75,7 @@ describe("downLine", () => {
   it("leaves the viewer's marks out without Library Progress", () => {
     const line = downLine(library(), null);
     expect(line.done).toBeNull();
-    expect(line.stops.every((s) => s.done === null)).toBe(true);
+    expect(line.stops.every((s) => s.done === null && s.played === null)).toBe(true);
     expect(line.stops[0].games.every((g) => !g.done && g.elsewhere.length === 0)).toBe(true);
   });
 
@@ -78,6 +83,8 @@ describe("downLine", () => {
     const line = downLine(library(), progress);
     expect(line.done).toBe(2);
     expect(line.stops.map((s) => s.done)).toEqual([1, 1, null]);
+    // Played, not finished: Playtime here, no Completion here.
+    expect(line.stops.map((s) => s.played)).toEqual([0, 1, null]);
     expect(line.stops[0].games[0].done).toBe(true);
     expect(line.stops[0].games[1].elsewhere.map((p) => p.abbreviation)).toEqual(["PS5"]);
   });

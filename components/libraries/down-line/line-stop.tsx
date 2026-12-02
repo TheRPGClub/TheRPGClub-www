@@ -4,7 +4,7 @@ import { LineGame } from "@/components/libraries/down-line/line-game";
 
 // One stop of The Down line: the year (or Upcoming) on the rail, its bar of
 // one cell per game with the viewer's completed cells filled from the rail
-// side, the tally at the bar's end, then the year's covers in date order.
+// side, then those played but not finished, the tally at the bar's end, then the year's covers in date order.
 // The Upcoming stop is dashed throughout and out of the totals.
 export function LineStop({ stop, first, marked }: { stop: Stop; first: boolean; marked: boolean }) {
   const titleId = `line-${stop.key}-title`;
@@ -46,7 +46,7 @@ export function LineStop({ stop, first, marked }: { stop: Stop; first: boolean; 
         >
           {stop.label}
         </h2>
-        <LineBar n={stop.games.length} done={stop.done ?? 0} upcoming={stop.upcoming} />
+        <LineBar n={stop.games.length} done={stop.done ?? 0} played={stop.played ?? 0} upcoming={stop.upcoming} />
         <Tally stop={stop} />
       </div>
       <ol
@@ -62,14 +62,15 @@ export function LineStop({ stop, first, marked }: { stop: Stop; first: boolean; 
 }
 
 // The year's bar: one cell per game on the line's shared scale, the
-// completed cells filled from the rail side. Drawn only: the tally says it.
-function LineBar({ n, done, upcoming }: { n: number; done: number; upcoming: boolean }) {
+// completed cells filled from the rail side, then the played-not-finished
+// ones (the Franchise legend's faint grey). Drawn only: the tally says it.
+function LineBar({ n, done, played, upcoming }: { n: number; done: number; played: number; upcoming: boolean }) {
   return (
     <span
       aria-hidden
       data-slot="line-bar"
       data-upcoming={upcoming || undefined}
-      style={{ "--n": n, "--d": done } as React.CSSProperties}
+      style={{ "--n": n, "--d": done, "--p": played } as React.CSSProperties}
       className={cn(
         "relative h-3.5 w-[calc(var(--n)*var(--u)_-_var(--gap))] shrink-0 @xl/line:h-[18px]",
         upcoming
@@ -77,6 +78,12 @@ function LineBar({ n, done, upcoming }: { n: number; done: number; upcoming: boo
           : "bg-[image:repeating-linear-gradient(90deg,var(--border-strong)_0_calc(var(--u)_-_var(--gap)),transparent_0_var(--u))]",
       )}
     >
+      {played > 0 && (
+        <i
+          data-slot="line-bar-played"
+          className="absolute inset-y-0 left-[calc(var(--d)*var(--u))] w-[calc(var(--p)*var(--u)_-_var(--gap))] bg-[image:repeating-linear-gradient(90deg,var(--faint-foreground)_0_calc(var(--u)_-_var(--gap)),transparent_0_var(--u))]"
+        />
+      )}
       {done > 0 && (
         <i
           data-slot="line-bar-fill"

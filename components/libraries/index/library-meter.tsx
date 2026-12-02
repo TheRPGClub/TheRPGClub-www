@@ -8,7 +8,8 @@ const NOTCHES =
 // The tile's notched meter (design pick: Name plate): as long as the
 // Library against the biggest one in the index, one notch per step of
 // games (the last one partial), the viewer's completed part filled
-// continuously from the left.
+// continuously from the left, then their played-not-finished part (the
+// Franchise legend's faint grey).
 // Decorative: the line under it says the numbers. A Library with nothing
 // counted keeps the meter's room empty, so the tiles' lines stay level.
 export function LibraryMeter({ meter }: { meter: TileMeter | null }) {
@@ -21,6 +22,13 @@ export function LibraryMeter({ meter }: { meter: TileMeter | null }) {
       style={style}
       className={`relative mt-3 h-2.5 [--meter-notch:var(--color-border-strong)] ${NOTCHES}`}
     >
+      {meter.played !== null && meter.played > 0 && (
+        <i
+          data-slot="library-tile-meter-played"
+          style={{ "--fill": `${meter.fill ?? 0}%`, "--played": `${meter.played}%` } as CSSProperties}
+          className={`absolute inset-0 [clip-path:inset(0_calc(100%-var(--fill)-var(--played))_0_var(--fill))] [--meter-notch:var(--color-faint-foreground)] ${NOTCHES}`}
+        />
+      )}
       {meter.fill !== null && meter.fill > 0 && (
         <i
           data-slot="library-tile-meter-fill"

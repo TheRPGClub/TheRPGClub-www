@@ -91,16 +91,23 @@ describe("tileMeter", () => {
   });
 
   it("measures against the biggest Library", () => {
-    expect(tileMeter(tile({ games_count: 156 }), 156)).toEqual({ notches: 31.2, scale: 31.2, width: 100, fill: null });
-    const ps4 = tileMeter(tile({ progress: { done: 4, total: 101 } }), 156)!;
+    expect(tileMeter(tile({ games_count: 156 }), 156)).toEqual({ notches: 31.2, scale: 31.2, width: 100, fill: null, played: null });
+    const ps4 = tileMeter(tile({ progress: { done: 4, played: 0, total: 101 } }), 156)!;
     expect(ps4.notches).toBeCloseTo(20.2);
     expect(ps4.width).toBeCloseTo((101 / 156) * 100);
     expect(ps4.fill).toBeCloseTo((4 / 101) * 100);
   });
 
   it("reads full when every game is completed, off a step too", () => {
-    expect(tileMeter(tile({ progress: { done: 101, total: 101 } }), 156)?.fill).toBe(100);
-    expect(tileMeter(tile({ games_count: 7, progress: { done: 7, total: 7 } }), 156)?.fill).toBe(100);
+    expect(tileMeter(tile({ progress: { done: 101, played: 0, total: 101 } }), 156)?.fill).toBe(100);
+    expect(tileMeter(tile({ games_count: 7, progress: { done: 7, played: 0, total: 7 } }), 156)?.fill).toBe(100);
+  });
+
+  it("measures the played part after the completed one, within the meter", () => {
+    const meter = tileMeter(tile({ games_count: 20, progress: { done: 5, played: 4, total: 20 } }), 156)!;
+    expect(meter.fill).toBe(25);
+    expect(meter.played).toBe(20);
+    expect(tileMeter(tile({ games_count: 4, progress: { done: 3, played: 6, total: 4 } }), 156)?.played).toBe(25);
   });
 
   it("has no meter for a Library with nothing counted, and copes with a stale biggest", () => {
@@ -109,8 +116,8 @@ describe("tileMeter", () => {
   });
 
   it("fills nothing at 0 and never past the meter", () => {
-    expect(tileMeter(tile({ games_count: 3, progress: { done: 0, total: 3 } }), 23)?.fill).toBe(0);
-    expect(tileMeter(tile({ games_count: 3, progress: { done: 9, total: 3 } }), 23)?.fill).toBe(100);
+    expect(tileMeter(tile({ games_count: 3, progress: { done: 0, played: 0, total: 3 } }), 23)?.fill).toBe(0);
+    expect(tileMeter(tile({ games_count: 3, progress: { done: 9, played: 0, total: 3 } }), 23)?.fill).toBe(100);
   });
 });
 
