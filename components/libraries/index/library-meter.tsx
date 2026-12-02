@@ -7,7 +7,8 @@ const NOTCHES =
 
 // The tile's notched meter (design pick: Name plate): as long as the
 // Library against the biggest one in the index, one notch per step of
-// games, the viewer's completed part filled continuously from the left.
+// games (the last one partial), the viewer's completed part filled
+// continuously from the left.
 // Decorative: the line under it says the numbers. A Library with nothing
 // counted keeps the meter's room empty, so the tiles' lines stay level.
 export function LibraryMeter({ meter }: { meter: TileMeter | null }) {

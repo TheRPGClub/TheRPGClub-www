@@ -1,10 +1,12 @@
 import Link from "next/link";
 import type { GameRelations } from "@/lib/api/types";
 import { DetailsList, type Fact } from "@/components/games/game-page/details-list";
+import { companyRoleFor, libraryHref } from "@/lib/libraries/page";
 
 // The row's Details: the game's IGDB relations (genres, platforms,
 // companies...), each left out when empty. Its dates live in Releases.
-// Franchises, Platforms and Companies link to their pages.
+// Franchises, Platforms and Companies link to their pages, a Company's in
+// the role it holds here (a Publisher's opens on Published).
 export function GameDetails({ relations }: { relations: GameRelations | null }) {
   const facts = relations ? relationFacts(relations) : [];
   if (facts.length === 0) return null;
@@ -44,13 +46,15 @@ function relationFacts(relations: GameRelations): Fact[] {
     });
   }
   if (relations.companies.length > 0) {
+    const roles = new Map<number, (string | null)[]>();
+    for (const c of relations.companies) roles.set(c.company_id, [...(roles.get(c.company_id) ?? []), c.role]);
     facts.push({
       label: "Companies",
       value: (
         <ul>
           {relations.companies.map((c) => (
             <li key={`${c.company_id}-${c.role}`}>
-              <Link href={`/companies/${c.company_id}`} className={NAME_LINK}>
+              <Link href={libraryHref("company", c.company_id, { role: companyRoleFor(roles.get(c.company_id) ?? []) })} className={NAME_LINK}>
                 {c.name}
               </Link>
               {c.role && <small className="text-faint-foreground"> · {c.role}</small>}

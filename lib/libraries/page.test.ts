@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addOnName, addOnRoom, downLine, gameIndexHref, libraryHref, parseRole, yearSpan, type LineMarks } from "./page";
+import { addOnName, addOnRoom, companyRoleFor, downLine, gameIndexHref, libraryHref, parseRole, yearSpan, type LineMarks } from "./page";
 import type { LibraryEntry, LibraryPage } from "./types";
 
 function game(id: number, date: string | null, addOns: number[] = [], precision: LibraryEntry["date_precision"] = "day"): LibraryEntry {
@@ -151,6 +151,15 @@ describe("addresses", () => {
     expect(libraryHref("platform", 24, { view: "progress", member: "42" })).toBe("/platforms/24?view=progress&member=42");
     expect(libraryHref("platform", 24, { view: "games", member: "42" })).toBe("/platforms/24");
     expect(libraryHref("platform", 24, { view: "progress", member: null })).toBe("/platforms/24?view=progress");
+  });
+
+  it("opens a game page's Company in the role it holds on the game", () => {
+    expect(companyRoleFor(["Developer"])).toBe("developed");
+    expect(companyRoleFor(["Publisher"])).toBe("published");
+    expect(companyRoleFor(["Publisher", "Developer"])).toBe("all");
+    expect(companyRoleFor([null])).toBe("developed");
+    expect(libraryHref("company", 5, { role: companyRoleFor(["Publisher"]) })).toBe("/companies/5?role=published");
+    expect(libraryHref("company", 5, { role: companyRoleFor(["Developer", "Publisher"]) })).toBe("/companies/5?role=all");
   });
 
   it("finds a Platform in the Game Index, not a Company", () => {

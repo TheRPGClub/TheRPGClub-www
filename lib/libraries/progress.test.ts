@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { completedGamesHref, libraryWall, meterPanel, platformNudge, termName, theseWord } from "./progress";
+import { completedGamesHref, libraryWall, meterPanel, platformNudge, termKind, termName, theseWord } from "./progress";
 import type { LibraryProgress, LibraryTermMeter } from "./types";
 
 const genre = (id: number, name: string, done: number, total: number, minutes = 0): LibraryTermMeter => ({
@@ -138,5 +138,26 @@ describe("libraryWall with the club's marks", () => {
   it("leaves the marks out without the club's read", () => {
     const [group] = libraryWall(progress());
     expect(group.games.every((g) => !("completedBy" in g))).toBe(true);
+  });
+});
+
+describe("termKind", () => {
+  it("opens on Genres, or on Themes when there are no genres", () => {
+    expect(termKind(progress(), null)).toBe("genres");
+    const themesOnly = progress();
+    themesOnly.meters.genres = [];
+    expect(termKind(themesOnly, null)).toBe("themes");
+    expect(termKind(themesOnly, "genres")).toBe("themes");
+  });
+
+  it("keeps the side picked while it has meters, or neither has any", () => {
+    expect(termKind(progress(), "themes")).toBe("themes");
+    const none = progress();
+    none.meters.genres = [];
+    none.meters.themes = [];
+    expect(termKind(none, null)).toBe("genres");
+    const genresOnly = progress();
+    genresOnly.meters.themes = [];
+    expect(termKind(genresOnly, "themes")).toBe("genres");
   });
 });

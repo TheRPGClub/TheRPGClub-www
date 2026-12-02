@@ -48,19 +48,22 @@ export async function loadLibraryRoute(kind: LibraryKind, rawId: string, searchP
   const [query, features] = await Promise.all([searchParams, getFeatures()]);
   const role = parseRole(first(query.role));
   const progressOpen = features.canOpen("library_progress");
-  const [read, yours, holder] = await Promise.all([
+  // The Progress view's reads go out with the rest, then drop if the
+  // viewer's own Progress is closed or fails (the page stays on Games).
+  const wantsProgress = progressOpen && first(query.view) === "progress";
+  const member = wantsProgress ? first(query.member) : undefined;
+  const [read, yours, holder, club, memberProgress] = await Promise.all([
     fetchLibrary(kind, id, role),
     progressOpen ? fetchLibraryProgress(kind, id, role) : null,
     kind === "platform" ? fetchLibraryHolder(kind, id) : null,
+    wantsProgress ? fetchLibraryCommunity(kind, id, role) : null,
+    member ? fetchLibraryProgress(kind, id, role, member) : null,
   ]);
   if (read.status === "missing") notFound();
-  const view: LibraryViewKey = first(query.view) === "progress" && yours ? "progress" : "games";
-  const member = first(query.member);
-  const swapped = view === "progress" && member && member !== yours?.user_id ? member : null;
-  const [community, theirs] =
-    view === "progress"
-      ? await Promise.all([fetchLibraryCommunity(kind, id, role), swapped ? fetchLibraryProgress(kind, id, role, swapped) : null])
-      : [null, null];
+  const view: LibraryViewKey = wantsProgress && yours ? "progress" : "games";
+  const community = view === "progress" ? club : null;
+  // The viewer's own id in `member` is just their own meters.
+  const theirs = view === "progress" && member && member !== yours?.user_id ? memberProgress : null;
   return {
     page: read.page,
     view,
