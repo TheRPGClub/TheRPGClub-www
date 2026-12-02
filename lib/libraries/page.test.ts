@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { addOnName, addOnRoom, downLine, gameIndexHref, libraryHref, parseRole, yearSpan } from "./page";
-import type { LibraryEntry, LibraryPage, LibraryProgress } from "./types";
+import { addOnName, addOnRoom, downLine, gameIndexHref, libraryHref, parseRole, yearSpan, type LineMarks } from "./page";
+import type { LibraryEntry, LibraryPage } from "./types";
 
 function game(id: number, date: string | null, addOns: number[] = [], precision: LibraryEntry["date_precision"] = "day"): LibraryEntry {
   return {
@@ -37,9 +37,8 @@ function library(over: Partial<LibraryPage> = {}): LibraryPage {
   };
 }
 
-const progress: LibraryProgress = {
-  user_id: "1",
-  meters: { library: { done: 2, total: 4, playtime_minutes: 0 } },
+const progress: LineMarks = {
+  meters: { library: { done: 2 } },
   games: [
     { game_id: 1, done: true, completed_elsewhere: [] },
     { game_id: 2, done: false, completed_elsewhere: [{ platform_id: 25, name: "PlayStation 5", abbreviation: "PS5" }] },

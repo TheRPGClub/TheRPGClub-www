@@ -6,7 +6,8 @@ import type {
   LibraryKind,
   LibraryOtherAddOn,
   LibraryPage,
-  LibraryProgress,
+  LibraryMeter,
+  LibraryProgressGame,
   LibraryRole,
 } from "./types";
 
@@ -98,7 +99,13 @@ export interface DownLine {
 
 type Marks = Map<number, { done: boolean; elsewhere: LibraryElsewhere[] }>;
 
-export function downLine(page: LibraryPage, progress: LibraryProgress | null): DownLine {
+// What The Down line reads of a member's Library Progress: their marks.
+export interface LineMarks {
+  meters: { library: Pick<LibraryMeter, "done"> };
+  games: Pick<LibraryProgressGame, "game_id" | "done" | "completed_elsewhere">[];
+}
+
+export function downLine(page: LibraryPage, progress: LineMarks | null): DownLine {
   const marks: Marks = new Map(
     (progress?.games ?? []).map((g) => [g.game_id, { done: g.done, elsewhere: g.done ? [] : g.completed_elsewhere }]),
   );
