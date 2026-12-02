@@ -3,6 +3,7 @@ import { Check } from "lucide-react";
 import { coverState, playtimeTag, type ProgressGame } from "@/lib/progress/meter";
 import { cn } from "@/lib/utils";
 import { GameCover } from "@/components/issue/game-cover";
+import { ProgressCoverMarks } from "@/components/progress/progress-cover-marks";
 
 // One cover on the Progress tab's wall (pick 1E1), linking to its game. A
 // finished game is in full colour with the paper check tab in its corner;
@@ -10,7 +11,8 @@ import { GameCover } from "@/components/issue/game-cover";
 // cover carries its Playtime tag on its foot. A numbered cover (a
 // Franchise's Mainline) sits over its Roman numeral and year, the rest over
 // their title. A game the page counts as beaten elsewhere (a Library game
-// completed on another Platform) wears a faint chip naming it ("PS5").
+// completed on another Platform) wears a faint chip naming it ("PS5"); a
+// wall of who completed what marks its members under the caption.
 export function ProgressCover({
   game,
   numeral,
@@ -28,7 +30,7 @@ export function ProgressCover({
   const elsewhere = state === "done" ? null : game.elsewhere;
   const label = `${game.title}: ${state === "done" ? "finished" : state === "played" ? "not finished" : "not played"}${
     elsewhere ? `, completed on ${elsewhere.names}` : ""
-  }, ${tag.text}`;
+  }, ${tag.text}${byLabel(game.completedBy)}`;
   return (
     <li className={cn("min-w-0", className)}>
       <Link
@@ -91,10 +93,17 @@ export function ProgressCover({
           <span className="text-[0.82rem] text-faint-foreground">{game.release_year ?? "TBA"}</span>
         </p>
       ) : (
-        <p aria-hidden className="mt-[5px] line-clamp-2 text-[0.76rem] leading-[1.2] text-dim-foreground">
+        <p aria-hidden className={cn("mt-[5px] line-clamp-2 text-[0.76rem] leading-[1.2] text-dim-foreground", game.completedBy && "min-h-[2.4em]")}>
           {game.title}
         </p>
       )}
+      {game.completedBy && <ProgressCoverMarks marks={game.completedBy} />}
     </li>
   );
+}
+
+function byLabel(by: ProgressGame["completedBy"]): string {
+  if (!by) return "";
+  if (by.length === 0) return ", no member has completed it yet";
+  return `, completed by ${by.length} ${by.length === 1 ? "member" : "members"}${by.some((m) => m.you) ? " including you" : ""}`;
 }

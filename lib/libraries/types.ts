@@ -1,5 +1,5 @@
 import type { DatePrecision } from "@/lib/api/types";
-import type { ProgressGame } from "@/lib/progress/meter";
+import type { ProgressGame, ProgressUser } from "@/lib/progress/meter";
 
 // Platform and Company Libraries (spec api#539): the Games view's payload
 // (GET /api/v1/platforms/:id/library and /companies/:id/library?role=,
@@ -99,4 +99,32 @@ export interface LibraryProgress {
   meters: { library: LibraryMeter; genres: LibraryTermMeter[]; themes: LibraryTermMeter[] };
   without_platform: number | null;
   games: LibraryProgressGame[];
+}
+
+// A member on the community side: their UserSummary with their picture,
+// as the Franchise members table has them.
+export interface LibraryCommunityUser extends ProgressUser {
+  avatar_url?: string | null;
+}
+
+// One counted game on the wall of who completed what, in the Games view's
+// order: the ids of the current members who completed it, in leaderboard
+// order (every one is a leaderboard row).
+export interface LibraryCommunityGame {
+  game_id: number;
+  title: string;
+  cover_url: string | null;
+  date: string | null;
+  date_precision: DatePrecision;
+  completed_by: string[];
+}
+
+// The club's side of a Library's Progress (GET .../progress/members,
+// api#543): the games at least one current member completed, every member
+// with a completion or Playtime counted here (ranked by completed, then
+// Playtime, then id), and the wall.
+export interface LibraryCommunity {
+  club: { done: number; total: number };
+  members: { user: LibraryCommunityUser; meter: LibraryMeter }[];
+  games: LibraryCommunityGame[];
 }

@@ -8,8 +8,18 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
 // A Company page's role switch (spec api#539): All / Developed / Published,
 // opening on Developed and kept in the address (`?role=`), so the head's
-// tally, the line and Progress all follow it.
-export function RoleSwitch({ companyId, role, view }: { companyId: number; role: LibraryRole; view: LibraryViewKey }) {
+// tally, the line and Progress all follow it, a viewed member's included.
+export function RoleSwitch({
+  companyId,
+  role,
+  view,
+  member = null,
+}: {
+  companyId: number;
+  role: LibraryRole;
+  view: LibraryViewKey;
+  member?: string | null;
+}) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   return (
@@ -26,7 +36,7 @@ export function RoleSwitch({ companyId, role, view }: { companyId: number; role:
         onValueChange={(next) => {
           const picked = next[0] as LibraryRole | undefined;
           if (picked && picked !== role)
-            startTransition(() => router.push(libraryHref("company", companyId, { role: picked, view }), { scroll: false }));
+            startTransition(() => router.push(libraryHref("company", companyId, { role: picked, view, member }), { scroll: false }));
         }}
       >
         {LIBRARY_ROLES.map(({ value, label }) => (

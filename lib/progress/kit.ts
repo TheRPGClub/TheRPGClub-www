@@ -56,9 +56,19 @@ export interface ProgressMemberGroup {
   rows: ProgressMemberRow[];
 }
 
+// A row over the ranked ones, for the club as a whole (a Library's "The
+// club · Completed by at least one member"): its meter, Playtime included.
+export interface ProgressClubRow {
+  title: string;
+  note: string;
+  meter: ProgressMeter;
+}
+
 export interface ProgressMembersTable {
   // The tally beside "Members".
   count: string;
+  // The club's row, first and unranked, when the page has one.
+  club?: ProgressClubRow | null;
   barLabel: string;
   columns: ProgressMemberColumn[];
   // Whether the table keeps a column for the page's stamp.
