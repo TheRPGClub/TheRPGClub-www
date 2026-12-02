@@ -1,5 +1,6 @@
 import { apiFetch } from "@/lib/api";
-import type { ApiSingle } from "@/lib/api/types";
+import type { ApiCollection, ApiSingle } from "@/lib/api/types";
+import { indexApiPath, type IndexQuery, type LibraryTile } from "./index";
 import type { LibraryKind, LibraryPage, LibraryProgress, LibraryRole } from "./types";
 
 // Server-side reads for /platforms/:id and /companies/:id. Never cached:
@@ -68,4 +69,35 @@ export async function fetchLibraryHolder(kind: LibraryKind, id: number): Promise
   } catch {
     return null;
   }
+}
+
+export const INDEX_PER = 48;
+
+export interface LibraryTilePage {
+  tiles: LibraryTile[];
+  // Every Platform or Company the query matches.
+  total: number;
+  pages: number;
+}
+
+// A page of the /platforms or /companies index (api#544), or null when the
+// read fails: the wall then says so rather than failing the page. Never
+// cached: the tiles carry the viewer's Progress.
+export async function fetchLibraryTiles(kind: LibraryKind, query: IndexQuery, per = INDEX_PER): Promise<LibraryTilePage | null> {
+  try {
+    const res = await apiFetch(indexApiPath(kind, query, per), { cache: "no-store" });
+    if (!res.ok) return null;
+    const body = (await res.json()) as ApiCollection<LibraryTile>;
+    return { tiles: body.data, total: body.meta?.count ?? body.data.length, pages: body.meta?.pages ?? 1 };
+  } catch {
+    return null;
+  }
+}
+
+// The index's head: how many Platforms (or Companies in the role) have
+// games, and the biggest Library's game count, the meters' scale. One
+// one-tile read on Most games; null when it fails.
+export async function fetchIndexHead(kind: LibraryKind, role: LibraryRole | null): Promise<{ total: number; biggest: number } | null> {
+  const read = await fetchLibraryTiles(kind, { q: "", sort: "games", role, page: 1 }, 1);
+  return read && { total: read.total, biggest: read.tiles[0]?.games_count ?? 0 };
 }
