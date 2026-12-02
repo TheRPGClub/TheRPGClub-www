@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { addOnName, addOnRoom, downLine, gameIndexHref, libraryHref, parseRole, yearSpan } from "./page";
-import type { LibraryEntry, LibraryPage, LibraryProgress } from "./types";
+import { addOnName, addOnRoom, downLine, gameIndexHref, libraryHref, parseRole, yearSpan, type LineMarks } from "./page";
+import type { LibraryEntry, LibraryPage } from "./types";
 
 function game(id: number, date: string | null, addOns: number[] = [], precision: LibraryEntry["date_precision"] = "day"): LibraryEntry {
   return {
@@ -37,9 +37,8 @@ function library(over: Partial<LibraryPage> = {}): LibraryPage {
   };
 }
 
-const progress: LibraryProgress = {
-  user_id: "1",
-  meters: { library: { done: 2, total: 4, playtime_minutes: 0 } },
+const progress: LineMarks = {
+  meters: { library: { done: 2 } },
   games: [
     { game_id: 1, done: true, completed_elsewhere: [] },
     { game_id: 2, done: false, completed_elsewhere: [{ platform_id: 25, name: "PlayStation 5", abbreviation: "PS5" }] },
@@ -145,6 +144,13 @@ describe("addresses", () => {
   it("never puts a role on a Platform", () => {
     expect(libraryHref("platform", 24, { role: "all" })).toBe("/platforms/24");
     expect(libraryHref("platform", 24, { view: "progress" })).toBe("/platforms/24?view=progress");
+  });
+
+  it("keeps the member being viewed on Progress only", () => {
+    expect(libraryHref("company", 5, { role: "all", view: "progress", member: "42" })).toBe("/companies/5?role=all&view=progress&member=42");
+    expect(libraryHref("platform", 24, { view: "progress", member: "42" })).toBe("/platforms/24?view=progress&member=42");
+    expect(libraryHref("platform", 24, { view: "games", member: "42" })).toBe("/platforms/24");
+    expect(libraryHref("platform", 24, { view: "progress", member: null })).toBe("/platforms/24?view=progress");
   });
 
   it("finds a Platform in the Game Index, not a Company", () => {

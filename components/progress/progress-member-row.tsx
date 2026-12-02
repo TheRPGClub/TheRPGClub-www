@@ -80,7 +80,7 @@ export function MemberRow({
 
 // One block per game, the done ones in paper; past 40 games the blocks
 // would vanish, so it is one bar filled to the share done.
-function Segments({ meter }: { meter: ProgressMeter }) {
+export function Segments({ meter }: { meter: ProgressMeter }) {
   const done = clampDone(meter.done, meter.total);
   if (meter.total > 40) {
     return (
@@ -98,7 +98,7 @@ function Segments({ meter }: { meter: ProgressMeter }) {
   );
 }
 
-function Count({ meter, className }: { meter: ProgressMeter; className?: string }) {
+export function Count({ meter, className }: { meter: ProgressMeter; className?: string }) {
   return (
     <b className={cn("font-headline leading-none font-normal whitespace-nowrap", className)}>
       {meter.done}

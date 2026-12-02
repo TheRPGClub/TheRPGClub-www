@@ -6,7 +6,8 @@ import type {
   LibraryKind,
   LibraryOtherAddOn,
   LibraryPage,
-  LibraryProgress,
+  LibraryMeter,
+  LibraryProgressGame,
   LibraryRole,
 } from "./types";
 
@@ -33,15 +34,17 @@ export const KIND_LABEL: Record<LibraryKind, string> = { platform: "Platform", c
 export type LibraryViewKey = "games" | "progress";
 
 // A Library page's address: the Company role kept (Developed, the default,
-// left out) and the view (Games, the default, left out).
+// left out), the view (Games, the default, left out) and, on Progress, the
+// member being viewed.
 export function libraryHref(
   kind: LibraryKind,
   id: number,
-  { role = null, view = "games" }: { role?: LibraryRole | null; view?: LibraryViewKey } = {},
+  { role = null, view = "games", member = null }: { role?: LibraryRole | null; view?: LibraryViewKey; member?: string | null } = {},
 ): string {
   const params = new URLSearchParams();
   if (kind === "company" && role && role !== DEFAULT_ROLE) params.set("role", role);
   if (view !== "games") params.set("view", view);
+  if (view === "progress" && member) params.set("member", member);
   const query = params.toString();
   return `/${kind === "platform" ? "platforms" : "companies"}/${id}${query ? `?${query}` : ""}`;
 }
@@ -98,7 +101,13 @@ export interface DownLine {
 
 type Marks = Map<number, { done: boolean; elsewhere: LibraryElsewhere[] }>;
 
-export function downLine(page: LibraryPage, progress: LibraryProgress | null): DownLine {
+// What The Down line reads of a member's Library Progress: their marks.
+export interface LineMarks {
+  meters: { library: Pick<LibraryMeter, "done"> };
+  games: Pick<LibraryProgressGame, "game_id" | "done" | "completed_elsewhere">[];
+}
+
+export function downLine(page: LibraryPage, progress: LineMarks | null): DownLine {
   const marks: Marks = new Map(
     (progress?.games ?? []).map((g) => [g.game_id, { done: g.done, elsewhere: g.done ? [] : g.completed_elsewhere }]),
   );

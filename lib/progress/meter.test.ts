@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  markStack,
   clampDone,
   coverState,
   dialArcs,
@@ -177,5 +178,15 @@ describe("dialGlass", () => {
     expect(glass.rail!.track).toMatch(/^M /);
     expect(glass.rail!.band).toMatch(/^M /);
     expect(dialGlass(0, 60, geo)!.rail!.band).toBeNull();
+  });
+});
+
+describe("markStack", () => {
+  const mark = (id: string) => ({ user_id: id, name: id, src: "", you: false });
+  it("shows the first three and counts the rest", () => {
+    const marks = ["a", "b", "c", "d", "e"].map(mark);
+    expect(markStack(marks)).toEqual({ shown: marks.slice(0, 3), more: 2 });
+    expect(markStack(marks.slice(0, 2))).toEqual({ shown: marks.slice(0, 2), more: 0 });
+    expect(markStack([])).toEqual({ shown: [], more: 0 });
   });
 });
