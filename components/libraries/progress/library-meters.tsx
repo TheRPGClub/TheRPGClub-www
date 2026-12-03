@@ -36,6 +36,9 @@ export function LibraryMeters({
   const [opened, setOpen] = useState<boolean | null>(null);
   const panel = meterPanel(progress, kind);
   const open = opened ?? panel.more.some((r) => r.key === current);
+  // The arc, label and list row under the pointer, lit together.
+  const [hovered, onHover] = useState<string | null>(null);
+  const hover = { hovered, onHover };
   const words = TERM_LABEL[kind];
   const label = `${owner.charAt(0).toUpperCase()}${owner.slice(1)} meters`;
   const hasTerms = progress.meters.genres.length > 0 || progress.meters.themes.length > 0;
@@ -82,10 +85,10 @@ export function LibraryMeters({
         </div>
       )}
       <div className="lg:col-start-1 lg:row-span-4 lg:row-start-1">
-        <RadialDial panel={panel} />
+        <RadialDial panel={panel} hover={hover} />
       </div>
       <div className="lg:col-start-2 lg:row-start-2">
-        <MeterList id={listId} library={panel.library} rows={open ? [...panel.shown, ...panel.more] : panel.shown} />
+        <MeterList id={listId} library={panel.library} rows={open ? [...panel.shown, ...panel.more] : panel.shown} hover={hover} />
       </div>
       {panel.places && (
         <p

@@ -1,20 +1,26 @@
 import { NOTCH_STATES, RADIAL, type RadialRing } from "@/lib/libraries/radial";
+import type { hoverHandlers } from "@/components/libraries/progress/radial-hover";
 
 // One arc of the Radial dial: its notches (or, too fine to draw apart, its
 // bands) in the dial's gradients, over a wide clear stroke that takes the
 // press. Pressing it picks its genre (the Library's arc clears the pick);
-// while one is picked the other arcs fade.
+// while one is picked the other arcs fade. The one under the pointer (or
+// under its label or list row) glows and the rest fade.
 export function Ring({
   ring,
   gradient,
   picked,
   faded,
+  hovered,
+  hoverProps,
   onPick,
 }: {
   ring: RadialRing;
   gradient: string;
   picked: boolean;
   faded: boolean;
+  hovered: boolean;
+  hoverProps: ReturnType<typeof hoverHandlers>;
   onPick: () => void;
 }) {
   const { notch } = ring;
@@ -24,8 +30,10 @@ export function Ring({
       data-ring={ring.key === "library" ? "library" : "term"}
       data-picked={picked || undefined}
       data-faded={faded || undefined}
+      data-hovered={hovered || undefined}
       onClick={onPick}
-      className="cursor-pointer transition-opacity duration-200 data-faded:opacity-30 hover:[&:not([data-picked])]:opacity-80"
+      {...hoverProps}
+      className="cursor-pointer transition-[opacity,filter] duration-200 data-faded:opacity-30 group-data-hovering/radial:opacity-35 data-hovered:opacity-100! data-hovered:brightness-160"
       style={{ "--notch-r": `${notch.width / 2}px` } as React.CSSProperties}
     >
       <circle

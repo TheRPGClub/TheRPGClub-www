@@ -1999,6 +1999,22 @@
             box-shadow: inset 0 0 0 1px #0b4691;
             color: #ffffff;
         }
+        /* Under the pointer (an arc, its label or its list row, lit
+           together): the arc glows sky blue, the label wears a pale blue
+           pill and the list row a faint one. */
+        [data-slot="radial-ring"][data-hovered] {
+            filter: drop-shadow(0 0 6px rgb(23 105 189 / 0.55));
+        }
+        [data-slot="radial-label"][data-hovered]:not([data-picked]) > span:first-child {
+            border-radius: 9999px;
+            background: #e6f2fc;
+            box-shadow: inset 0 0 0 1px #a9cdee;
+            color: var(--foreground);
+        }
+        [data-slot="meter-row"][data-hovered]:not([data-picked], [data-library]) {
+            border-radius: 12px;
+            background: rgb(230 242 252 / 0.6);
+        }
         [data-slot="platform-nudge"] {
             padding: 0.625rem 0.875rem 0.625rem 2.125rem;
             border-radius: 12px;
