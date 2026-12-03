@@ -6,6 +6,7 @@ import { meterPanel, TERM_LABEL, termKind, theseWord, type TermKind } from "@/li
 import type { LibraryProgress } from "@/lib/libraries/types";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { useLibraryFilter } from "@/components/libraries/filter/filter-context";
 import { MeterList } from "@/components/libraries/progress/meter-list";
 import { RadialDial } from "@/components/libraries/progress/radial-dial";
 
@@ -27,10 +28,14 @@ export function LibraryMeters({
   const listId = useId();
   // Genres first, or Themes when the Library's games carry no genres; a
   // side with no meters gives way to the other when the member changes.
-  const [chosen, setKind] = useState<TermKind | null>(null);
+  // A theme filter opens it on Themes, and a pick past the first six with
+  // its list open.
+  const { current } = useLibraryFilter();
+  const [chosen, setKind] = useState<TermKind | null>(current?.startsWith("theme") ? "themes" : null);
   const kind = termKind(progress, chosen);
-  const [open, setOpen] = useState(false);
+  const [opened, setOpen] = useState<boolean | null>(null);
   const panel = meterPanel(progress, kind);
+  const open = opened ?? panel.more.some((r) => r.key === current);
   const words = TERM_LABEL[kind];
   const label = `${owner.charAt(0).toUpperCase()}${owner.slice(1)} meters`;
   const hasTerms = progress.meters.genres.length > 0 || progress.meters.themes.length > 0;

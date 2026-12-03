@@ -1,9 +1,16 @@
+"use client";
+
+import { termFromKey } from "@/lib/libraries/filter";
 import type { MeterRow } from "@/lib/libraries/progress";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { useLibraryFilter } from "@/components/libraries/filter/filter-context";
 
 // The Radial's list (design pick www#277): the Library first, then the
 // genres or themes, each with Completed, % and Playtime. The numbers the
-// dial draws, readable and in order for assistive tech.
+// dial draws, readable and in order for assistive tech. Pressing a genre or
+// theme filters the games below to it (again, or the Library row, clears
+// it); the others fade while one is picked.
 const GRID = "grid grid-cols-[minmax(0,1fr)_4.25rem_2.75rem_3.75rem] items-baseline gap-x-2.5 sm:grid-cols-[minmax(0,1fr)_5rem_3.25rem_4.5rem] sm:gap-x-3";
 
 export function MeterList({ id, library, rows }: { id: string; library: MeterRow; rows: MeterRow[] }) {
@@ -29,12 +36,26 @@ export function MeterList({ id, library, rows }: { id: string; library: MeterRow
 }
 
 function Row({ row, library }: { row: MeterRow; library: boolean }) {
+  const { current, toggle } = useLibraryFilter();
+  const picked = row.key === current;
   return (
     <li
       data-slot="meter-row"
       data-library={library || undefined}
-      className={cn(GRID, "border-b py-3", library ? "border-b-2 border-border-strong" : "border-border")}
+      data-picked={picked || undefined}
+      data-faded={(current !== null && !picked && !library) || undefined}
+      className={cn(
+        "border-b transition-[opacity,background-color] hover:bg-foreground/5 data-faded:opacity-50 data-picked:bg-foreground/8 data-picked:shadow-[inset_3px_0_0_var(--color-foreground)]",
+        library ? "border-b-2 border-border-strong" : "border-border",
+      )}
     >
+      <Button
+        variant="row-label"
+        size="bare"
+        aria-pressed={library ? current === null : picked}
+        onClick={() => toggle(library ? null : termFromKey(row.key))}
+        className={cn(GRID, "w-full py-3 text-left whitespace-normal", picked && "pl-2.5")}
+      >
       <span
         title={row.full ?? undefined}
         className={cn(
@@ -58,6 +79,7 @@ function Row({ row, library }: { row: MeterRow; library: boolean }) {
         {row.hours}
         <span className="sr-only"> played</span>
       </span>
+      </Button>
     </li>
   );
 }

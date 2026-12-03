@@ -1,7 +1,12 @@
+"use client";
+
 import { useId } from "react";
-import { NOTCH_STATES, RADIAL, radialDial, type NotchState, type RadialRing } from "@/lib/libraries/radial";
+import { termFromKey } from "@/lib/libraries/filter";
+import { NOTCH_STATES, RADIAL, radialDial, type NotchState } from "@/lib/libraries/radial";
 import type { MeterPanel } from "@/lib/libraries/progress";
+import { useLibraryFilter } from "@/components/libraries/filter/filter-context";
 import { RadialLabels } from "@/components/libraries/progress/radial-labels";
+import { Ring } from "@/components/libraries/progress/radial-ring";
 
 // The Radial dial (design pick www#277, "Meters"): the Library's notched
 // arc outside, the six biggest genres (or themes) nested inside on the same
@@ -11,10 +16,14 @@ import { RadialLabels } from "@/components/libraries/progress/radial-labels";
 // decoration to assistive tech. Colours come from the Theme by `data-slot`
 // (Monthly Issue: highlight notches, the Franchise legend's faint grey for
 // played, on border-strong; Aero: green, blue and pearl gel pills round a
-// pearl hub, the Franchise dials' colours).
+// pearl hub, the Franchise dials' colours). Pressing an arc or its label
+// filters the games below to that genre (the list's rows do the same for
+// the keyboard); the other arcs fade while one is picked.
 export function RadialDial({ panel }: { panel: MeterPanel }) {
   const id = useId().replace(/:/g, "");
   const dial = radialDial(panel.library.meter, panel.shown.map((r) => r.meter));
+  const { current, toggle } = useLibraryFilter();
+  const rows = [panel.library, ...panel.shown];
   return (
     <div data-slot="radial-dial" aria-hidden className="@container/radial relative mx-auto w-full max-w-[540px]">
       <svg viewBox={`0 0 ${RADIAL.width} ${RADIAL.height}`} className="block h-auto w-full overflow-visible">
@@ -41,8 +50,15 @@ export function RadialDial({ panel }: { panel: MeterPanel }) {
             {s.value}
           </text>
         ))}
-        {dial.rings.map((ring) => (
-          <Ring key={ring.key} ring={ring} gradient={id} />
+        {dial.rings.map((ring, i) => (
+          <Ring
+            key={ring.key}
+            ring={ring}
+            gradient={id}
+            picked={rows[i].key === current}
+            faded={current !== null && i > 0 && rows[i].key !== current}
+            onPick={() => toggle(termFromKey(rows[i].key))}
+          />
         ))}
         <line
           data-slot="radial-zero"
@@ -66,59 +82,3 @@ const STOP_COLOUR: Record<NotchState, string> = {
   played: "[stop-color:var(--color-faint-foreground)]",
   rest: "[stop-color:var(--color-border-strong)]",
 };
-
-function Ring({ ring, gradient }: { ring: RadialRing; gradient: string }) {
-  const { notch } = ring;
-  return (
-    <g
-      data-slot="radial-ring"
-      data-ring={ring.key === "library" ? "library" : "term"}
-      style={{ "--notch-r": `${notch.width / 2}px` } as React.CSSProperties}
-    >
-      {ring.notches &&
-        NOTCH_STATES.map((state) => (
-          <g
-            key={state}
-            data-slot="radial-notches"
-            data-state={state}
-            data-done={state === "done" || undefined}
-            fill={`url(#${gradient}-${state})`}
-          >
-            {ring.notches!
-              .filter((n) => n.state === state)
-              .map((n) =>
-                n.d ? (
-                  <path key={n.angle} d={n.d} data-shape="sector" />
-                ) : (
-                  <rect
-                    key={n.angle}
-                    x={notch.x}
-                    y={notch.y}
-                    width={notch.width}
-                    height={notch.height}
-                    rx={0.6}
-                    transform={`rotate(${n.angle} ${RADIAL.cx} ${RADIAL.cy})`}
-                  />
-                ),
-              )}
-          </g>
-        ))}
-      {ring.band &&
-        NOTCH_STATES.map(
-          (part) =>
-            ring.band![part] && (
-              <path
-                key={part}
-                d={ring.band![part]!}
-                data-slot="radial-band"
-                data-state={part}
-                data-done={part === "done" || undefined}
-                fill="none"
-                strokeWidth={ring.thickness}
-                stroke={`url(#${gradient}-${part})`}
-              />
-            ),
-        )}
-    </g>
-  );
-}

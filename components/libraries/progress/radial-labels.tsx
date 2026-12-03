@@ -1,11 +1,16 @@
+"use client";
+
+import { termFromKey } from "@/lib/libraries/filter";
 import { RADIAL, radialPercent, type RadialRing } from "@/lib/libraries/radial";
 import type { MeterPanel, MeterRow } from "@/lib/libraries/progress";
 import { cn } from "@/lib/utils";
+import { useLibraryFilter } from "@/components/libraries/filter/filter-context";
 
 // The Radial dial's type, over the drawing: each arc's one-line label where
 // it ends at the zero line ("RPG 26/74 352 h", top-right quarter), and the
 // Library's total in the centre ("31/91", "34% · 412 h"). Sizes follow the
-// dial's width (container units) with a floor for phones.
+// dial's width (container units) with a floor for phones. A label filters
+// as its arc does.
 export function RadialLabels({ panel, rings }: { panel: MeterPanel; rings: RadialRing[] }) {
   const rows = [panel.library, ...panel.shown];
   const { library } = panel;
@@ -37,16 +42,24 @@ export function RadialLabels({ panel, rings }: { panel: MeterPanel; rings: Radia
 }
 
 function Label({ row, library, top }: { row: MeterRow; library: boolean; top: string }) {
+  const { current, toggle } = useLibraryFilter();
+  const picked = row.key === current;
   return (
+    // The dial is aria-hidden: the list's rows are the keyboard's way to
+    // the same filter.
     <p
       data-slot="radial-label"
       data-library={library || undefined}
-      className="absolute right-0 flex min-w-0 -translate-y-1/2 items-baseline gap-[max(6px,1.67cqw)] leading-none whitespace-nowrap"
+      data-picked={picked || undefined}
+      data-faded={(current !== null && !picked && !library) || undefined}
+      onClick={() => toggle(termFromKey(row.key))}
+      className="absolute right-0 flex cursor-pointer group/label transition-opacity data-faded:opacity-40 min-w-0 -translate-y-1/2 items-baseline gap-[max(6px,1.67cqw)] leading-none whitespace-nowrap"
       style={{ top, left: radialPercent(RADIAL.cx + 14, "x") }}
     >
       <span
         className={cn(
           "font-label min-w-0 truncate text-[max(12px,2.78cqw)] font-extrabold tracking-[0.07em]",
+          "group-data-picked/label:-ml-1.5 group-data-picked/label:rounded-xs group-data-picked/label:bg-foreground group-data-picked/label:px-1.5 group-data-picked/label:text-background",
           library ? "text-foreground" : "text-dim-foreground",
         )}
       >

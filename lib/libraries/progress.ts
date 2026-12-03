@@ -108,18 +108,23 @@ export function completedGamesHref(userId: string): string {
 }
 
 // The member's covers on the kit's wall: every counted game in the Games
-// view's order, with a faint chip where they beat it on another Platform
-// and, given the club's `marks` (wallMarks), who completed each one.
+// view's order (the toolbar sorts them), with a faint chip where they beat
+// it on another Platform and, given the club's `marks` (wallMarks), who
+// completed each one. With a genre or theme filter (`only`, its game ids)
+// the wall holds its games, headed by its name ("RPG games") and its own
+// tally.
 export function libraryWall(
   progress: Pick<LibraryProgress, "meters" | "games">,
   marks: Map<number, ProgressMark[]> | null = null,
+  filter: { only: Set<number>; name: string } | null = null,
 ): ProgressWallGroup[] {
+  const games = filter ? progress.games.filter((g) => filter.only.has(g.game_id)) : progress.games;
   return [
     {
       key: "games",
-      title: "Games",
-      meter: progress.meters.library,
-      games: progress.games.map((g) => ({
+      title: filter ? `${filter.name} games` : "Games",
+      meter: filter ? wallMeter(games) : progress.meters.library,
+      games: games.map((g) => ({
         ...g,
         elsewhere:
           !g.done && g.completed_elsewhere.length > 0
@@ -132,4 +137,13 @@ export function libraryWall(
       phoneLimit: 12,
     },
   ];
+}
+
+function wallMeter(games: Pick<LibraryProgress["games"][number], "done" | "playtime_minutes">[]): LibraryMeter {
+  return {
+    done: games.filter((g) => g.done).length,
+    played: games.filter((g) => !g.done && g.playtime_minutes > 0).length,
+    total: games.length,
+    playtime_minutes: games.reduce((sum, g) => sum + g.playtime_minutes, 0),
+  };
 }
