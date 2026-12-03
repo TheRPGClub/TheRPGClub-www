@@ -1,18 +1,24 @@
+"use client";
+
+import { termFromKey } from "@/lib/libraries/filter";
 import { RADIAL, radialPercent, type RadialRing } from "@/lib/libraries/radial";
 import type { MeterPanel, MeterRow } from "@/lib/libraries/progress";
 import { cn } from "@/lib/utils";
+import { useLibraryFilter } from "@/components/libraries/filter/filter-context";
+import { hoverHandlers, type RadialHover } from "@/components/libraries/progress/radial-hover";
 
 // The Radial dial's type, over the drawing: each arc's one-line label where
 // it ends at the zero line ("RPG 26/74 352 h", top-right quarter), and the
 // Library's total in the centre ("31/91", "34% · 412 h"). Sizes follow the
-// dial's width (container units) with a floor for phones.
-export function RadialLabels({ panel, rings }: { panel: MeterPanel; rings: RadialRing[] }) {
+// dial's width (container units) with a floor for phones. A label filters
+// as its arc does, and lights with it under the pointer.
+export function RadialLabels({ panel, rings, hover }: { panel: MeterPanel; rings: RadialRing[]; hover: RadialHover }) {
   const rows = [panel.library, ...panel.shown];
   const { library } = panel;
   return (
     <>
       {rings.map((ring, i) => (
-        <Label key={ring.key} row={rows[i]} library={i === 0} top={radialPercent(ring.labelY, "y")} />
+        <Label key={ring.key} row={rows[i]} library={i === 0} top={radialPercent(ring.labelY, "y")} hover={hover} />
       ))}
       <p
         data-slot="radial-centre"
@@ -36,18 +42,29 @@ export function RadialLabels({ panel, rings }: { panel: MeterPanel; rings: Radia
   );
 }
 
-function Label({ row, library, top }: { row: MeterRow; library: boolean; top: string }) {
+function Label({ row, library, top, hover }: { row: MeterRow; library: boolean; top: string; hover: RadialHover }) {
+  const { current, toggle } = useLibraryFilter();
+  const picked = row.key === current;
+  const hovered = row.key === hover.hovered;
   return (
+    // The dial is aria-hidden: the list's rows are the keyboard's way to
+    // the same filter.
     <p
       data-slot="radial-label"
       data-library={library || undefined}
-      className="absolute right-0 flex min-w-0 -translate-y-1/2 items-baseline gap-[max(6px,1.67cqw)] leading-none whitespace-nowrap"
+      data-picked={picked || undefined}
+      data-faded={(current !== null && !picked && !library) || undefined}
+      data-hovered={hovered || undefined}
+      onClick={() => toggle(termFromKey(row.key))}
+      {...hoverHandlers(hover, row.key)}
+      className="absolute right-0 flex cursor-pointer transition-opacity data-faded:opacity-40 group-data-hovering/radial:opacity-40 data-hovered:opacity-100! min-w-0 -translate-y-1/2 items-baseline gap-[max(6px,1.67cqw)] leading-none whitespace-nowrap"
       style={{ top, left: radialPercent(RADIAL.cx + 14, "x") }}
     >
       <span
         className={cn(
           "font-label min-w-0 truncate text-[max(12px,2.78cqw)] font-extrabold tracking-[0.07em]",
-          library ? "text-foreground" : "text-dim-foreground",
+          (picked || hovered) && "-ml-1.5 rounded-xs px-1.5 transition-colors",
+          picked ? "bg-foreground text-background" : hovered ? "bg-foreground/15 text-foreground" : library ? "text-foreground" : "text-dim-foreground",
         )}
       >
         {row.name}
