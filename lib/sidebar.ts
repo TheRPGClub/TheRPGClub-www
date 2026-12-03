@@ -57,6 +57,9 @@ export interface SidebarPage {
   // Matched only on its own path, not the pages below it (the staff desk,
   // whose tools sit under /admin).
   exact?: boolean;
+  // Additional paths that identify this page as the current parent without
+  // adding sidebar rows (the Games row owns the GameDB's sibling indexes).
+  aliases?: readonly string[];
 }
 
 export interface SidebarGroup {
@@ -77,10 +80,7 @@ export const CLUB_PAGES: readonly SidebarPage[] = [
   { key: "gotm_history", href: "/gotm", label: "GOTM history", note: "Every round's winners", group: "play", feature: "voting_gotm" },
   { key: "goty", href: "/goty", label: "GOTY Vote", note: "The year's three Awards", group: "play", feature: "goty_vote" },
   { key: "challenges", href: "/challenges", label: "Challenges", note: "Years Alive, Seasonal, Secret Santa", group: "play", feature: "challenges" },
-  { key: "games", href: "/games", label: "Games", note: "The club's GameDB catalogue", group: "games", feature: "game_index" },
-  { key: "franchises", href: "/franchises", label: "Franchises", note: "Every series as a box set", group: "games" },
-  { key: "platforms", href: "/platforms", label: "Platforms", note: "Every console's games", group: "games" },
-  { key: "companies", href: "/companies", label: "Companies", note: "Developers and publishers", group: "games" },
+  { key: "games", href: "/games", label: "Games", note: "The club's GameDB catalogue", group: "games", feature: "game_index", aliases: ["/franchises", "/platforms", "/companies"] },
   { key: "lists", href: "/lists", label: "Lists", note: "Members' and the club's Game Lists", group: "games", feature: "game_lists" },
   { key: "reviews", href: "/reviews", label: "Reviews", note: "Every member's reviews, newest first", group: "games", feature: "reviews" },
   { key: "releases", href: RELEASES_PATH, label: "Releases", note: "What's coming out, by region", group: "games", feature: "release_calendar" },
@@ -140,13 +140,17 @@ export function isCurrent(pathname: string, href: string, exact = false): boolea
 
 // The page the viewer is on, by its longest matching path; null on a page
 // with a fixed place (Dashboard, Settings, a profile) or one not listed.
-// A Franchise's page sits under Franchises, which stays lit there (www#206),
-// as a Platform's or Company's does under its index (www#282).
+// The Games row is the shell parent of the Franchise, Platform and Company
+// indexes: its aliases keep it lit on those pages and the pages below them.
 export function currentPage(groups: readonly SidebarGroup[], pathname: string): SidebarPage | null {
   let best: SidebarPage | null = null;
+  let bestLength = 0;
   for (const page of groups.flatMap((g) => g.pages)) {
-    if (isCurrent(pathname, page.href, page.exact) && (!best || page.href.length > best.href.length)) {
-      best = page;
+    for (const href of [page.href, ...(page.aliases ?? [])]) {
+      if (isCurrent(pathname, href, page.exact) && (!best || href.length > bestLength)) {
+        best = page;
+        bestLength = href.length;
+      }
     }
   }
   return best;

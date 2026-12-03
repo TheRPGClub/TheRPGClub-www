@@ -36,7 +36,7 @@ describe("sidebarGroups", () => {
   it("groups every page for a member who is shown everything", () => {
     expect(keys(sidebarGroups(undefined, flags()))).toEqual({
       play: ["voting", "gotm_history", "goty", "challenges"],
-      games: ["games", "franchises", "platforms", "companies", "lists", "reviews", "releases", "achievements", "journals"],
+      games: ["games", "lists", "reviews", "releases", "achievements", "journals"],
       club: ["members", "news", "codex", "giveaways", "feedback", "roadmap", "patch_notes"],
     });
   });
@@ -51,7 +51,7 @@ describe("sidebarGroups", () => {
   it("leaves out pages for Features the viewer isn't shown, and empty groups", () => {
     const features = [feature("voting_gotm", false), feature("game_index"), feature("news_hub")];
     expect(keys(sidebarGroups(features, flags()))).toEqual({
-      games: ["games", "franchises", "platforms", "companies"],
+      games: ["games"],
       club: ["members", "news"],
     });
   });
@@ -80,14 +80,14 @@ describe("pinnedPages", () => {
     expect(pinnedPages(groups, ["voting", "games", "members", "news"]).map((p) => p.key)).toEqual(["games", "members"]);
   });
 
-  it("pins Franchises like any other page", () => {
+  it("skips a retired Franchises pin while a visible Games pin survives", () => {
     const groups = sidebarGroups(undefined, flags());
-    expect(pinnedPages(groups, ["franchises", "games"]).map((p) => p.key)).toEqual(["franchises", "games"]);
+    expect(pinnedPages(groups, ["franchises", "games"]).map((p) => p.key)).toEqual(["games"]);
   });
 
-  it("pins the Platforms and Companies indexes", () => {
+  it("skips retired Platforms and Companies pins while the Games pin survives", () => {
     const groups = sidebarGroups(undefined, flags());
-    expect(pinnedPages(groups, ["companies", "platforms"]).map((p) => p.key)).toEqual(["companies", "platforms"]);
+    expect(pinnedPages(groups, ["companies", "platforms", "games"]).map((p) => p.key)).toEqual(["games"]);
   });
 });
 
@@ -103,15 +103,10 @@ describe("currentPage", () => {
     expect(at("/reviews/42")).toBe("reviews");
   });
 
-  it("lights Franchises on the index and on a Franchise page", () => {
-    expect(at("/franchises")).toBe("franchises");
-    expect(at("/franchises/7")).toBe("franchises");
-  });
-
-  it("lights Platforms and Companies on their index and their pages", () => {
-    expect(at("/platforms")).toBe("platforms");
-    expect(at("/platforms/24")).toBe("platforms");
-    expect(at("/companies/5")).toBe("companies");
+  it("lights Games on the Franchise, Platform and Company indexes and their pages", () => {
+    for (const path of ["/franchises", "/franchises/7", "/platforms", "/platforms/24", "/companies", "/companies/5"]) {
+      expect(at(path)).toBe("games");
+    }
   });
 
   it("matches the staff desk only on its own path", () => {

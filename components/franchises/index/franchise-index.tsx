@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { browseHref, FRANCHISES_PATH, type BrowseQuery } from "@/lib/franchises/browse";
 import { PageHeader } from "@/components/templates/page-header";
+import { GamesIndexNav } from "@/components/games/index/games-index-nav";
 import { IndexSearch } from "@/components/templates/index-search";
 import { FranchiseSortSwitch } from "@/components/franchises/index/franchise-sort";
 import { LetterRail } from "@/components/franchises/index/letter-rail";
@@ -34,6 +35,7 @@ export function FranchiseIndex({
         count={total != null ? numberFormat.format(total) : undefined}
         actions={canCreate && <NewFranchiseButton />}
       />
+      <GamesIndexNav current="franchises" />
       <div data-slot="franchise-toolbar" className="flex flex-wrap items-center gap-3.5">
         <IndexSearch
           q={query.q}
