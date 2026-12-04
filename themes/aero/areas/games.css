@@ -2035,5 +2035,34 @@
             font-weight: 800;
             letter-spacing: 0;
         }
+
+        /* The Games index Contents strip: one glass window, four cells on
+           hairlines; the open cell's blue tint blends into the glass (a
+           panel top, never a hard rule) and its name takes the GOTM blue. */
+        [data-slot="games-index-nav"] {
+            border: 0;
+            border-radius: var(--radius-xl);
+            background: rgb(16 64 96 / 0.14);
+            box-shadow: var(--aero-edge), var(--aero-day);
+            gap: 1px;
+        }
+        [data-slot="games-index-nav-cell"] {
+            background: var(--games-window);
+            color: var(--dim-foreground);
+            box-shadow: none;
+            &:not([aria-current]):hover {
+                background: var(--aero-sky-wash), var(--games-window);
+                color: var(--foreground);
+            }
+            &[aria-current="page"] {
+                background: linear-gradient(180deg, var(--aero-sky-wash-strong) 0%, rgb(255 255 255 / 0) 78%), var(--games-window);
+                color: var(--gotm);
+                font-weight: 800;
+            }
+            &:focus-visible {
+                outline: 2px solid var(--ring);
+                outline-offset: -2px;
+            }
+        }
     }
 }

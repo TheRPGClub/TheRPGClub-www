@@ -3,6 +3,7 @@ import { DEFAULT_ROLE, LIBRARY_ROLES } from "@/lib/libraries/page";
 import { indexHref, INDEX_PATH, INDEX_SORTS, INDEX_TITLE, keptParams, type IndexQuery } from "@/lib/libraries/index";
 import type { LibraryKind } from "@/lib/libraries/types";
 import { PageHeader } from "@/components/templates/page-header";
+import { GamesIndexNav } from "@/components/games/index/games-index-nav";
 import { IndexSearch } from "@/components/templates/index-search";
 import { UrlToggle } from "@/components/templates/url-toggle";
 import { LibraryWall, LibraryWallSkeleton } from "@/components/libraries/index/library-wall";
@@ -32,6 +33,7 @@ export function LibraryIndex({
   return (
     <div className="space-y-6">
       <PageHeader title={INDEX_TITLE[kind]} count={total != null ? numberFormat.format(total) : undefined} />
+      <GamesIndexNav current={kind === "platform" ? "platforms" : "companies"} />
       <div data-slot="library-toolbar" className="flex flex-wrap items-center gap-x-6 gap-y-3.5">
         <IndexSearch
           q={query.q}

@@ -15,6 +15,7 @@ import {
   NewestSkeleton,
 } from "@/components/games/index/games-index-skeletons";
 import { FacetFilters } from "@/components/games/index/facet-filters";
+import { GamesIndexNav } from "@/components/games/index/games-index-nav";
 import { NewestShelf } from "@/components/games/index/newest-shelf";
 import { WinnerFilter } from "@/components/games/index/winner-filter";
 
@@ -54,6 +55,8 @@ export default async function GamesPage({
         badge={features.preview("game_index") && <PreviewBadge />}
         count={clubTotal ? `${clubTotal} in the club's GameDB` : undefined}
       />
+
+      <GamesIndexNav current="games" />
 
       <div className="flex flex-wrap items-center gap-2.5">
         <GamesSearchForm

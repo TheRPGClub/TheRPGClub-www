@@ -15,7 +15,12 @@ const FALLBACK_LIMIT = 6;
 
 export const PINS_NOT_SAVED = "Couldn't save your Pinned Pages";
 
+// Stored pins remain accepted so hidden legacy values cannot make a member's
+// whole save fail; with the rows gone from sidebarGroups they never render.
+const RETIRED_PIN_KEYS = ["franchises", "platforms", "companies"] as const;
+
 const PIN_KEYS = new Set<string>([
+  ...RETIRED_PIN_KEYS,
   ...CLUB_PAGES.map((p) => p.key),
   ...Object.values(STAFF_PAGE).map((p) => p.key),
 ]);

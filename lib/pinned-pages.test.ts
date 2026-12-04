@@ -98,6 +98,10 @@ describe("isPinKeyList", () => {
     expect(isPinKeyList([])).toBe(true);
   });
 
+  it("still accepts the retired Franchises, Platforms and Companies keys", () => {
+    expect(isPinKeyList(["franchises", "platforms", "companies"])).toBe(true);
+  });
+
   it("refuses anything else", () => {
     expect(isPinKeyList(["dashboard"])).toBe(false);
     expect(isPinKeyList("voting")).toBe(false);
