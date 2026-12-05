@@ -98,5 +98,133 @@
         [data-slot="image-tile-strike"] {
             @apply -rotate-24;
         }
+
+        /* ---------------------------------------------------------------
+           Browse toolbar (The Desk Line): the one line every GameDB index
+           opens with. The search at the left, the Filter and Sort keys at
+           the right end; an active filter is a paper token with its own
+           clear key, and its popover is a card of ruled option rows. */
+        [data-slot="browse-toolbar"] [data-slot="input-group"][data-variant="search"] {
+            height: 2.75rem;
+            border-radius: var(--radius-sm);
+            border-color: var(--border-strong);
+        }
+        [data-slot="browse-toolbar"] [data-slot="button"][data-variant="outline"],
+        [data-slot="browse-toolbar"] [data-slot="button"][data-variant="selected"],
+        [data-slot="browse-filter-clear"] {
+            height: 2.5rem;
+            border-radius: var(--radius-sm);
+            font-family: var(--typeface-label);
+            font-weight: 800;
+            font-size: 0.95rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+        /* The active filter group: the trigger and its clear key join as one
+           paper token, and the open trigger stays paper, not muted. */
+        [data-slot="browse-filter-group"][data-active="true"] [data-slot="button"][data-variant="selected"] {
+            border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+        }
+        [data-slot="browse-filter-group"][data-active="true"] [data-slot="button"][data-variant="selected"]:is(:hover, [aria-expanded="true"]) {
+            background: var(--foreground);
+            color: var(--background);
+        }
+        [data-slot="browse-filter-clear"] {
+            width: auto;
+            padding: 0 10px;
+            border: 1px solid var(--foreground);
+            border-left: 0;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            background: var(--foreground);
+            color: var(--background);
+        }
+        [data-slot="browse-filter-clear"]:hover {
+            background: var(--foreground);
+            color: var(--background);
+        }
+        /* The popover: a card panel, the options as rows on hairlines. */
+        [data-slot="popover-content"]:has([data-slot="browse-filter-panel"]),
+        [data-slot="popover-content"]:has([data-slot="browse-sort-panel"]) {
+            border-radius: var(--radius-md);
+            box-shadow: 0 12px 30px rgb(0 0 0 / 0.5);
+        }
+        [data-slot="browse-filter-panel"],
+        [data-slot="browse-sort-panel"] {
+            padding: 16px;
+        }
+        [data-slot="browse-sort-panel"] [data-slot="popover-title"],
+        [data-slot="browse-filter-heading"] {
+            margin: 0 0 8px;
+            font-family: var(--typeface-label);
+            font-weight: 700;
+            font-size: 0.7rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--faint-foreground);
+        }
+        [data-slot="browse-filter-section"] + [data-slot="browse-filter-section"] {
+            margin-top: 14px;
+            border-top: 1px solid var(--border);
+            padding-top: 14px;
+        }
+        :is([data-slot="browse-filter-panel"], [data-slot="browse-sort-panel"]) [data-slot="button"][data-variant="filter-option"] {
+            display: flex;
+            width: 100%;
+            height: 38px;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 10px;
+            border: 0;
+            border-bottom: 1px solid var(--border);
+            border-radius: 0;
+            background: transparent;
+            color: var(--dim-foreground);
+            font-family: var(--typeface-label);
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+        :is([data-slot="browse-filter-panel"], [data-slot="browse-sort-panel"]) [data-slot="button"][data-variant="filter-option"]:last-child {
+            border-bottom: 0;
+        }
+        :is([data-slot="browse-filter-panel"], [data-slot="browse-sort-panel"]) [data-slot="button"][data-variant="filter-option"]:hover {
+            background: var(--muted);
+            color: var(--foreground);
+        }
+        :is([data-slot="browse-filter-panel"], [data-slot="browse-sort-panel"]) [data-slot="button"][data-variant="filter-option"][aria-pressed="true"] {
+            background: var(--foreground);
+            color: var(--background);
+        }
+        [data-slot="browse-filter-panel"] [data-slot="browse-option-check"],
+        [data-slot="browse-sort-panel"] [data-slot="browse-option-check"] {
+            display: none;
+        }
+        [data-slot="browse-filter-grid"] {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 4px;
+        }
+        [data-slot="browse-filter-grid"] [data-slot="button"] {
+            width: 100%;
+            border-radius: var(--radius-sm);
+        }
+        [data-slot="browse-filter-link"] {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-top: 8px;
+            font-family: var(--typeface-label);
+            font-size: 0.875rem;
+            color: var(--foreground);
+            text-decoration: underline;
+            text-decoration-color: var(--gotm);
+            text-decoration-thickness: 2px;
+            text-underline-offset: 4px;
+        }
+        [data-slot="browse-filter-link"]:hover {
+            color: var(--highlight);
+        }
     }
 }

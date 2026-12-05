@@ -5,19 +5,16 @@ import { parseWinner } from "@/lib/games/index-href";
 import { anyFacet, parseFacets, type FacetKey } from "@/lib/games/index-facets";
 import { PreviewBadge } from "@/components/feature/preview-badge";
 import { PageHeader } from "@/components/templates/page-header";
-import { GamesSearchForm } from "@/components/games/games-search-form";
 import { GamesGrid } from "@/components/games/index/games-grid";
 import { GamesLead } from "@/components/games/index/games-lead";
 import {
-  FacetFiltersSkeleton,
   GamesGridSkeleton,
   LeadSkeleton,
   NewestSkeleton,
 } from "@/components/games/index/games-index-skeletons";
-import { FacetFilters } from "@/components/games/index/facet-filters";
+import { GamesBrowseToolbar } from "@/components/games/index/games-browse-toolbar";
 import { GamesIndexNav } from "@/components/games/index/games-index-nav";
 import { NewestShelf } from "@/components/games/index/newest-shelf";
-import { WinnerFilter } from "@/components/games/index/winner-filter";
 
 // The club's GameDB as a magazine department. Browsing opens on the latest
 // winners as wide key-art cards, then a shelf of the newest additions, over
@@ -58,19 +55,7 @@ export default async function GamesPage({
 
       <GamesIndexNav current="games" />
 
-      <div className="flex flex-wrap items-center gap-2.5">
-        <GamesSearchForm
-          defaultQuery={q}
-          winner={winnerFilter}
-          facets={facets}
-          placeholder={clubTotal ? `Search ${clubTotal} games…` : "Search games…"}
-        />
-        {gotm && <WinnerFilter current={winnerFilter} q={q} facets={facets} />}
-      </div>
-
-      <Suspense fallback={<FacetFiltersSkeleton />}>
-        <FacetFilters q={q} winner={winnerFilter} facets={facets} />
-      </Suspense>
+      <GamesBrowseToolbar q={q} facets={facets} gotm={gotm} clubTotal={clubTotal} />
 
       {browsing && currentPage === 1 && (
         <>
