@@ -28,7 +28,7 @@ vi.mock("next/navigation", () => ({
   },
 }));
 vi.mock("./fetch", () => ({
-  fetchLibrary: () => held("library", { status: "ok", page: { id: 24 } as unknown as LibraryPage }),
+  fetchLibrary: () => held("library", { status: "ok", page: { id: 24, games: [] } as unknown as LibraryPage }),
   fetchLibraryProgress: (_k: string, _id: number, _role: string, userId?: string) =>
     userId ? held(`progress:${userId}`, userId === "7" ? mine : rowans) : held("progress", yoursAnswer),
   fetchLibraryHolder: () => held("holder", { name: "PlayStation 4", abbreviation: "PS4" }),
