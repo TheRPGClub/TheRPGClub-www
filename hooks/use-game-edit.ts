@@ -22,7 +22,16 @@ import {
   loadReleasesAction,
   updateReleaseAction,
 } from "@/app/actions/game-edit-releases";
-import { loadGameFranchisesAction, loadGameThreadsAction, loadVersionsAction } from "@/app/actions/game-edit-reads";
+import {
+  linkAchievementSetToGameAction,
+  unlinkAchievementSetAction,
+} from "@/app/actions/achievement-links";
+import {
+  loadGameAchievementSetsAction,
+  loadGameFranchisesAction,
+  loadGameThreadsAction,
+  loadVersionsAction,
+} from "@/app/actions/game-edit-reads";
 import {
   createFranchiseAction,
   linkFranchiseGameAction,
@@ -82,6 +91,8 @@ export function useGameEdit(
     "image.delete": (call) => deleteGameImageAction(gameId, call.imageId),
     "thread.link": (call) => linkThreadAction(call.thread.thread_id, gameId).then(asStep),
     "thread.unlink": (call) => unlinkThreadAction(call.threadId, gameId).then(asStep),
+    "achievement.link": (call) => linkAchievementSetToGameAction(call.setId, gameId).then(asStep),
+    "achievement.unlink": (call) => unlinkAchievementSetAction(call.setId, gameId).then(asStep),
     "release.create": (call) => createReleaseAction(gameId, call.fields),
     "release.update": (call) => updateReleaseAction(gameId, call.releaseId, call.fields),
     "release.delete": (call) => deleteReleaseAction(gameId, call.releaseId),
@@ -105,6 +116,7 @@ export function useGameEdit(
   const reloads: { [K in GameEditSectionKey]?: () => Promise<GameEditRecord[K] | null> } = {
     images: () => listGameImagesAction(gameId),
     threads: () => loadGameThreadsAction(gameId),
+    achievements: () => loadGameAchievementSetsAction(gameId),
     releases: () => loadReleasesAction(gameId),
     versions: () => loadVersionsAction(gameId),
     franchises: () => loadGameFranchisesAction(gameId),

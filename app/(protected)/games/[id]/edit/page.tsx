@@ -3,6 +3,7 @@ import { apiFetch } from "@/lib/api";
 import type { ApiCollection, ApiSingle, Game, Thread } from "@/lib/api/types";
 import { requireAuth } from "@/lib/session";
 import {
+  achievementSetRef,
   alternateVersion,
   gameFranchiseRefs,
   SECTION_UNREADABLE,
@@ -10,7 +11,7 @@ import {
 } from "@/lib/games/game-edit";
 import { fetchSavedHltb } from "@/lib/games/saved-hltb";
 import { gameEditViewer, parseGameEditTab } from "@/lib/games/game-edit/tabs";
-import { fetchGameRelations, fetchGameReleases } from "@/lib/games/game-page";
+import { fetchGameAchievementSets, fetchGameRelations, fetchGameReleases } from "@/lib/games/game-page";
 import { fetchReleaseOptions } from "@/lib/games/game-edit/release-options";
 import { fetchFranchiseSuggestions } from "@/lib/games/game-edit/franchise-suggestions-read";
 import { GameEditView } from "@/components/games/edit/game-edit-view";
@@ -44,6 +45,8 @@ export default async function GameEditPage({
   const { data: game }: ApiSingle<Game> = await res.json();
   const threads = await fetchGameThreads(gameId);
   const images = viewer.admin ? await listGameImagesAction(gameId) : [];
+  // Achievements are an Admin's section only, like Releases.
+  const achievementSets = viewer.admin ? await fetchGameAchievementSets(gameId) : [];
   // Releases are an Admin's section only.
   const [releases, releaseOptions] = viewer.admin
     ? await Promise.all([fetchGameReleases(gameId), fetchReleaseOptions()])
@@ -52,6 +55,7 @@ export default async function GameEditPage({
   // empty and editable; the rest of the page still works.
   const failed = {
     images: images === null,
+    achievements: achievementSets === null,
     releases: releases === null || releaseOptions.platforms.length === 0,
     versions: relations === null,
     hltb: hltb === undefined,
@@ -74,6 +78,7 @@ export default async function GameEditPage({
         text: { description: game.description, featured_video_url: game.featured_video_url },
         images: images ?? [],
         threads,
+        achievements: (achievementSets ?? []).map(achievementSetRef),
         releases: releases ?? [],
         versions: (relations?.alternates ?? []).map(alternateVersion),
         hltb: hltb ?? null,

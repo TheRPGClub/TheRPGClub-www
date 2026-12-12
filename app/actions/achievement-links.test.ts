@@ -17,9 +17,13 @@ vi.mock("@/lib/api", () => ({
 const revalidated: string[] = [];
 vi.mock("next/cache", () => ({ revalidatePath: (p: string) => revalidated.push(p) }));
 
-const { linkAchievementSetGameAction, unlinkAchievementSetGameAction } = await import(
-  "@/app/actions/achievement-links"
-);
+const {
+  linkAchievementSetGameAction,
+  linkAchievementSetToGameAction,
+  searchUnlinkedAchievementSetsAction,
+  unlinkAchievementSetAction,
+  unlinkAchievementSetGameAction,
+} = await import("@/app/actions/achievement-links");
 
 const SET_PAGE = "/members/111/achievements/42";
 
@@ -80,6 +84,88 @@ describe("unlinkAchievementSetGameAction", () => {
       ok: false,
       error: "Only Admins and Superadmins can unlink an Achievement Set from its GameDB game.",
     });
+    expect(revalidated).toEqual([]);
+  });
+});
+
+describe("linkAchievementSetToGameAction", () => {
+  it("PATCHes the set with the game and revalidates the game edit page", async () => {
+    const result = await linkAchievementSetToGameAction(42, 7);
+    expect(result).toEqual({ ok: true });
+    expect(calls[0]).toMatchObject({
+      path: "/api/v1/achievement_sets/42",
+      method: "PATCH",
+      body: { data: { game_id: 7 } },
+      cache: "no-store",
+    });
+    expect(revalidated).toEqual(["/games/7/edit"]);
+  });
+
+  it("asks for a game to link, without a call, when an id is invalid", async () => {
+    const result = await linkAchievementSetToGameAction(42, 0);
+    expect(result).toEqual({ ok: false, error: "Pick a GameDB game to link." });
+    expect(calls).toEqual([]);
+    expect(revalidated).toEqual([]);
+  });
+});
+
+describe("unlinkAchievementSetAction", () => {
+  it("PATCHes game_id null and revalidates the game edit page", async () => {
+    const result = await unlinkAchievementSetAction(42, 7);
+    expect(result).toEqual({ ok: true });
+    expect(calls[0]).toMatchObject({
+      path: "/api/v1/achievement_sets/42",
+      method: "PATCH",
+      body: { data: { game_id: null } },
+      cache: "no-store",
+    });
+    expect(revalidated).toEqual(["/games/7/edit"]);
+  });
+
+  it("returns the mapped words for a non-admin (403), without revalidating", async () => {
+    answer = [403, { error: "forbidden", message: "Forbidden" }];
+    const result = await unlinkAchievementSetAction(42, 7);
+    expect(result).toEqual({
+      ok: false,
+      error: "Only Admins and Superadmins can unlink an Achievement Set from its GameDB game.",
+    });
+    expect(revalidated).toEqual([]);
+  });
+});
+
+describe("searchUnlinkedAchievementSetsAction", () => {
+  const found = {
+    id: 9,
+    provider: "steam",
+    external_id: "111",
+    title: "Fish & Chips",
+    platform_label: "Windows",
+    icon_url: null,
+    game_id: null,
+    achievements_count: 3,
+    points_total: 9,
+  };
+
+  it("searches the search endpoint with the title encoded and returns its sets", async () => {
+    answer = [200, { data: [found] }];
+    const result = await searchUnlinkedAchievementSetsAction("Fish & Chips");
+    expect(result).toEqual({ ok: true, data: [found] });
+    expect(calls[0]).toMatchObject({
+      path: "/api/v1/achievement_sets/search?q=Fish%20%26%20Chips",
+      cache: "no-store",
+    });
+  });
+
+  it("answers empty for a blank title, without a call", async () => {
+    const result = await searchUnlinkedAchievementSetsAction("   ");
+    expect(result).toEqual({ ok: true, data: [] });
+    expect(calls).toEqual([]);
+  });
+
+  it("returns the mapped words for a lapsed session (401)", async () => {
+    answer = [401, { error: "unauthorized", message: "Sign in" }];
+    const result = await searchUnlinkedAchievementSetsAction("Fish");
+    expect(result).toEqual({ ok: false, error: "Your session has ended. Sign in again." });
     expect(revalidated).toEqual([]);
   });
 });

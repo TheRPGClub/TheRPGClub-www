@@ -1,10 +1,19 @@
 "use server";
 
 import { apiFetch } from "@/lib/api";
-import type { ApiCollection, ApiSingle, Game, GameRelations, Thread } from "@/lib/api/types";
+import type {
+  ApiCollection,
+  ApiSingle,
+  Game,
+  GameAchievementSet,
+  GameRelations,
+  Thread,
+} from "@/lib/api/types";
 import {
+  achievementSetRef,
   alternateVersion,
   gameFranchiseRefs,
+  type AchievementSetRef,
   type AlternateVersion,
   type GameFranchises,
   type GameThreadRef,
@@ -31,6 +40,13 @@ export async function loadGameThreadsAction(gameId: number): Promise<GameThreadR
   if (!validId(gameId)) return null;
   const body = await read<ApiCollection<Thread>>(`/api/v1/games/${gameId}/threads?per=50`);
   return body?.data.map(({ thread_id, thread_name, jump_url }) => ({ thread_id, thread_name, jump_url })) ?? null;
+}
+
+// The game's linked Achievement Sets, trimmed to the Achievements tab's rows.
+export async function loadGameAchievementSetsAction(gameId: number): Promise<AchievementSetRef[] | null> {
+  if (!validId(gameId)) return null;
+  const body = await read<{ data?: GameAchievementSet[] }>(`/api/v1/games/${gameId}/achievement_sets`);
+  return body?.data ? body.data.map(achievementSetRef) : null;
 }
 
 export async function loadVersionsAction(gameId: number): Promise<AlternateVersion[] | null> {

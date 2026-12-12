@@ -20,8 +20,9 @@ describe("Game Edit access", () => {
     for (const flags of [{ admin: true }, { dev: true }]) {
       const viewer = gameEditViewer(m(flags));
       expect(viewer).toEqual({ admin: true, threads: true });
-      expect(gameEditTabsFor(viewer!)).toHaveLength(7);
+      expect(gameEditTabsFor(viewer!)).toHaveLength(8);
       expect(gameEditTabsFor(viewer!)).toContain("franchises");
+      expect(gameEditTabsFor(viewer!)).toContain("achievements");
     }
   });
 
@@ -31,6 +32,7 @@ describe("Game Edit access", () => {
     expect(gameEditTabsFor(viewer!)).toEqual(["threads", "franchises"]);
     expect(parseGameEditTab("text", viewer!)).toBe("threads");
     expect(parseGameEditTab("franchises", viewer!)).toBe("franchises");
+    expect(parseGameEditTab("achievements", viewer!)).toBe("threads");
   });
 
   it("gives a Moderator below Admin the Regulars' tabs", () => {
@@ -45,9 +47,11 @@ describe("Game Edit access", () => {
   it("reads ?tab= leniently and keeps the first tab out of the URL", () => {
     const admin = { admin: true, threads: true };
     expect(parseGameEditTab("releases", admin)).toBe("releases");
+    expect(parseGameEditTab("achievements", admin)).toBe("achievements");
     expect(parseGameEditTab("nope", admin)).toBe("text");
     expect(gameEditHref(7, "text")).toBe("/games/7/edit");
     expect(gameEditHref(7, "hltb")).toBe("/games/7/edit?tab=hltb");
+    expect(gameEditHref(7, "achievements")).toBe("/games/7/edit?tab=achievements");
   });
 
   it("notes a tab's staged changes and a failed save", () => {
