@@ -17,8 +17,10 @@ import {
 import { getSetTint } from "@/lib/achievements/tint";
 import { setDetailPath } from "@/lib/member-achievements";
 import { fetchAchievementSummary } from "@/lib/member-achievements-server";
+import { isAdminOrAbove } from "@/lib/staff";
 import { AchievementList } from "@/components/achievements/achievement-list";
 import { SetHeader } from "@/components/achievements/set-page/set-header";
+import { SetGameLinkPanel } from "@/components/achievements/set-page/set-game-link-panel";
 import { SetEmpty } from "@/components/achievements/set-page/set-empty";
 import { SetSpread } from "@/components/achievements/set-page/set-spread";
 import { DetailSection, DetailTemplate } from "@/components/templates/detail-template";
@@ -67,6 +69,7 @@ export default async function MemberAchievementSetPage({
     iconUrl: set.icon_url,
     setId: set.id,
   });
+  const basePath = `/members/${id}/achievements/${setId}`;
 
   return (
     <DetailTemplate
@@ -81,10 +84,14 @@ export default async function MemberAchievementSetPage({
         />
       }
     >
+      {isAdminOrAbove(session?.membership) && (
+        <SetGameLinkPanel setId={set.id} game={set.game} setPagePath={basePath} />
+      )}
+
       {items.length > 0 ? (
         <SetSpread
           view={view}
-          basePath={`/members/${id}/achievements/${setId}`}
+          basePath={basePath}
           items={items}
           tint={tint}
           title={setTitle(set)}

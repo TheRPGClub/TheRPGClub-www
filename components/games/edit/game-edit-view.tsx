@@ -46,7 +46,7 @@ export interface GameEditViewProps {
 }
 
 // /games/:id/edit (spec api#437, design www#156 round 3): the band with the
-// seven tabs, one section a tab, and the sticky save bar while anything is
+// eight tabs, one section a tab, and the sticky save bar while anything is
 // staged. A Regular gets Game Threads and Franchises. Leaving with
 // staged changes asks first.
 export function GameEditView(p: GameEditViewProps) {
@@ -61,6 +61,7 @@ export function GameEditView(p: GameEditViewProps) {
     text: "text",
     images: "images",
     threads: "threads",
+    achievements: "achievements",
     releases: "releases",
     versions: "versions",
     hltb: "hltb",

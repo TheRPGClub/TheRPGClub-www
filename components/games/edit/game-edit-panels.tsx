@@ -7,6 +7,7 @@ import { ImagesTab } from "@/components/games/edit/images-tab";
 import { ReleasesTab } from "@/components/games/edit/releases-tab";
 import { TextVideoTab } from "@/components/games/edit/text-video-tab";
 import { ThreadsTab } from "@/components/games/edit/threads-tab";
+import { AchievementsTab } from "@/components/games/edit/achievements-tab";
 import { VersionsTab } from "@/components/games/edit/versions-tab";
 import { UnavailableTab } from "@/components/games/edit/unavailable-tab";
 import { FranchisesTab } from "@/components/games/edit/franchises-tab";
@@ -15,6 +16,7 @@ const TITLES: Record<GameEditSectionKey, string> = {
   text: "Description & video",
   images: "Images",
   threads: "Game Threads",
+  achievements: "Achievements",
   releases: "Releases",
   versions: "Alternate Versions",
   hltb: "HowLongToBeat",
@@ -69,6 +71,9 @@ function sections(p: GameEditViewProps, edit: GameEdit): Record<GameEditSectionK
         error={edit.errors.threads}
         onStage={(next) => edit.stageSection("threads", next)}
       />
+    ),
+    achievements: (
+      <AchievementsTab loaded={edit.record.achievements} staged={edit.stage.achievements} error={edit.errors.achievements} onStage={(next) => edit.stageSection("achievements", next)} />
     ),
     releases: (
       <ReleasesTab
