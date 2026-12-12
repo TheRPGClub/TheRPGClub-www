@@ -49,11 +49,18 @@ export async function fetchLibraryProgress(
 }
 
 // The club's side of the Progress tab (the members leaderboard, the club
-// meter and who completed each game), or null when it can't be read: the
-// tab then goes without the leaderboard and the wall's marks.
-export async function fetchLibraryCommunity(kind: LibraryKind, id: number, role: LibraryRole): Promise<LibraryCommunity | null> {
+// meter and who completed each game), narrowed to a genre's or theme's
+// games when filtered, or null when it can't be read: the tab then goes
+// without the leaderboard and the wall's marks.
+export async function fetchLibraryCommunity(
+  kind: LibraryKind,
+  id: number,
+  role: LibraryRole,
+  filter: { kind: "genre" | "theme"; id: number } | null = null,
+): Promise<LibraryCommunity | null> {
+  const query = roleQuery(kind, role, filter ? { [`${filter.kind}_id`]: String(filter.id) } : undefined);
   try {
-    const res = await apiFetch(`${basePath(kind, id)}/progress/members${roleQuery(kind, role)}`, { cache: "no-store" });
+    const res = await apiFetch(`${basePath(kind, id)}/progress/members${query}`, { cache: "no-store" });
     if (!res.ok) return null;
     return ((await res.json()) as ApiSingle<LibraryCommunity>).data;
   } catch {

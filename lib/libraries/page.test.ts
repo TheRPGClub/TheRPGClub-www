@@ -160,6 +160,15 @@ describe("addresses", () => {
     expect(libraryHref("platform", 24, { view: "progress", member: null })).toBe("/platforms/24?view=progress");
   });
 
+  it("keeps the genre or theme filter on both views and the sort on Progress", () => {
+    const filter = { kind: "genre" as const, id: 12 };
+    expect(libraryHref("platform", 24, { filter, sort: "most" })).toBe("/platforms/24?genre=12");
+    expect(libraryHref("platform", 24, { view: "progress", filter, sort: "most", member: "42" })).toBe(
+      "/platforms/24?view=progress&genre=12&sort=most&member=42",
+    );
+    expect(libraryHref("company", 5, { role: "all", filter: { kind: "theme", id: 17 } })).toBe("/companies/5?role=all&theme=17");
+  });
+
   it("opens a game page's Company in the role it holds on the game", () => {
     expect(companyRoleFor(["Developer"])).toBe("developed");
     expect(companyRoleFor(["Publisher"])).toBe("published");
