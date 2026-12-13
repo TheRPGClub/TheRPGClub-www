@@ -4,6 +4,7 @@ import type {
   GameSetAchievement,
 } from "@/lib/api/types";
 import { memberName, type AchievementView } from "@/lib/achievements";
+import { liveIconUrl } from "./icon-url";
 
 // Pure helpers behind the game page's Achievement section: the sets per
 // service, which to open, and each set's club members. No React here.
@@ -115,8 +116,8 @@ export function viewFromGameAchievement(
     provider,
     name: achievement.name ?? null,
     description: achievement.description ?? null,
-    iconUrl: achievement.icon_url ?? null,
-    iconLockedUrl: achievement.icon_locked_url ?? null,
+    iconUrl: liveIconUrl(achievement.icon_url),
+    iconLockedUrl: liveIconUrl(achievement.icon_locked_url),
     hidden: achievement.hidden,
     points: achievement.points ?? null,
     tier: achievement.tier ?? null,

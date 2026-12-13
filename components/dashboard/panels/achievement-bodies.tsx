@@ -1,6 +1,7 @@
 import type { AchievementFeedGroup, AchievementSetProgress } from "@/lib/api/types";
 import { PROVIDER_LABEL, memberName, memberSetHref, setTitle } from "@/lib/achievements";
 import { countCells } from "@/lib/achievements/frame";
+import { liveIconUrl } from "@/lib/achievements/icon-url";
 import { PROVIDER_VAR } from "@/lib/achievements/provider-color";
 import { ageLabel } from "@/lib/dashboard/panel-items";
 import { readClubAchievements, readMySets } from "@/lib/dashboard/panel-sources";
@@ -75,7 +76,7 @@ function DayRow({ card, now }: { card: AchievementFeedGroup; now: number }) {
 }
 
 function SetRow({ set, userId }: { set: AchievementSetProgress; userId: string }) {
-  const icon = { iconUrl: set.achievement_set.icon_url ?? null, iconLockedUrl: null, hidden: false, viewerUnlocked: true };
+  const icon = { iconUrl: liveIconUrl(set.achievement_set.icon_url), iconLockedUrl: null, hidden: false, viewerUnlocked: true };
   return (
     <PanelItem
       media={<FrameIcon view={icon} size="sm" />}

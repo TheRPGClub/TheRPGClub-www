@@ -9,6 +9,7 @@ import type {
   SetProgress,
   UserSummary,
 } from "@/lib/api/types";
+import { liveIconUrl } from "@/lib/achievements/icon-url";
 
 // Pure helpers behind the Achievement Hub components: one view shape for an
 // Achievement whichever read it came from, the spoiler and Rarity rules, the
@@ -94,8 +95,8 @@ export function viewFromSetAchievement(
     provider,
     name: achievement.name ?? null,
     description: achievement.description ?? null,
-    iconUrl: achievement.icon_url ?? null,
-    iconLockedUrl: achievement.icon_locked_url ?? null,
+    iconUrl: liveIconUrl(achievement.icon_url),
+    iconLockedUrl: liveIconUrl(achievement.icon_locked_url),
     hidden: achievement.hidden,
     points: achievement.points ?? null,
     tier: achievement.tier ?? null,
@@ -116,8 +117,8 @@ export function viewFromUnlock(unlock: AchievementUnlock): AchievementView {
     provider: unlock.achievement_set.provider,
     name: achievement.name ?? null,
     description: achievement.description ?? null,
-    iconUrl: achievement.icon_url ?? null,
-    iconLockedUrl: achievement.icon_locked_url ?? null,
+    iconUrl: liveIconUrl(achievement.icon_url),
+    iconLockedUrl: liveIconUrl(achievement.icon_locked_url),
     hidden: achievement.hidden,
     points: achievement.points ?? null,
     tier: achievement.tier ?? null,

@@ -1,5 +1,6 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
+import { liveIconUrl } from "./icon-url";
 import { fallbackTint, pickVividColor, type SetTint } from "./tint-color";
 
 export type { SetTint } from "./tint-color";
@@ -18,7 +19,10 @@ export async function getSetTint({
   iconUrl?: string | null;
   setId: number | string;
 }): Promise<SetTint> {
-  for (const url of [coverUrl, iconUrl]) {
+  for (const rawUrl of [coverUrl, iconUrl]) {
+    // A legacy Steam icon URL still loads nothing here either; sample the
+    // same live file the page shows.
+    const url = liveIconUrl(rawUrl);
     if (!url || recentlyFailed(url)) continue;
     try {
       const tint = await sampleCached(url);
