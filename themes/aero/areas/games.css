@@ -1206,6 +1206,7 @@
         /* Strips: filter rows, view switches, day labels, the list's byline,
            the giveaways' platforms. */
         :is(
+                [data-slot="browse-toolbar"],
                 [data-slot="franchise-toolbar"],
                 [data-slot="library-toolbar"],
                 [data-slot="franchise-switch"],
@@ -2062,6 +2063,141 @@
             &:focus-visible {
                 outline: 2px solid var(--ring);
                 outline-offset: -2px;
+            }
+        }
+
+        /* ---------------------------------------------------------------
+           Browse toolbar (The Glass Strip): one glass window under the
+           Contents, the search as a recessed well at the left and the gel
+           keys at the right. An active filter turns its key to the amber
+           gel with its own clear key beside it. */
+        [data-slot="browse-toolbar"] [data-slot="input-group"][data-variant="search"] {
+            height: 2.75rem;
+            border-radius: 9999px;
+            background: rgb(255 255 255 / 0.92);
+            box-shadow: var(--aero-well);
+            font-size: 0.95rem;
+        }
+        [data-slot="browse-toolbar"] [data-slot="button"][data-variant="outline"],
+        [data-slot="browse-toolbar"] [data-slot="button"][data-variant="selected"] {
+            height: 2.75rem;
+            padding-inline: 16px;
+            border-radius: 9999px;
+            font-size: 0.95rem;
+        }
+        [data-slot="browse-toolbar"] [data-slot="browse-filter-group"][data-active="true"] [data-slot="button"][data-variant="selected"],
+        [data-slot="browse-filter-clear"] {
+            height: 2.75rem;
+            border: 0;
+            background: var(--aero-gel-amber);
+            box-shadow: var(--aero-gel-amber-shadow);
+            color: var(--highlight-foreground);
+            font-family: var(--typeface-label);
+            font-weight: 800;
+            font-size: 0.95rem;
+            text-shadow: none;
+        }
+        [data-slot="browse-toolbar"] [data-slot="browse-filter-group"][data-active="true"] [data-slot="button"][data-variant="selected"] {
+            border-radius: 9999px 0 0 9999px;
+            padding-right: 10px;
+            &:is(:hover, [aria-expanded="true"]) {
+                background: var(--aero-gel-amber);
+                box-shadow: var(--aero-gel-amber-shadow);
+                filter: brightness(1.04) saturate(1.05);
+            }
+        }
+        [data-slot="browse-filter-clear"] {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: auto;
+            padding: 0 12px;
+            border-radius: 0 9999px 9999px 0;
+            &:hover {
+                background: var(--aero-gel-amber);
+                box-shadow: var(--aero-gel-amber-shadow);
+                filter: brightness(1.04) saturate(1.05);
+            }
+        }
+        /* The popover: a pane of gel pills, the current one amber. */
+        [data-slot="browse-filter-panel"],
+        [data-slot="browse-sort-panel"] {
+            padding: 12px;
+        }
+        [data-slot="browse-sort-panel"] [data-slot="popover-title"],
+        [data-slot="browse-filter-heading"] {
+            margin: 0 0 8px;
+            padding: 0 6px;
+            font-family: var(--typeface-label);
+            font-weight: 700;
+            font-size: 0.75rem;
+            letter-spacing: 0.01em;
+            color: var(--faint-foreground);
+        }
+        [data-slot="browse-filter-section"] + [data-slot="browse-filter-section"] {
+            margin-top: 10px;
+        }
+        :is([data-slot="browse-filter-panel"], [data-slot="browse-sort-panel"]) [data-slot="button"][data-variant="filter-option"] {
+            display: flex;
+            width: 100%;
+            height: 2.5rem;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 14px;
+            border: 0;
+            border-radius: 9999px;
+            background: var(--aero-clear);
+            box-shadow: var(--aero-clear-ring);
+            color: var(--foreground);
+            font-family: var(--typeface-label);
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-align: left;
+            & + & {
+                margin-top: 6px;
+            }
+            &:hover {
+                background: var(--aero-clear-hover);
+                box-shadow: var(--aero-clear-ring-hover);
+            }
+            &[aria-pressed="true"] {
+                background: var(--aero-gel-amber);
+                box-shadow: var(--aero-gel-amber-shadow);
+                color: var(--highlight-foreground);
+            }
+            & [data-slot="browse-option-check"] {
+                width: 1rem;
+                height: 1rem;
+            }
+        }
+        [data-slot="browse-filter-grid"] {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 6px;
+        }
+        [data-slot="browse-filter-grid"] [data-slot="button"] {
+            width: 100%;
+            height: 2.125rem;
+            padding: 0;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+        }
+        [data-slot="browse-filter-link"] {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-top: 8px;
+            padding: 0 6px;
+            font-family: var(--typeface-label);
+            font-weight: 700;
+            font-size: 0.875rem;
+            color: var(--gotm);
+            text-decoration: underline 1.5px color-mix(in oklab, var(--gotm) 45%, transparent);
+            text-underline-offset: 4px;
+            &:hover {
+                color: var(--highlight);
+                text-decoration-color: var(--highlight);
             }
         }
     }

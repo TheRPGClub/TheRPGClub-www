@@ -46,4 +46,6 @@ next-env.d.ts
 /.impeccable/reference/
 /.impeccable/review/
 /.impeccable/questions/
+/.impeccable/comps/
+/.impeccable/build-shots/
 /.impeccable/hook.cache.json
