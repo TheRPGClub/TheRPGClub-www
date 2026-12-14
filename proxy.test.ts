@@ -42,6 +42,8 @@ describe("proxy", () => {
       "/share-card",
       "/share-card?round=42&v=abc123",
       "/api/revalidate",
+      "/lists/42",
+      "/lists/42/opengraph-image",
     ])("passes %s through", (path) => {
       expect(passesThrough(proxy(request(path)))).toBe(true);
     });
@@ -68,6 +70,9 @@ describe("proxy", () => {
       ["/joined", "https://api.rpgclub.test/auth/discord?return_to=%2Fjoined"],
       ["/codex/history/new", "https://api.rpgclub.test/auth/discord?return_to=%2Fcodex%2Fhistory%2Fnew"],
       ["/authors", "https://api.rpgclub.test/auth/discord?return_to=%2Fauthors"],
+      ["/lists", "https://api.rpgclub.test/auth/discord?return_to=%2Flists"],
+      ["/lists/new", "https://api.rpgclub.test/auth/discord?return_to=%2Flists%2Fnew"],
+      ["/lists/abc", "https://api.rpgclub.test/auth/discord?return_to=%2Flists%2Fabc"],
     ])("redirects %s to Discord sign-in with the return-to", (path, signIn) => {
       expect(getRedirectUrl(proxy(request(path)))).toBe(signIn);
     });

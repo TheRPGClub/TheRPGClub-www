@@ -3,10 +3,11 @@ import type { ApiCollection, ApiSingle } from "@/lib/api/types";
 import { paginationOf } from "@/lib/api/pagination";
 import type { GameList, GameListGame } from "@/lib/game-lists/types";
 
-// Server-only reads of Game Lists as the signed-in member (they read the
-// session cookie). Each answers null when the API can't be read, so a page
-// can say so rather than fail. The API decides what the viewer may read:
-// another member's Private list never comes back.
+// Server-only reads of Game Lists as the viewer (they read the session
+// cookie when there is one; signed-out reads carry no session and the API
+// answers as a Visitor). Each answers null when the API can't be read, so
+// a page can say so rather than fail. The API decides what the viewer may
+// read: another member's Private list never comes back.
 
 const MAX_PER = 500;
 
