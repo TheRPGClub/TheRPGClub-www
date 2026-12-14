@@ -32,8 +32,17 @@ const PUBLIC_PATHS = new Set([
 ]);
 const PUBLIC_PREFIXES = ["/auth/", "/patch-notes/"];
 
+// A Game List's own page (and its per-list card image), never the index or
+// the new-list form under (protected): only a numeric list segment is
+// public, the page itself deciding who may read that list.
+const PUBLIC_GAME_LIST = /^\/lists\/\d+(?:\/|$)/;
+
 function isPublic(pathname: string) {
-  return PUBLIC_PATHS.has(pathname) || PUBLIC_PREFIXES.some((prefix) => pathname.startsWith(prefix));
+  return (
+    PUBLIC_PATHS.has(pathname) ||
+    PUBLIC_PREFIXES.some((prefix) => pathname.startsWith(prefix)) ||
+    PUBLIC_GAME_LIST.test(pathname)
+  );
 }
 
 function returnTo(request: NextRequest) {

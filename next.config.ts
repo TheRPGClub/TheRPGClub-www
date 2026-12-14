@@ -15,6 +15,18 @@ const nextConfig: NextConfig = {
       "./themes/monthly-issue/share-card-fonts/*.ttf",
       "./public/logo.png",
     ],
+    // The per-list claim card reads the same faces, logo and sharp, at
+    // its plain route and at the file convention's hashed URL.
+    "/lists/*/opengraph-image": [
+      ...SHARP_LIBVIPS,
+      "./themes/monthly-issue/share-card-fonts/*.ttf",
+      "./public/logo.png",
+    ],
+    "/lists/*/opengraph-image-*": [
+      ...SHARP_LIBVIPS,
+      "./themes/monthly-issue/share-card-fonts/*.ttf",
+      "./public/logo.png",
+    ],
   },
   experimental: {
     serverActions: {

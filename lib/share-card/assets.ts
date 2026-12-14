@@ -101,6 +101,21 @@ async function artDataUrl(url: string): Promise<string> {
   return pngDataUrl(png);
 }
 
+// Covers for a per-list card's shelf (lib/game-lists/og.ts), inlined the
+// same way: PNG data URLs a cover that won't load drops out, leaving the
+// rest of the shelf (and the card's text) standing.
+export async function inlineCovers(
+  covers: readonly { title: string; coverUrl: string }[],
+): Promise<{ title: string; src: string }[]> {
+  const settled = await Promise.allSettled(covers.map((c) => coverDataUrl(c.coverUrl)));
+  return covers.flatMap((cover, i) => {
+    const result = settled[i];
+    if (result.status === "fulfilled") return [{ title: cover.title, src: result.value }];
+    console.error("game list card: a cover failed, leaving it off the shelf", result.reason);
+    return [];
+  });
+}
+
 // The winners with their images inlined, and whether the card came out
 // whole.
 // - A cover that can't be fetched or read throws: the route then sends the
