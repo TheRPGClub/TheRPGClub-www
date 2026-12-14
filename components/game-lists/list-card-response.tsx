@@ -24,7 +24,7 @@ const GENERIC_CACHE = "public, max-age=60, s-maxage=60";
 // still fall back instead of streaming a broken image under a long cache.
 async function render(
   plan: GameListCardPlan,
-  shelf: { title: string; src: string }[],
+  shelf: { title: string; src: string | null }[],
 ): Promise<ArrayBuffer> {
   const [fonts, logoSrc] = await Promise.all([loadShareCardFonts(), loadShareCardLogo()]);
   const image = new ImageResponse(

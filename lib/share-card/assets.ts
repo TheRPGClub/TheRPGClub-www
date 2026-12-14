@@ -102,18 +102,21 @@ async function artDataUrl(url: string): Promise<string> {
 }
 
 // Covers for a per-list card's shelf (lib/game-lists/og.ts), inlined the
-// same way: PNG data URLs a cover that won't load drops out, leaving the
-// rest of the shelf (and the card's text) standing.
+// same way: PNG data URLs in shelf order, one entry per planned tile. A
+// coverless tile keeps `src` null without a fetch; a cover that won't load
+// also keeps null, so the card draws its title tile in its place.
 export async function inlineCovers(
-  covers: readonly { title: string; coverUrl: string }[],
-): Promise<{ title: string; src: string }[]> {
-  const settled = await Promise.allSettled(covers.map((c) => coverDataUrl(c.coverUrl)));
-  return covers.flatMap((cover, i) => {
-    const result = settled[i];
-    if (result.status === "fulfilled") return [{ title: cover.title, src: result.value }];
-    console.error("game list card: a cover failed, leaving it off the shelf", result.reason);
-    return [];
-  });
+  covers: readonly { title: string; coverUrl: string | null }[],
+): Promise<{ title: string; src: string | null }[]> {
+  return Promise.all(covers.map(async (cover) => {
+    if (!cover.coverUrl) return { title: cover.title, src: null };
+    try {
+      return { title: cover.title, src: await coverDataUrl(cover.coverUrl) };
+    } catch (error) {
+      console.error("game list card: a cover failed, drawing its title tile", error);
+      return { title: cover.title, src: null };
+    }
+  }));
 }
 
 // The winners with their images inlined, and whether the card came out
